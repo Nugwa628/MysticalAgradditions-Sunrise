@@ -1,0 +1,22 @@
+id = "mysticalagradditions"
+name = "Mystical Agradditions"
+version = "0.1.0-alpha.1"
+description = "Mystical Agradditions on Sunrise, an add-on of Mystical Agriculture (scaffold, not released). It carries the Horizon port's tier-6 content: six crops (nether star, dragon egg, gaia spirit, awakened draconium, neutronium, nitro crystal) with their seeds, essences and cruxes, insanium essence and insanium farmland, and five recipes. The crux-gated growth, the harvest and the Wither's withering soul are not yet ported to Sunrise. The Ender Dragon's dragon scale has no source here. A port of AdLf0208's Horizon port of Mystical Agradditions by BlakeBr0."
+authors = ["Sunrise port: nugwa", "Horizon port: AdLf0208", "BlakeBr0"]
+license = "MIT"
+license_url = "https://github.com/Nugwa628/MysticalAgradditions-Sunrise/blob/main/LICENSE"
+homepage = "https://github.com/Nugwa628/MysticalAgradditions-Sunrise"
+issues = "https://github.com/Nugwa628/MysticalAgradditions-Sunrise/issues"
+credits = "Mystical Agradditions was created by BlakeBr0 (github.com/BlakeBr0/MysticalAgradditions, MIT), as an add-on of his Mystical Agriculture (github.com/BlakeBr0/MysticalAgriculture, MIT). This is a Sunrise port of AdLf0208's Horizon port (github.com/AdLf0208/mystical_agradditions, 0.2.1, MIT), a clean-room Rust rewrite; it is not endorsed by BlakeBr0. LICENSE and LICENSE-NOTICE.md give the notices."
+# side = "both": the blocks, models and textures must exist on the client too.
+# A native mod: Rust in src/, compiled by `cargo sunrise-mod build` against the game build [native] pins, beside data/ and assets/.
+side = "both"
+
+[dependencies]
+# D4: the add-on keeps its own namespace and needs the parent mod's items (essences, seed materials) by id.
+mysticalagriculture = ">=0.1.0-alpha.1"
+
+[native]
+game = "26.3"
+# Pinned to Sunrise Dev 2026-12-02 (814d486), the same build as the Mystical Agriculture port.
+sunrise = "814d486a73389a36d02a4e5b1e04e43edd13a439"

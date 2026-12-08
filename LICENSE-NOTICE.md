@@ -1,0 +1,20 @@
+# Licence provenance
+
+- Mod: `mysticalagradditions` — original: <https://github.com/BlakeBr0/MysticalAgradditions> (Mystical Agradditions).
+- Original author(s): BlakeBr0.
+- Original jar the Horizon port was written against: `MysticalAgradditions-1.21.1-8.0.15.jar`, which declares **MIT (its `META-INF/neoforge.mods.toml` declares `license="MIT"`)**.
+- Copyright of the original: Copyright (c) 2018 BlakeBr0. `LICENSE` carries that one line above the MIT permission text.
+- Parity baseline of this Sunrise port: Mystical Agradditions `9.0.5` (Minecraft `26.1.2`, upstream branch `26.1`, MIT).
+- Some carried crop-stage, seed and essence models come from the parent mod, Mystical Agriculture by BlakeBr0 (<https://github.com/BlakeBr0/MysticalAgriculture>, MIT, jar `MysticalAgriculture-1.21.1-8.0.29.jar`), re-pointed into the `mysticalagradditions` namespace (`tools/carry_content.py`).
+- Cucumber (BlakeBr0, MIT): nothing from Cucumber is carried in this repository.
+
+## Where this port comes from
+
+This is a Sunrise port of AdLf0208's Horizon port of Mystical Agradditions
+(<https://github.com/AdLf0208/mystical_agradditions>, `0.2.1`, head `30d17d5`, MIT), itself a
+clean-room Rust rewrite from the mod's behaviour. `src/runtime.rs` is that port's file, unchanged.
+The Horizon port's notes, findings, validation log and game glue are archived in `docs/horizon/`.
+This port is distributed under MIT (`LICENSE`).
+
+`LICENSE` and this file sit at the repository root, and the Sunrise packer carries both into the
+`.smod`.
