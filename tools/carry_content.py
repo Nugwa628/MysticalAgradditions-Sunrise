@@ -1,40 +1,28 @@
 #!/usr/bin/env python3
-"""Carry the tier-6 crop/crux/farmland slice of Mystical Agradditions 8.0.15.
+"""Carry the tier-6 crop/crux/farmland slice of Mystical Agradditions 9.0.5.
 
-The jar is the ATM10 one (SHA-1 `be6e652d…000c`, SHA-256 `8876b360…f01e`,
-`license="MIT"`), kept in `ports/_shared/carry-work/mysticalagradditions/`
-together with `SOURCE.md`. Asset bytes are copied verbatim; the few data files
-26.3 spells differently (item definitions, recipes, loot, tags) are written
-from the jar's own values, and the block/item declarations name vanilla
-templates. The shared crop-stage and infused-farmland models come from the
-parent Mystical Agriculture jar (MIT) because the add-on's blockstates name
-them in the parent's namespace, which our `.hmod` may not own.
+Provenance: BlakeBr0/MysticalAgradditions branch 26.1, release 9.0.5 (commit f376538, MIT), and the shared
+crop-stage and infused-farmland models of BlakeBr0/MysticalAgriculture branch 26.1, release 9.0.12 (commit
+e78eb78, MIT). Asset bytes are copied verbatim (the parent-namespace paths are rewritten into our own); the
+data files 26.3 spells differently (item definitions, recipes, loot, tags) are written from the 9.0.5 values.
 
-Run: python3 tools/carry_content.py [--jar PATH] [--parent-jar PATH] [--check]
-  --check  compare the files on disk with what the carry would write, exit 1
-           on a difference (no writes).
+Run: python3 tools/carry_content.py --src MAA_CHECKOUT --parent-src MA_CHECKOUT [--check]
+  --src         checkout of MysticalAgradditions at f376538 (required)
+  --parent-src  checkout of MysticalAgriculture at e78eb78 (required)
+  --check       compare the files on disk with what the carry would write, exit 1 on a difference (no writes)
+With a source missing or at another commit the script refuses with exit 2; it does not fall back.
 """
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
+import subprocess
 import sys
-import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_JAR = (
-    ROOT.parent / "_shared/carry-work/mysticalagradditions"
-    / "MysticalAgradditions-1.21.1-8.0.15.jar"
-)
-DEFAULT_PARENT_JAR = (
-    ROOT.parent / "_shared/carry-work/mysticalagriculture"
-    / "MysticalAgriculture-1.21.1-8.0.29.jar"
-)
-JAR_SHA1 = "be6e652de107065342aa3f98945cc5b0b3fa000c"
-JAR_SHA256 = "8876b360dedf006cd3bff26719fccc4b148d626fb8be1e7f5e427107826fb01e"
-PARENT_JAR_SHA1 = "4a774506f65899683aa40b92fec972ddcc4fdc4f"
+SRC_COMMIT = "f376538"
+PARENT_COMMIT = "e78eb78"
 MOD = "mysticalagradditions"
 MAX_AGE = 7
 
@@ -57,15 +45,10 @@ TITLES = {
     "nitro_crystal": "Nitro Crystal",
 }
 
-# Item models the add-on jar ships in our own namespace, copied verbatim.
-OWN_ITEM_MODELS = [
-    "insanium_essence",
-    "dragon_scale",
-    "withering_soul",
-    *(f"{crop}_crux" for crop in CROPS),
-]
+# Item models the add-on ships in our own namespace, copied verbatim.
+OWN_ITEM_MODELS = ["insanium_essence", "dragon_scale", "withering_soul"]
 
-# `ModBlocks`: `BaseBlock(SoundType.STONE, 5.0F, 10.0F)` and the jar's
+# `ModBlocks`: `BaseBlock(SoundType.STONE, 5.0F, 10.0F)` and the
 # `mineable/pickaxe` + `needs_stone_tool` tags.
 CRUX_BLOCK = {
     "template": "minecraft:stone",
@@ -201,7 +184,7 @@ def _loot_crux(name: str) -> dict:
 
 
 def _loot_farmland() -> dict:
-    """`InfusedFarmlandBlock.getDrops`: silk keeps it, else dirt + 25% essence."""
+    """The 9.0.5 table: silk keeps it, else dirt (explosion decay) + 25% essence."""
     return {
         "type": "minecraft:block",
         "random_sequence": f"{MOD}:blocks/insanium_farmland",
@@ -217,7 +200,11 @@ def _loot_farmland() -> dict:
                                 "condition": "minecraft:tool/can_silk_touch",
                                 "name": f"{MOD}:insanium_farmland",
                             },
-                            {"type": "minecraft:item", "name": "minecraft:dirt"},
+                            {
+                                "type": "minecraft:item",
+                                "name": "minecraft:dirt",
+                                "functions": [{"function": "minecraft:explosion_decay"}],
+                            },
                         ],
                     }
                 ],
@@ -241,8 +228,8 @@ def _loot_farmland() -> dict:
 
 
 def _seed_recipe(crop: str, material: str) -> dict:
-    """The jar's `MEM/ESE/MEM` seed recipe, with the custom seed component
-    replaced by vanilla wheat seeds (the base seed the parent port uses)."""
+    """The Horizon port's `MEM/ESE/MEM` seed recipe, with the crop's own essence and vanilla wheat seeds
+    (a deliberate difference from 9.0.5, finding F1: the seeds there come from the Infusion Altar)."""
     return {
         "type": "minecraft:crafting_shaped",
         "group": f"{MOD}:seeds",
@@ -259,7 +246,6 @@ def _seed_recipe(crop: str, material: str) -> dict:
 def _crux_recipe(name: str, spec: dict) -> dict:
     return {
         "type": "minecraft:crafting_shaped",
-        "group": f"{MOD}:cruxes",
         "pattern": spec["pattern"],
         "key": spec["key"],
         "result": {"id": f"{MOD}:{name}", "count": 1},
@@ -271,7 +257,7 @@ def _tag(values: list[str]) -> bytes:
 
 
 def generated() -> dict[str, bytes]:
-    """Every file the carry writes beyond the verbatim jar bytes."""
+    """Every file the carry writes beyond the verbatim source bytes."""
     files: dict[str, bytes] = {}
     # 26.3 item definitions (1.21.4 moved `models/item` to `items/`).
     item_models = [
@@ -287,6 +273,11 @@ def generated() -> dict[str, bytes]:
         files[f"assets/{MOD}/items/{item}.json"] = _json(
             {"model": {"type": "minecraft:model", "model": f"{MOD}:item/{item}"}}
         )
+
+    for crop in CROPS:
+        files[f"assets/{MOD}/models/item/{crop}_crux.json"] = _json({"parent": f"{MOD}:block/{crop}_crux"})
+
+    files[f"assets/{MOD}/models/item/insanium_farmland.json"] = _json({"parent": f"{MOD}:block/infused_farmland"})
 
     lang = {
         f"itemGroup.{MOD}": "Mystical Agradditions",
@@ -306,15 +297,15 @@ def generated() -> dict[str, bytes]:
     files[f"assets/{MOD}/lang/en_us.json"] = _json(lang)
 
     for crop in CROPS:
-        files[f"data/{MOD}/horizon/block/{crop}_crop.json"] = _json(CROP_BLOCK)
-        files[f"data/{MOD}/horizon/block/{crop}_crux.json"] = _json(CRUX_BLOCK)
+        files[f"data/{MOD}/sunrise/block/{crop}_crop.json"] = _json(CROP_BLOCK)
+        files[f"data/{MOD}/sunrise/block/{crop}_crux.json"] = _json(CRUX_BLOCK)
         files[f"data/{MOD}/loot_table/blocks/{crop}_crop.json"] = _json(
             _loot_crop(crop)
         )
         files[f"data/{MOD}/loot_table/blocks/{crop}_crux.json"] = _json(
             _loot_crux(f"{crop}_crux")
         )
-    files[f"data/{MOD}/horizon/block/insanium_farmland.json"] = _json(
+    files[f"data/{MOD}/sunrise/block/insanium_farmland.json"] = _json(
         FARMLAND_BLOCK
     )
     files[f"data/{MOD}/loot_table/blocks/insanium_farmland.json"] = _json(
@@ -322,7 +313,7 @@ def generated() -> dict[str, bytes]:
     )
 
     for item, decl in ITEM_DECLS.items():
-        files[f"data/{MOD}/horizon/item/{item}.json"] = _json(decl)
+        files[f"data/{MOD}/sunrise/item/{item}.json"] = _json(decl)
 
     for crop, material in SEED_MATERIALS.items():
         files[f"data/{MOD}/recipe/{crop}_seeds.json"] = _json(
@@ -357,142 +348,105 @@ def generated() -> dict[str, bytes]:
     return files
 
 
-def verbatim(addon: zipfile.ZipFile, parent: zipfile.ZipFile) -> dict[str, bytes]:
-    """Jar bytes copied as they are, plus the namespace-rewritten models."""
+def verbatim(addon: Path, parent: Path) -> dict[str, bytes]:
+    """Source bytes copied as they are, plus the namespace-rewritten models."""
     files: dict[str, bytes] = {}
 
-    def copy(jar: zipfile.ZipFile, source: str, target: str | None = None) -> None:
-        files[f"{target or source}"] = jar.read(source)
+    def copy(source: str, target: str | None = None) -> None:
+        files[target or source] = (addon / "src/main/resources" / source).read_bytes()
 
-    def rewrite(jar: zipfile.ZipFile, source: str, target: str) -> None:
-        text = jar.read(source).decode()
-        files[f"{target}"] = _rewrite_namespace(text).encode()
+    def copy_optional(source: str) -> None:
+        if (addon / "src/main/resources" / source).exists():
+            copy(source)
+
+    def rewrite(root: Path, source: str, target: str) -> None:
+        text = (root / "src/main/resources" / source).read_text(encoding="utf-8")
+        files[target] = _rewrite_namespace(text).encode()
 
     for crop in CROPS:
-        copy(
-            addon,
-            f"assets/{MOD}/textures/block/{crop}_crux.png",
-            f"assets/{MOD}/textures/block/{crop}_crux.png",
-        )
-        copy(
-            addon,
-            f"assets/{MOD}/textures/block/flower/{crop}_flower.png",
-        )
-        crop_animation = f"assets/{MOD}/textures/block/flower/{crop}_flower.png.mcmeta"
-        if crop_animation in addon.namelist():
-            copy(addon, crop_animation)
-        copy(
-            addon,
-            f"assets/{MOD}/textures/item/essence/{crop}_essence.png",
-        )
-        essence_animation = (
-            f"assets/{MOD}/textures/item/essence/{crop}_essence.png.mcmeta"
-        )
-        if essence_animation in addon.namelist():
-            copy(addon, essence_animation)
-        copy(addon, f"assets/{MOD}/textures/item/seeds/{crop}_seeds.png")
-        seeds_animation = f"assets/{MOD}/textures/item/seeds/{crop}_seeds.png.mcmeta"
-        if seeds_animation in addon.namelist():
-            copy(addon, seeds_animation)
+        copy(f"assets/{MOD}/textures/block/{crop}_crux.png")
+        copy(f"assets/{MOD}/textures/block/flower/{crop}_flower.png")
+        copy_optional(f"assets/{MOD}/textures/block/flower/{crop}_flower.png.mcmeta")
+        copy(f"assets/{MOD}/textures/item/essence/{crop}_essence.png")
+        copy_optional(f"assets/{MOD}/textures/item/essence/{crop}_essence.png.mcmeta")
+        copy(f"assets/{MOD}/textures/item/seeds/{crop}_seeds.png")
+        copy_optional(f"assets/{MOD}/textures/item/seeds/{crop}_seeds.png.mcmeta")
 
         # Crux model/blockstate serve the block item as they are.
-        copy(addon, f"assets/{MOD}/blockstates/{crop}_crux.json")
-        copy(addon, f"assets/{MOD}/models/block/{crop}_crux.json")
-        copy(addon, f"assets/{MOD}/models/item/{crop}_crux.json")
+        copy(f"assets/{MOD}/blockstates/{crop}_crux.json")
+        copy(f"assets/{MOD}/models/block/{crop}_crux.json")
 
-        # Crop blockstate + age-7 model, re-pointed from the parent's namespace.
-        rewrite(
-            addon,
-            f"assets/mysticalagriculture/blockstates/{crop}_crop.json",
-            f"assets/{MOD}/blockstates/{crop}_crop.json",
-        )
-        rewrite(
-            addon,
-            f"assets/mysticalagriculture/models/block/{crop}_crop.json",
-            f"assets/{MOD}/models/block/{crop}_crop.json",
-        )
-        # Seed/essence item models live in the parent's namespace in the jar.
-        rewrite(
-            addon,
-            f"assets/mysticalagriculture/models/item/{crop}_seeds.json",
-            f"assets/{MOD}/models/item/{crop}_seeds.json",
-        )
-        rewrite(
-            addon,
-            f"assets/mysticalagriculture/models/item/{crop}_essence.json",
-            f"assets/{MOD}/models/item/{crop}_essence.json",
-        )
+        # Crop blockstate, age-7 model, seed and essence item models: the add-on ships them in the parent's namespace.
+        for kind in ("blockstates", "models/block", "models/item"):
+            names = [f"{crop}_crop"] if kind != "models/item" else [f"{crop}_seeds", f"{crop}_essence"]
+            for name in names:
+                rewrite(addon, f"assets/mysticalagriculture/{kind}/{name}.json", f"assets/{MOD}/{kind}/{name}.json")
 
     for item in OWN_ITEM_MODELS:
-        copy(addon, f"assets/{MOD}/models/item/{item}.json")
+        copy(f"assets/{MOD}/models/item/{item}.json")
+    for texture in ("insanium_essence", "dragon_scale", "withering_soul"):
+        copy(f"assets/{MOD}/textures/item/{texture}.png")
+    copy(f"assets/{MOD}/blockstates/insanium_farmland.json", f"assets/{MOD}/blockstates/insanium_farmland.json")
+    files[f"assets/{MOD}/blockstates/insanium_farmland.json"] = _rewrite_namespace(
+        files[f"assets/{MOD}/blockstates/insanium_farmland.json"].decode()
+    ).encode()
 
-    copy(addon, f"assets/{MOD}/textures/item/insanium_essence.png")
-    copy(addon, f"assets/{MOD}/textures/item/dragon_scale.png")
-    copy(addon, f"assets/{MOD}/textures/item/withering_soul.png")
-    rewrite(
-        addon,
-        f"assets/{MOD}/models/item/insanium_farmland.json",
-        f"assets/{MOD}/models/item/insanium_farmland.json",
-    )
-    rewrite(
-        addon,
-        f"assets/{MOD}/blockstates/insanium_farmland.json",
-        f"assets/{MOD}/blockstates/insanium_farmland.json",
-    )
-
-    # The parent's shared stage models/textures and the infused-farmland models
-    # the add-on's blockstates name (MIT, parent jar).
+    # The parent's shared stage models and textures and the infused-farmland models the blockstates name.
     for age in range(8):
         rewrite(
             parent,
             f"assets/mysticalagriculture/models/block/mystical_resource_crop_{age}.json",
             f"assets/{MOD}/models/block/mystical_resource_crop_{age}.json",
         )
-        copy(
+        files[f"assets/{MOD}/textures/block/mystical_resource_crop_{age}.png"] = (
+            parent / f"src/main/resources/assets/mysticalagriculture/textures/block/mystical_resource_crop_{age}.png"
+        ).read_bytes()
+    for model in ("infused_farmland", "infused_farmland_moist"):
+        rewrite(
             parent,
-            f"assets/mysticalagriculture/textures/block/mystical_resource_crop_{age}.png",
-            f"assets/{MOD}/textures/block/mystical_resource_crop_{age}.png",
+            f"assets/mysticalagriculture/models/block/{model}.json",
+            f"assets/{MOD}/models/block/{model}.json",
         )
-    rewrite(
-        parent,
-        "assets/mysticalagriculture/models/block/infused_farmland.json",
-        f"assets/{MOD}/models/block/infused_farmland.json",
-    )
-    rewrite(
-        parent,
-        "assets/mysticalagriculture/models/block/infused_farmland_moist.json",
-        f"assets/{MOD}/models/block/infused_farmland_moist.json",
-    )
     return files
+
+
+# Files that differ from 9.0.5 on purpose, with the reason; `--check` prints them and fails on any other drift.
+INTENDED = {
+    f"data/{MOD}/recipe/nether_star_seeds.json": "F1: crafting seeds, 9.0.5 uses the Infusion Altar (O1)",
+    f"data/{MOD}/recipe/dragon_egg_seeds.json": "F1: crafting seeds, 9.0.5 uses the Infusion Altar (O1)",
+    f"data/{MOD}/recipe/nether_star_crux.json": "F2: no crop_enabled condition (O2)",
+    f"data/{MOD}/recipe/dragon_egg_crux.json": "F2: no crop_enabled condition (O2)",
+    f"data/{MOD}/loot_table/blocks/<crop>_crop.json": "9.0.5 has none: the drops are code; fallback for paths loot_drops does not hear (CL1)",
+}
+
+
+def commit_problem(path: Path, expected: str, name: str) -> str | None:
+    result = subprocess.run(
+        ["git", "-C", str(path), "rev-parse", "--short=7", "HEAD"], capture_output=True, text=True, check=False
+    )
+    if result.returncode != 0 or result.stdout.strip() != expected:
+        return f"{name} {path} is not a git checkout at {expected} (got {result.stdout.strip() or 'none'})"
+    return None
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--jar", type=Path, default=DEFAULT_JAR)
-    parser.add_argument("--parent-jar", type=Path, default=DEFAULT_PARENT_JAR)
+    parser.add_argument("--src", type=Path)
+    parser.add_argument("--parent-src", type=Path)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
 
-    data = args.jar.read_bytes()
-    digest = hashlib.sha1(data).hexdigest()
-    if digest != JAR_SHA1:
-        print(f"{args.jar}: SHA-1 {digest} is not the ATM10 file {JAR_SHA1}", file=sys.stderr)
-        return 1
-    if hashlib.sha256(data).hexdigest() != JAR_SHA256:
-        print(f"{args.jar}: SHA-256 differs from the recorded ATM10 file", file=sys.stderr)
-        return 1
-    parent_digest = hashlib.sha1(args.parent_jar.read_bytes()).hexdigest()
-    if parent_digest != PARENT_JAR_SHA1:
-        print(
-            f"{args.parent_jar}: SHA-1 {parent_digest} is not the parent 8.0.29 file "
-            f"{PARENT_JAR_SHA1} (the shared crop-stage/farmland models come from it)",
-            file=sys.stderr,
-        )
-        return 1
+    if args.src is None or args.parent_src is None:
+        print("refusing: --src (MysticalAgradditions f376538) and --parent-src (MysticalAgriculture e78eb78) are required", file=sys.stderr)
+        return 2
+    for path, commit, name in ((args.src, SRC_COMMIT, "--src"), (args.parent_src, PARENT_COMMIT, "--parent-src")):
+        problem = commit_problem(path, commit, name)
+        if problem:
+            print(f"refusing: {problem}", file=sys.stderr)
+            return 2
 
     wanted = generated()
-    with zipfile.ZipFile(args.jar) as addon, zipfile.ZipFile(args.parent_jar) as parent:
-        wanted.update(verbatim(addon, parent))
+    wanted.update(verbatim(args.src, args.parent_src))
 
     changed = 0
     for name, content in sorted(wanted.items()):
@@ -506,10 +460,11 @@ def main() -> int:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(content)
 
-    print(
-        f"{len(wanted)} files, {changed} {'pending' if args.check else 'written'}"
-        f" (addon sha1 {digest})"
-    )
+    if args.check:
+        print("differs from 9.0.5 on purpose:")
+        for name, reason in INTENDED.items():
+            print(f"  {name}: {reason}")
+    print(f"{len(wanted)} files, {changed} {'pending' if args.check else 'written'} (addon {SRC_COMMIT}, parent {PARENT_COMMIT})")
     return 1 if args.check and changed else 0
 
 
