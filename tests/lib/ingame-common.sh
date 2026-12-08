@@ -217,7 +217,7 @@ test_count(){ # CONDITION...: the count `execute if CONDITION` reports, 0 when t
 import json, re, sys
 d = json.load(sys.stdin)
 chat = " ".join(str(x) for x in d.get("chat", []))
-m = re.search(r"count:\s*(\d+)", chat)
+m = re.search(r"count:\s*(\d+)", chat, re.I)
 if m:
     print(m.group(1))
 elif "Test passed" in chat:
