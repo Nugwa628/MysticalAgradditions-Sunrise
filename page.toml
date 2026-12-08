@@ -1,0 +1,27 @@
+# The mod's page in the Sunrise mod registry (https://github.com/sunrise-org/sunrise-mods). `cargo sunrise-mod build`
+# writes it to target/sunrise-mod/mysticalagradditions.page.tar. name, authors, homepage and issues default to
+# sunrise-mod.toml; the icon is icon.png beside it.
+
+summary = "Mystical Agradditions on Sunrise: the tier-6 crops, essences and cruxes, an add-on of Mystical Agriculture. An early scaffold."
+
+description = """
+A Sunrise (Minecraft 26.3) port of **Mystical Agradditions**, the add-on of Mystical Agriculture, carried over from
+AdLf0208's Horizon port. **It requires Mystical Agriculture**: it uses that mod's essences and seed materials by id.
+
+- **Six tier-6 crops.** Nether Star, Dragon Egg, Gaia Spirit, Awakened Draconium, Neutronium and Nitro Crystal, each
+  with its crop block, seeds, essence and crux.
+- **Insanium.** Insanium Essence and Insanium Farmland.
+- **Recipes.** Five recipes: the Nether Star and Dragon Egg seeds and cruxes, and the Insanium Farmland.
+- **What is not here yet.** The crux-gated growth and the harvest are not ported to Sunrise. The Wither's Withering
+  Soul drop is not wired up. The Dragon Scale item exists, but nothing in this release drops it: the Ender Dragon
+  does not leave Dragon Scales yet.
+
+This is an early alpha scaffold, not the full mod.
+
+**Credits and licences.** Mystical Agradditions is by BlakeBr0 (MIT), an add-on of his Mystical Agriculture. This is
+a Sunrise port of AdLf0208's Horizon port (MIT), a clean-room Rust rewrite; the textures, models and language files
+are the original's. The port is MIT. Not endorsed by the original author.
+"""
+
+# Up to eight ids from registry/categories.toml in sunrise-mods.
+categories = ["game-mechanics", "magic"]
