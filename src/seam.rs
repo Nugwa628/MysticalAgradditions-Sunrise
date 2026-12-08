@@ -1,0 +1,237 @@
+//! This add-on's own namespace and the Mystical Agriculture ids it names, mirroring that mod's `seam` (no Cargo dependency).
+
+/// This add-on's own content namespace (D4: every block and item it adds lives here).
+pub const NAMESPACE: &str = "mysticalagradditions";
+/// The tier the six crops, insanium essence and insanium farmland belong to (`CropTier.SIX`).
+pub const INSANIUM_TIER: u8 = ma::MAX_TIER + 1;
+
+/// The Mystical Agriculture side: values must equal the same-named constants in its `seam` module.
+pub mod ma {
+    /// The parent's mod id and namespace, a required entry in `sunrise-mod.toml` `[dependencies]`.
+    pub const NAMESPACE: &str = "mysticalagriculture";
+    /// The lowest parent version this add-on accepts (`>=` in `sunrise-mod.toml`).
+    pub const MIN_VERSION: &str = "0.1.0-alpha.1";
+    /// The parent's tier-1 essence item.
+    pub const INFERIUM_ESSENCE: &str = "mysticalagriculture:inferium_essence";
+    /// The parent's inferium seeds item.
+    pub const INFERIUM_SEEDS: &str = "mysticalagriculture:inferium_seeds";
+    /// The parent's inferium crop block.
+    pub const INFERIUM_CROP: &str = "mysticalagriculture:inferium_crop";
+    /// The parent's farmland recipe group, which the insanium farmland recipe joins.
+    pub const FARMLAND_RECIPE_GROUP: &str = "mysticalagriculture:farmland";
+    /// The parent's highest tier (supremium); this add-on's tier sits above it.
+    pub const MAX_TIER: u8 = 5;
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::runtime;
+    use std::cmp::Ordering;
+    use std::path::{Path, PathBuf};
+
+    const MANIFEST: &str = include_str!("../sunrise-mod.toml");
+    const INSANIUM_FARMLAND_RECIPE: &str =
+        include_str!("../data/mysticalagradditions/recipe/insanium_farmland.json");
+    const MA_ITEMS: [&str; 2] = [ma::INFERIUM_ESSENCE, ma::INFERIUM_SEEDS];
+    const MA_BLOCKS: [&str; 1] = [ma::INFERIUM_CROP];
+
+    fn section_value(text: &str, section: Option<&str>, key: &str) -> Option<String> {
+        let mut current = None;
+        text.lines().find_map(|line| {
+            let line = line.trim();
+            if let Some(name) = line.strip_prefix('[').and_then(|l| l.strip_suffix(']')) {
+                current = Some(name.to_owned());
+                return None;
+            }
+            let (k, v) = line.split_once('=')?;
+            (current.as_deref() == section && k.trim() == key).then(|| v.trim().to_owned())
+        })
+    }
+
+    fn is_id_part(part: &str, allow_slash: bool) -> bool {
+        !part.is_empty()
+            && part.chars().all(|c| {
+                c.is_ascii_lowercase()
+                    || c.is_ascii_digit()
+                    || matches!(c, '_' | '-' | '.')
+                    || (allow_slash && c == '/')
+            })
+    }
+
+    fn assert_id_in(id: &str, namespace: &str) {
+        let (ns, path) = id
+            .split_once(':')
+            .unwrap_or_else(|| panic!("{id} is not namespace:path"));
+        assert!(is_id_part(ns, false), "{id}: bad namespace");
+        assert!(is_id_part(path, true), "{id}: bad path");
+        assert_eq!(ns, namespace, "{id} is outside {namespace}");
+    }
+
+    fn own_ids() -> Vec<&'static str> {
+        let crops = runtime::CROPS
+            .iter()
+            .flat_map(|crop| [crop.block, crop.seeds, crop.essence, crop.crux]);
+        crops
+            .chain([
+                runtime::FARMLAND,
+                runtime::WITHERING_SOUL,
+                runtime::DRAGON_SCALE,
+            ])
+            .collect()
+    }
+
+    fn ma_content_file(root: &Path, kind: &str, id: &str) -> PathBuf {
+        let (namespace, path) = id.split_once(':').expect("namespace:path");
+        root.join("data")
+            .join(namespace)
+            .join("sunrise")
+            .join(kind)
+            .join(format!("{path}.json"))
+    }
+
+    fn semver_at_least(version: &str, min: &str) -> bool {
+        fn parse(v: &str) -> (Vec<u64>, Option<Vec<&str>>) {
+            let (core, pre) = match v.split_once('-') {
+                Some((core, pre)) => (core, Some(pre.split('.').collect())),
+                None => (v, None),
+            };
+            let core = core
+                .split('.')
+                .map(|n| n.parse().expect("numeric core"))
+                .collect();
+            (core, pre)
+        }
+        fn pre_cmp(a: &[&str], b: &[&str]) -> Ordering {
+            for (x, y) in a.iter().zip(b) {
+                let order = match (x.parse::<u64>(), y.parse::<u64>()) {
+                    (Ok(x), Ok(y)) => x.cmp(&y),
+                    (Ok(_), Err(_)) => Ordering::Less,
+                    (Err(_), Ok(_)) => Ordering::Greater,
+                    (Err(_), Err(_)) => x.cmp(y),
+                };
+                if order != Ordering::Equal {
+                    return order;
+                }
+            }
+            a.len().cmp(&b.len())
+        }
+        let ((core, pre), (min_core, min_pre)) = (parse(version), parse(min));
+        let order = core.cmp(&min_core).then_with(|| match (&pre, &min_pre) {
+            (None, None) => Ordering::Equal,
+            (None, Some(_)) => Ordering::Greater,
+            (Some(_), None) => Ordering::Less,
+            (Some(a), Some(b)) => pre_cmp(a, b),
+        });
+        order != Ordering::Less
+    }
+
+    #[test]
+    fn semver_at_least_follows_semver_precedence() {
+        assert!(semver_at_least("0.1.0-alpha.1", "0.1.0-alpha.1"));
+        assert!(semver_at_least("0.1.0-alpha.2", "0.1.0-alpha.1"));
+        assert!(semver_at_least("0.1.0-beta", "0.1.0-alpha.1"));
+        assert!(semver_at_least("0.1.0", "0.1.0-alpha.1"));
+        assert!(semver_at_least("0.2.0-alpha.1", "0.1.0"));
+        assert!(!semver_at_least("0.1.0-alpha", "0.1.0-alpha.1"));
+        assert!(!semver_at_least("0.0.9", "0.1.0-alpha.1"));
+    }
+
+    #[test]
+    fn the_manifest_id_is_this_namespace() {
+        assert_eq!(
+            section_value(MANIFEST, None, "id").as_deref(),
+            Some(format!("\"{NAMESPACE}\"").as_str())
+        );
+    }
+
+    #[test]
+    fn the_parent_is_a_required_dependency_at_the_minimum_version() {
+        let declared = section_value(MANIFEST, Some("dependencies"), ma::NAMESPACE);
+        assert_eq!(
+            declared.as_deref(),
+            Some(format!("\">={}\"", ma::MIN_VERSION).as_str()),
+            "a plain version string is required; an inline table could make it optional"
+        );
+    }
+
+    #[test]
+    fn every_parent_id_is_a_well_formed_id_in_the_parent_namespace() {
+        for id in MA_ITEMS
+            .into_iter()
+            .chain(MA_BLOCKS)
+            .chain([ma::FARMLAND_RECIPE_GROUP])
+        {
+            assert_id_in(id, ma::NAMESPACE);
+        }
+    }
+
+    #[test]
+    fn the_parent_ids_have_the_canonical_values() {
+        assert_eq!(ma::INFERIUM_ESSENCE, "mysticalagriculture:inferium_essence");
+        assert_eq!(ma::INFERIUM_SEEDS, "mysticalagriculture:inferium_seeds");
+        assert_eq!(ma::INFERIUM_CROP, "mysticalagriculture:inferium_crop");
+        assert_eq!(ma::FARMLAND_RECIPE_GROUP, "mysticalagriculture:farmland");
+    }
+
+    #[test]
+    fn every_own_id_stays_in_this_namespace() {
+        assert_ne!(NAMESPACE, ma::NAMESPACE);
+        for id in own_ids() {
+            assert_id_in(id, NAMESPACE);
+        }
+    }
+
+    #[test]
+    fn insanium_is_the_tier_above_the_parent_tiers() {
+        assert_eq!(ma::MAX_TIER, 5);
+        assert_eq!(INSANIUM_TIER, 6);
+    }
+
+    #[test]
+    fn the_insanium_farmland_recipe_joins_the_parent_farmland_group() {
+        assert!(
+            INSANIUM_FARMLAND_RECIPE
+                .contains(&format!("\"group\": \"{}\"", ma::FARMLAND_RECIPE_GROUP)),
+            "{INSANIUM_FARMLAND_RECIPE}"
+        );
+        assert!(INSANIUM_FARMLAND_RECIPE.contains(&format!("\"id\": \"{}\"", runtime::FARMLAND)));
+    }
+
+    #[test]
+    #[ignore = "needs a Mystical Agriculture checkout: MA_WITH=<path> cargo test -- --ignored"]
+    fn the_parent_checkout_ships_every_id_this_add_on_names() {
+        let root = PathBuf::from(std::env::var("MA_WITH").expect("MA_WITH is not set"));
+        let manifest = std::fs::read_to_string(root.join("sunrise-mod.toml"))
+            .unwrap_or_else(|e| panic!("{}: {e}", root.display()));
+        assert_eq!(
+            section_value(&manifest, None, "id").as_deref(),
+            Some(format!("\"{}\"", ma::NAMESPACE).as_str())
+        );
+        let version = section_value(&manifest, None, "version").expect("parent version");
+        let version = version.trim_matches('"');
+        assert!(
+            semver_at_least(version, ma::MIN_VERSION),
+            "parent {version} is below >={}",
+            ma::MIN_VERSION
+        );
+        for item in MA_ITEMS {
+            assert!(
+                ma_content_file(&root, "item", item).is_file(),
+                "parent has no item {item}"
+            );
+        }
+        for block in MA_BLOCKS {
+            assert!(
+                ma_content_file(&root, "block", block).is_file(),
+                "parent has no block {block}"
+            );
+        }
+        let seam = std::fs::read_to_string(root.join("src/seam.rs")).expect("parent src/seam.rs");
+        assert!(seam.contains(&format!("pub const MAX_TIER: u8 = {};", ma::MAX_TIER)));
+        assert!(seam.contains(&format!(
+            "pub const FARMLAND_RECIPE_GROUP: &str = \"{}\";",
+            ma::FARMLAND_RECIPE_GROUP
+        )));
+    }
+}

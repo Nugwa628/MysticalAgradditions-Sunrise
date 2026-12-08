@@ -13,7 +13,7 @@ credits = "Mystical Agradditions was created by BlakeBr0 (github.com/BlakeBr0/My
 side = "both"
 
 [dependencies]
-# D4: the add-on keeps its own namespace and needs the parent mod's items (essences, seed materials) by id.
+# D4: the add-on keeps its own namespace and needs the parent mod's items by id; src/seam.rs lists them.
 mysticalagriculture = ">=0.1.0-alpha.1"
 
 [native]

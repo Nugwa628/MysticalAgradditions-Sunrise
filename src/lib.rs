@@ -4,7 +4,10 @@
 //! table, the crux gate, the tier-6 harvest counts and the two mob-drop rolls, with no `mod_api` types, so `cargo test`
 //! runs them without the game. The Horizon game glue that used them is archived in `docs/horizon/` and is not yet
 //! ported, so this root registers no hooks.
+//!
+//! [`seam`] holds this add-on's own namespace and the Mystical Agriculture ids it names.
 pub mod runtime;
+pub mod seam;
 
 use mod_api::{self, Hooks};
 
