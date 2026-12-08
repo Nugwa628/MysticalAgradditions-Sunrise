@@ -1,7 +1,7 @@
 id = "mysticalagradditions"
 name = "Mystical Agradditions"
 version = "0.1.0-alpha.1"
-description = "Mystical Agradditions on Sunrise, an add-on of Mystical Agriculture (scaffold, not released). It carries the Horizon port's tier-6 content: six crops (nether star, dragon egg, gaia spirit, awakened draconium, neutronium, nitro crystal) with their seeds, essences and cruxes, insanium essence and insanium farmland, and five recipes. The crux-gated growth, the harvest and the Wither's withering soul are not yet ported to Sunrise. The Ender Dragon's dragon scale has no source here. A port of AdLf0208's Horizon port of Mystical Agradditions by BlakeBr0."
+description = "Mystical Agradditions on Sunrise, an add-on of Mystical Agriculture (scaffold, not released). It carries the Horizon port's tier-6 content: six crops (nether star, dragon egg, gaia spirit, awakened draconium, neutronium, nitro crystal) with their seeds, essences and cruxes, insanium essence and insanium farmland, and five recipes. A crop grows only over its own crux, refuses bone meal and drops its essence when ripe; a dying Wither may leave a withering soul. At this Sunrise build the Ender Dragon's death does not reach the mob-drop hook, so the dragon scale has no source. A port of AdLf0208's Horizon port of Mystical Agradditions by BlakeBr0."
 authors = ["Sunrise port: nugwa", "Horizon port: AdLf0208", "BlakeBr0"]
 license = "MIT"
 license_url = "https://github.com/Nugwa628/MysticalAgradditions-Sunrise/blob/main/LICENSE"

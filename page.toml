@@ -12,9 +12,11 @@ AdLf0208's Horizon port. **It requires Mystical Agriculture**: it uses that mod'
   with its crop block, seeds, essence and crux.
 - **Insanium.** Insanium Essence and Insanium Farmland.
 - **Recipes.** Five recipes: the Nether Star and Dragon Egg seeds and cruxes, and the Insanium Farmland.
-- **What is not here yet.** The crux-gated growth and the harvest are not ported to Sunrise. The Wither's Withering
-  Soul drop is not wired up. The Dragon Scale item exists, but nothing in this release drops it: the Ender Dragon
-  does not leave Dragon Scales yet.
+- **Growth and harvest.** A crop grows only while its own crux stands two blocks below it, bone meal never grows it,
+  and a ripe crop drops one essence and one seed.
+- **Withering Soul.** A dying Wither may leave a Withering Soul (35%), unless the `mob_drops` game rule is off.
+- **What is not here yet.** The Dragon Scale item exists, but nothing in this release drops it: at this Sunrise build
+  the Ender Dragon's death does not reach the mob-drop hook, so it does not leave Dragon Scales.
 
 This is an early alpha scaffold, not the full mod.
 
