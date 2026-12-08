@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "group": "mysticalagradditions:cruxes",
   "pattern": [
     "ESE",
     "WDW",

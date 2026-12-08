@@ -15,7 +15,12 @@
             },
             {
               "type": "minecraft:item",
-              "name": "minecraft:dirt"
+              "name": "minecraft:dirt",
+              "functions": [
+                {
+                  "function": "minecraft:explosion_decay"
+                }
+              ]
             }
           ]
         }
