@@ -7,14 +7,15 @@ Targets game 26.3 on Sunrise Dev `814d486a73389a36d02a4e5b1e04e43edd13a439`, the
 Requires Mystical Agriculture (`mysticalagriculture >= 0.1.0-alpha.1`, decision D4: the add-on keeps its own
 namespace and uses the parent mod's items by id). Release and install Mystical Agriculture first.
 
-First Sunrise scaffold of Mystical Agradditions, carried over from AdLf0208's Horizon 0.2.1 port:
+First Sunrise release of Mystical Agradditions (Slice 1, Horizon 0.2.1 parity):
 
 - Six tier-6 crops (Nether Star, Dragon Egg, Gaia Spirit, Awakened Draconium, Neutronium, Nitro Crystal) with their
-  crop blocks, seeds, essences and cruxes.
-- Insanium Essence and Insanium Farmland, and five recipes.
-- The Dragon Scale and Withering Soul items, with the drop rules as a unit-tested runtime (`src/runtime.rs`).
-- `LICENSE` and `LICENSE-NOTICE.md` (MIT, BlakeBr0 and the Horizon port) travel in the package.
+  crop blocks, seeds, essences, cruxes, crux-gated random-tick growth, bone-meal refusal, and tier-6 harvest drops.
+- Insanium Essence and Insanium Farmland (with silk-touch and `explosion_decay` dirt/essence loot table), and five recipes.
+- The Dragon Scale and Withering Soul items, with the Wither's 35% Withering Soul drop wired via `living_drops`
+  (honouring `minecraft:mob_drops`) and the pure drop rules tested in `src/runtime.rs`.
+- `LICENSE` and `LICENSE-NOTICE.md` (MIT) travel in the package.
 - Registry page (`page.toml`, `icon.png`) and the release workflow (`.github/workflows/sunrise-release.yml`).
 
-Known gaps: the crux-gated growth and the harvest are not ported to Sunrise; the Wither's Withering Soul drop is not
-wired up; nothing drops the Dragon Scale, so the Ender Dragon leaves none.
+Known gaps: the Ender Dragon's Dragon Scale drop is Engine-blocked at Sunrise `814d486` (`living_drops` does not fire
+for the dragon), so the Dragon Scale item has no survival drop yet.

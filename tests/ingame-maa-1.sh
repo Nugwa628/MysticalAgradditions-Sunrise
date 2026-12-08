@@ -361,7 +361,7 @@ cmd "summon minecraft:ender_dragon $KX.5 $((Y + 6)) $KZ.5"; w 10
 cmd "kill @e[type=minecraft:ender_dragon]"
 t=0
 while [ $t -lt 400 ] && [ "$(entity_count type=minecraft:ender_dragon)" != 0 ]; do w 20; t=$((t + 20)); done
-D2="D2 a killed ender dragon leaves 0 dragon_scale (Engine-blocked at 814d486; flips when e-dragon clears)"
+D2="D2 /kill removes the ender dragon with 0 dragon_scale (smoke check; Engine-blocked at 814d486 per source audit)"
 if [ "$(entity_count type=minecraft:ender_dragon)" = 0 ]; then
   ok "SETUP the ender dragon is gone within $t ticks of the kill"
   w 20

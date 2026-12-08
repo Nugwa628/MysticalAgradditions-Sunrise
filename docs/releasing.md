@@ -19,7 +19,7 @@ Agriculture's registry entry first; the check below needs its source via `--with
 
 ## Before any release (local, read-only)
 
-1. `cargo sunrise-mod check --with /home/sirus/code/mysticalagriculture-sunrise/repos/MysticalAgriculture-Sunrise`: no warning about `icon.png` or `page.toml`.
+1. `cargo sunrise-mod check --with ../MysticalAgriculture-Sunrise`: no warning about `icon.png` or `page.toml`.
 2. `tools/name-gate.sh` exits 0.
 3. `tools/licence-gate.sh` exits 0 (add `--smod <built .smod>` once built).
 4. Pre-release SemVer: the first version is `0.1.0-alpha.1`. The tag `v<version>` must not already exist.
