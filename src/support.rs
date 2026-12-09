@@ -1,4 +1,4 @@
-//! The game glue: the tier-6 crops' Part, the loot hook and the mob-drop hook.
+//! The game glue: the tier-6 crops' Part, the two harvest hooks and the mob-drop hook.
 //!
 //! Every decision here is [`crate::runtime`]'s; this module only reads the state and the
 //! blocks around it through the level, and turns the result into a `Flow`, an `Option<bool>`
@@ -8,14 +8,16 @@
 use std::sync::OnceLock;
 
 use mod_api::{
-    self, BlockDropsEvent, BlockKey, BlockPart, BlockPos, BlockState, EntityRef, Flow,
-    GameRuleReadError, GameRuleValue, HookList, Host, HostBlockStates, IsBonemealSuccessEvent,
+    self, BlockDropsEvent, BlockKey, BlockMetadata, BlockPart, BlockPos, BlockState, EntityRef,
+    Flow, GameRuleReadError, GameRuleValue, HostBlockStates, IsBonemealSuccessEvent,
     IsValidBonemealTargetEvent, ItemDrop, ItemKey, ItemStack, LevelHost, LevelRandomHost,
     LevelSide, LevelWriteHost, LivingDropsEvent, LootDropsEvent, RandomTickEvent, Registrar,
-    ServerHost, StackWriteError,
+    ServerHost,
 };
 
+use crate::drops::{self, Drop};
 use crate::runtime::{self, Crop};
+use crate::{config, seam};
 
 /// The state property a crop's age is read from (vanilla `CropBlock.AGE`).
 const AGE: &str = "age";
@@ -31,6 +33,9 @@ struct Entry {
 
 /// The six crops, resolved once at registration and indexed like `runtime::CROPS`.
 static ENTRIES: OnceLock<[Entry; runtime::CROPS.len()]> = OnceLock::new();
+
+/// The parent's fertilized essence, the ripe harvest's 10% extra stack.
+static FERTILIZED: OnceLock<ItemKey> = OnceLock::new();
 
 /// Resolve the content's ids and attach the growth Part to every crop block.
 ///
@@ -55,7 +60,9 @@ pub(super) fn register(r: &mut dyn Registrar) {
     }
     let withering_soul = r.item_key(runtime::WITHERING_SOUL);
     let dragon_scale = r.item_key(runtime::DRAGON_SCALE);
+    let fertilized = r.item_key(seam::ma::FERTILIZED_ESSENCE);
     let _ = ENTRIES.set(entries);
+    let _ = FERTILIZED.set(fertilized);
     let _ = MOB_KEYS.set(MobKeys {
         withering_soul,
         dragon_scale,
@@ -164,45 +171,95 @@ fn age_in(text: &str) -> Option<u8> {
         .and_then(|age| age.parse().ok())
 }
 
-/// A non-explosion break of a tier-6 crop (owned by `maa-2-rust-drops`); a stub until that lane lands.
-pub(super) fn on_block_drops(_: &dyn LevelHost, _: &mut BlockDropsEvent<'_>) {}
-
-/// `MysticalCropBlock.getDrops` for a broken crop: replace the rolled list with the tier's
-/// essence and seeds. Tier 6's counts are deterministic (`ModCropTiers.SIX` turns the
-/// secondary seed drop off), so nothing is drawn from the level's random stream.
-pub(super) fn on_loot_drops(host: &mut dyn ServerHost, event: &mut LootDropsEvent<'_, '_>) {
-    let Some((_, state)) = event.context.block else {
+/// `MysticalCropBlock.getDrops` for every non-explosion break of a tier-6 crop: replace the
+/// prepared drops with the harvest. An empty list (creative, `block_drops` off) stays empty.
+pub(super) fn on_block_drops(level: &dyn LevelHost, event: &mut BlockDropsEvent<'_>) {
+    if event.drops.is_empty() {
+        return;
+    }
+    let Some(entry) = entry_for(event.state) else {
         return;
     };
+    let Some(age) = age_of_state(&level.block_states(), event.state) else {
+        return;
+    };
+    let Some(stacks) = harvest_stacks(entry, age) else {
+        return;
+    };
+    let replaced: Vec<ItemDrop> = stacks
+        .into_iter()
+        .enumerate()
+        .filter_map(|(index, (item, count))| {
+            let template = event.drops.get(index).or_else(|| event.drops.get(0))?;
+            Some(ItemDrop::new(
+                ItemStack::new(item, count)?,
+                template.position(),
+                template.delta_movement(),
+                template.pickup_delay(),
+            ))
+        })
+        .collect();
+    event.drops.clear();
+    for drop in replaced {
+        // A resolved key with a count of one is always a valid stack.
+        let _ = event.drops.push(drop);
+    }
+}
+
+/// `MysticalCropBlock.getDrops` for an explosion break of a tier-6 crop, the one break
+/// `block_drops` does not hear: replace the rolled loot with the harvest. Every other break
+/// runs `block_drops` too, so answering here as well would roll the harvest twice.
+pub(super) fn on_loot_drops(host: &mut dyn ServerHost, event: &mut LootDropsEvent<'_, '_>) {
+    let context = event.context;
+    let Some((_, state)) = context.block else {
+        return;
+    };
+    if context.explosion.is_none() || event.drops.is_empty() {
+        return;
+    }
     let Some(entry) = entry_for(state) else {
         return;
     };
-    let Some(age) = age_of_state(host, state) else {
+    let Some(age) = age_of_state(&host.block_states(), state) else {
         return;
     };
-    let harvest = runtime::harvest(age);
-
+    let Some(stacks) = harvest_stacks(entry, age) else {
+        return;
+    };
     let drops = &mut *event.drops;
     drops.clear();
-    push(drops, entry.essence, harvest.essence);
-    push(drops, entry.seeds, harvest.seeds);
-}
-
-/// Push `count` of `item` when the tier drops any; a refused stack is skipped.
-fn push(drops: &mut HookList<'_, ItemStack, StackWriteError>, item: ItemKey, count: u32) {
-    if count == 0 {
-        return;
-    }
-    if let Some(stack) = ItemStack::new(item, count) {
-        let _ = drops.push(stack);
+    for (item, count) in stacks {
+        if let Some(stack) = ItemStack::new(item, count) {
+            // The list logs a refused entry itself.
+            let _ = drops.push(stack);
+        }
     }
 }
 
-/// The crop's `age`, read from the host's own state table (the loot hook is given the state
+/// [`drops::plan`] for `entry` at `age` as `(item, count)` stacks, rolled from the mod's own
+/// source at the parent's default chance; `None` before registration resolved the keys.
+fn harvest_stacks(entry: Entry, age: u8) -> Option<Vec<(ItemKey, u32)>> {
+    let fertilized = *FERTILIZED.get()?;
+    let stacks = drops::plan(age, drops::next_f64, drops::FERTILIZED_ESSENCE_CHANCE);
+    Some(
+        stacks
+            .into_iter()
+            .map(|(drop, count)| {
+                let item = match drop {
+                    Drop::Essence => entry.essence,
+                    Drop::Seeds => entry.seeds,
+                    Drop::Fertilized => fertilized,
+                };
+                (item, count)
+            })
+            .collect(),
+    )
+}
+
+/// The crop's `age`, read from the host's own state table (both drop hooks are given the state
 /// itself, and the block is already gone from the world).
-fn age_of_state(host: &dyn Host, state: BlockState) -> Option<u8> {
-    let metadata = host.block_states();
-    state.property(&metadata, AGE).ok().flatten()?.parse().ok()
+fn age_of_state(states: &impl BlockMetadata, state: BlockState) -> Option<u8> {
+    state.property(states, AGE).ok().flatten()?.parse().ok()
 }
 
 /// The `mob_drops` answer as [`runtime::MobLoot`]: only an explicit `false` turns the
@@ -229,7 +286,8 @@ struct MobKeys {
 static MOB_KEYS: OnceLock<MobKeys> = OnceLock::new();
 
 /// `MobDropHandler.onLivingDrops` (9.0.5): a dying Wither leaves one `withering_soul` on its
-/// 35 % roll, and a dying Ender Dragon leaves eight `dragon_scale`; `mob_drops` off means no
+/// configured roll (35 % by default), and a dying Ender Dragon leaves the configured stack of
+/// `dragon_scale` (eight by default); `mob_drops` off means no
 /// handler. The stacks join the entity's own collected drops, so nothing spawns before the
 /// game does. At Sunrise `814d486` the dragon's death does not reach `living_drops`, so its
 /// branch is unreachable there.
@@ -244,7 +302,17 @@ pub(super) fn on_living_drops(host: &mut dyn ServerHost, event: &mut LivingDrops
     let Some(entity) = host.entity(event.entity) else {
         return;
     };
-    let drawn = runtime::mob_drops(event.kind, soul_roll(host, entity, event.kind), loot);
+    let config = config::current();
+    let tuning = runtime::MobTuning {
+        withering_soul_chance: config.withering_soul_chance,
+        dragon_scales_amount: config.dragon_scales_amount,
+    };
+    let drawn = runtime::mob_drops(
+        event.kind,
+        soul_roll(host, entity, event.kind),
+        loot,
+        tuning,
+    );
     if drawn.withering_souls == 0 && drawn.dragon_scales == 0 {
         return;
     }

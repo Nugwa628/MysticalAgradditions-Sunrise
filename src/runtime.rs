@@ -140,12 +140,12 @@ pub fn harvest(age: u8) -> Harvest {
     }
 }
 
-/// `config/ModConfigs.java`'s `witheringSoulChance` (default 0.35): the chance a
-/// killed Wither leaves one `withering_soul` (`MobDropsHandler.onLivingDrops`).
+/// `config/ModConfigs.java`'s `witheringSoulChance` default (0.35): the chance a
+/// killed Wither leaves one `withering_soul` unless the config changes it.
 pub const WITHERING_SOUL_CHANCE: f64 = 0.35;
 
-/// `config/ModConfigs.java`'s `dragonScalesAmount` (default 8): the stack an Ender
-/// Dragon leaves (`MobDropsHandler.onLivingDrops`).
+/// `config/ModConfigs.java`'s `dragonScalesAmount` default (8): the stack an Ender
+/// Dragon leaves unless the config changes it.
 pub const DRAGON_SCALES_AMOUNT: u32 = 8;
 
 /// `ModItems.WITHERING_SOUL`, the Wither's drop.
@@ -180,23 +180,40 @@ pub struct MobDrops {
     pub dragon_scales: u32,
 }
 
+/// The two configured values `MobDropsHandler.onLivingDrops` reads.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct MobTuning {
+    /// `witheringSoulChance`, 0.0 to 1.0.
+    pub withering_soul_chance: f64,
+    /// `dragonScalesAmount`, 0 to 64.
+    pub dragon_scales_amount: u32,
+}
+
+impl Default for MobTuning {
+    fn default() -> Self {
+        Self {
+            withering_soul_chance: WITHERING_SOUL_CHANCE,
+            dragon_scales_amount: DRAGON_SCALES_AMOUNT,
+        }
+    }
+}
+
 /// `MobDropsHandler.onLivingDrops` for a dying mob of `kind`, given the 0..1 `roll`
-/// the handler draws for the Wither (`Math.random() < witheringSoulChance`) and the
-/// `do_mob_loot` answer `loot`.
+/// the handler draws for the Wither (`Math.random() < witheringSoulChance`), the
+/// `do_mob_loot` answer `loot` and the configured `tuning`.
 ///
-/// A Wither leaves one `withering_soul` when `roll` is under
-/// [`WITHERING_SOUL_CHANCE`]; an Ender Dragon leaves [`DRAGON_SCALES_AMOUNT`]
-/// `dragon_scale` with no roll at all; every other kind, and a disabled
-/// `do_mob_loot`, adds nothing.
+/// A Wither leaves one `withering_soul` when `roll` is under the configured
+/// chance; an Ender Dragon leaves the configured amount of `dragon_scale` with no
+/// roll at all; every other kind, and a disabled `do_mob_loot`, adds nothing.
 #[must_use]
-pub fn mob_drops(kind: &str, roll: f64, loot: MobLoot) -> MobDrops {
+pub fn mob_drops(kind: &str, roll: f64, loot: MobLoot, tuning: MobTuning) -> MobDrops {
     if loot == MobLoot::Disabled {
         return MobDrops::default();
     }
     MobDrops {
-        withering_souls: u32::from(kind == WITHER && roll < WITHERING_SOUL_CHANCE),
+        withering_souls: u32::from(kind == WITHER && roll < tuning.withering_soul_chance),
         dragon_scales: if kind == ENDER_DRAGON {
-            DRAGON_SCALES_AMOUNT
+            tuning.dragon_scales_amount
         } else {
             0
         },
@@ -338,7 +355,7 @@ mod tests {
     fn a_wither_leaves_one_soul_under_the_configured_chance() {
         for roll in [0.0, 0.1, 0.3499] {
             assert_eq!(
-                mob_drops(WITHER, roll, MobLoot::Enabled),
+                mob_drops(WITHER, roll, MobLoot::Enabled, MobTuning::default()),
                 MobDrops {
                     withering_souls: 1,
                     dragon_scales: 0
@@ -353,7 +370,7 @@ mod tests {
         // `Math.random() < chance` is strict, so a draw exactly at 0.35 is a miss.
         for roll in [WITHERING_SOUL_CHANCE, 0.5, 0.999] {
             assert_eq!(
-                mob_drops(WITHER, roll, MobLoot::Enabled),
+                mob_drops(WITHER, roll, MobLoot::Enabled, MobTuning::default()),
                 MobDrops::default(),
                 "roll {roll}"
             );
@@ -364,7 +381,7 @@ mod tests {
     fn an_ender_dragon_leaves_eight_scales_whatever_the_roll() {
         for roll in [0.0, WITHERING_SOUL_CHANCE, 0.999] {
             assert_eq!(
-                mob_drops(ENDER_DRAGON, roll, MobLoot::Enabled),
+                mob_drops(ENDER_DRAGON, roll, MobLoot::Enabled, MobTuning::default()),
                 MobDrops {
                     withering_souls: 0,
                     dragon_scales: DRAGON_SCALES_AMOUNT
@@ -387,7 +404,7 @@ mod tests {
             "minecraft:armor_stand",
         ] {
             assert_eq!(
-                mob_drops(kind, 0.0, MobLoot::Enabled),
+                mob_drops(kind, 0.0, MobLoot::Enabled, MobTuning::default()),
                 MobDrops::default(),
                 "{kind} with a successful roll"
             );
@@ -398,11 +415,74 @@ mod tests {
     fn do_mob_loot_off_adds_nothing_to_any_mob() {
         for kind in [WITHER, ENDER_DRAGON] {
             assert_eq!(
-                mob_drops(kind, 0.0, MobLoot::Disabled),
+                mob_drops(kind, 0.0, MobLoot::Disabled, MobTuning::default()),
                 MobDrops::default(),
                 "{kind} with the gamerule off"
             );
         }
+    }
+
+    #[test]
+    fn a_wither_roll_below_the_configured_chance_leaves_a_soul() {
+        let tuning = MobTuning {
+            withering_soul_chance: 0.9,
+            ..MobTuning::default()
+        };
+        assert_eq!(
+            mob_drops(WITHER, 0.8, MobLoot::Enabled, tuning).withering_souls,
+            1
+        );
+        assert_eq!(
+            mob_drops(WITHER, 0.9, MobLoot::Enabled, tuning).withering_souls,
+            0
+        );
+        let never = MobTuning {
+            withering_soul_chance: 0.0,
+            ..MobTuning::default()
+        };
+        assert_eq!(
+            mob_drops(WITHER, 0.0, MobLoot::Enabled, never).withering_souls,
+            0
+        );
+        let always = MobTuning {
+            withering_soul_chance: 1.0,
+            ..MobTuning::default()
+        };
+        assert_eq!(
+            mob_drops(WITHER, 0.999, MobLoot::Enabled, always).withering_souls,
+            1
+        );
+    }
+
+    #[test]
+    fn a_configured_zero_scales_leaves_none() {
+        let tuning = MobTuning {
+            dragon_scales_amount: 0,
+            ..MobTuning::default()
+        };
+        assert_eq!(
+            mob_drops(ENDER_DRAGON, 0.0, MobLoot::Enabled, tuning),
+            MobDrops::default()
+        );
+        let many = MobTuning {
+            dragon_scales_amount: 64,
+            ..MobTuning::default()
+        };
+        assert_eq!(
+            mob_drops(ENDER_DRAGON, 0.0, MobLoot::Enabled, many).dragon_scales,
+            64
+        );
+    }
+
+    #[test]
+    fn the_default_tuning_equals_the_constants() {
+        assert_eq!(
+            MobTuning::default(),
+            MobTuning {
+                withering_soul_chance: WITHERING_SOUL_CHANCE,
+                dragon_scales_amount: DRAGON_SCALES_AMOUNT,
+            }
+        );
     }
 
     #[test]
