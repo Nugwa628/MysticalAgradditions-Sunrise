@@ -44,7 +44,6 @@ static CURRENT: RwLock<Config> = RwLock::new(Config {
 });
 
 /// The current snapshot.
-#[allow(dead_code, reason = "read by the rust lanes once they land")]
 pub(crate) fn current() -> Config {
     *CURRENT
         .read()
