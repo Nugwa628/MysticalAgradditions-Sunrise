@@ -31,6 +31,26 @@ pub mod ma {
     pub const FARMLAND_RECIPE_GROUP: &str = "mysticalagriculture:farmland";
     /// The parent's highest tier (supremium); this add-on's tier sits above it.
     pub const MAX_TIER: u8 = 5;
+    /// The parent's prosperity ingot, the base of the insanium ingot recipe.
+    pub const PROSPERITY_INGOT: &str = "mysticalagriculture:prosperity_ingot";
+    /// The parent's prosperity gemstone, the base of the insanium gemstone recipe.
+    pub const PROSPERITY_GEMSTONE: &str = "mysticalagriculture:prosperity_gemstone";
+    /// The parent's resource seed base, the altar input of the nether star and dragon egg seed infusions.
+    pub const PROSPERITY_SEED_BASE: &str = "mysticalagriculture:prosperity_seed_base";
+    /// The parent's master infusion crystal, the catalyst of the insanium block combine recipe.
+    pub const MASTER_INFUSION_CRYSTAL: &str = "mysticalagriculture:master_infusion_crystal";
+    /// The parent's item tag of both infusion crystals.
+    pub const INFUSION_CRYSTALS_TAG: &str = "mysticalagriculture:infusion_crystals";
+    /// The parent's infusion recipe type and serializer id, which the seed infusion recipes name.
+    pub const INFUSION_RECIPE_TYPE: &str = "mysticalagriculture:infusion";
+    /// The parent's tier-5 essence (not shipped yet): the dormant insanium essence recipes need it.
+    pub const SUPREMIUM_ESSENCE: &str = "mysticalagriculture:supremium_essence";
+    /// The parent's tier-5 storage block (not shipped yet): the dormant insanium block combine recipe needs it.
+    pub const SUPREMIUM_BLOCK: &str = "mysticalagriculture:supremium_block";
+    /// The parent's blank skull (not shipped yet): the dormant dragon head recipe needs it.
+    pub const BLANK_SKULL: &str = "mysticalagriculture:blank_skull";
+    /// The parent ids above that its release does not ship yet; gated recipes name them behind `neoforge:registered`.
+    pub const MA_PENDING: [&str; 3] = [SUPREMIUM_ESSENCE, SUPREMIUM_BLOCK, BLANK_SKULL];
 }
 
 #[cfg(test)]
@@ -97,6 +117,14 @@ mod tests {
                 "mysticalagradditions:insanium_essence",
                 runtime::WITHERING_SOUL,
                 runtime::DRAGON_SCALE,
+                "mysticalagradditions:insanium_block",
+                "mysticalagradditions:insanium_ingot_block",
+                "mysticalagradditions:insanium_gemstone_block",
+                "mysticalagradditions:insanium_ingot",
+                "mysticalagradditions:insanium_nugget",
+                "mysticalagradditions:insanium_gemstone",
+                "mysticalagradditions:nether_star_shard",
+                "mysticalagradditions:dragon_egg_chunk",
             ])
             .collect()
     }
@@ -228,6 +256,55 @@ mod tests {
         );
         assert_eq!(ma::CREATIVE_TAB, "mysticalagriculture:creative_tab");
         assert_eq!(ma::FARMLAND_TILL, "mysticalagriculture:farmland_till");
+    }
+
+    #[test]
+    fn the_new_ma_ids_are_well_formed() {
+        let shipped = [
+            ma::PROSPERITY_INGOT,
+            ma::PROSPERITY_GEMSTONE,
+            ma::PROSPERITY_SEED_BASE,
+            ma::MASTER_INFUSION_CRYSTAL,
+            ma::INFUSION_CRYSTALS_TAG,
+            ma::INFUSION_RECIPE_TYPE,
+        ];
+        for id in shipped.into_iter().chain(ma::MA_PENDING) {
+            assert_id_in(id, ma::NAMESPACE);
+        }
+        assert_eq!(ma::PROSPERITY_INGOT, "mysticalagriculture:prosperity_ingot");
+        assert_eq!(
+            ma::PROSPERITY_GEMSTONE,
+            "mysticalagriculture:prosperity_gemstone"
+        );
+        assert_eq!(
+            ma::PROSPERITY_SEED_BASE,
+            "mysticalagriculture:prosperity_seed_base"
+        );
+        assert_eq!(
+            ma::MASTER_INFUSION_CRYSTAL,
+            "mysticalagriculture:master_infusion_crystal"
+        );
+        assert_eq!(
+            ma::INFUSION_CRYSTALS_TAG,
+            "mysticalagriculture:infusion_crystals"
+        );
+        assert_eq!(ma::INFUSION_RECIPE_TYPE, "mysticalagriculture:infusion");
+        assert_eq!(
+            ma::MA_PENDING,
+            [
+                "mysticalagriculture:supremium_essence",
+                "mysticalagriculture:supremium_block",
+                "mysticalagriculture:blank_skull",
+            ]
+        );
+    }
+
+    #[test]
+    fn the_ma_pending_ids_are_not_in_the_shipped_list() {
+        for id in ma::MA_PENDING {
+            assert!(!MA_ITEMS.contains(&id), "{id} is listed as shipped");
+            assert!(!MA_BLOCKS.contains(&id), "{id} is listed as shipped");
+        }
     }
 
     #[test]

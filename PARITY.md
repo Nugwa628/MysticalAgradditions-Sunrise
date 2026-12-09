@@ -1,8 +1,8 @@
 # Parity audit: Mystical Agradditions
 
-**Parity: 60%** (64 of 106 rows are Same). The MAA-1 rows rest on the in-game run of `2ec08a4` (see Evidence); the MAA-2 rows rest on the in-game run of `e426c33` (`CF3` is Engine-blocked); every other row is still Missing (or Engine-blocked where the engine audit says so). The 23 coverage families of the Horizon port are split here per item group and re-counted as each slice lands. Every table row has an id in its first cell (`MAA-1` and `MAA-2` rows use the ids of `docs/slices/maa-1.md` and `docs/slices/maa-2.md`; the others are `S<slice>-<n>`, `GT-<n>` and `MP-<n>`).
+**Parity: 52%** (64 of 122 rows are Same). The MAA-1 rows rest on the in-game run of `2ec08a4` (see Evidence); the MAA-2 rows rest on the in-game run of `e426c33` (`CF3` is Engine-blocked); the MAA-3 rows are Missing until its run; every other row is still Missing (or Engine-blocked where the engine audit says so). The 23 coverage families of the Horizon port are split here per item group and re-counted as each slice lands. Every table row has an id in its first cell (`MAA-1`, `MAA-2` and `MAA-3` rows use the ids of `docs/slices/maa-1.md`, `docs/slices/maa-2.md` and `docs/slices/maa-3.md`; the others are `S<slice>-<n>`, `GT-<n>` and `MP-<n>`).
 
-Same 64 · Differs 5 · Missing 34 · Untested 0 · Engine-blocked 3
+Same 64 · Differs 3 · Missing 52 · Untested 0 · Engine-blocked 3
 
 Original: Mystical Agradditions 9.0.5 (Minecraft 26.1.2, MIT, [BlakeBr0/MysticalAgradditions](https://github.com/BlakeBr0/MysticalAgradditions)), an add-on of Mystical Agriculture 9.0.12. Port: Sunrise Dev 814d486, `sunrise-mod.toml` 0.1.0-alpha.1. The parity baseline is 9.0.5 and only 9.0.5.
 
@@ -28,7 +28,7 @@ against it.
 - Multiplayer rows are checked on a dedicated test server with two clients.
 - Run `python3 tools/parity_counts.py` for the figures below.
 
-Coverage family to slice: crops, seeds, essences, cruxes, bone meal, insanium farmland, insanium essence, the five carried recipes, the Wither and the Ender Dragon (MAA-1); coal, apples, paxels (Slice 4); ores, fluids, the insanium chain, essence-to-item recipes (Slice 5); farmland behaviour, creative tab, farmland tint, Common config, the 10% fertilized essence, the fertilizers and the till recipe (MAA-2); the remaining config keys, the crop and essence tints (Slices 2 and 6); the four mod recipe families and Tinkers' Construct data (Gated families).
+Coverage family to slice: crops, seeds, essences, cruxes, bone meal, insanium farmland, insanium essence, the five carried recipes, the Wither and the Ender Dragon (MAA-1); coal, apples, paxels (Slice 4); ores, fluids (Slice 5); the insanium chain, tier-6 seed infusion and essence-to-item recipes (MAA-3); farmland behaviour, creative tab, farmland tint, Common config, the 10% fertilized essence, the fertilizers and the till recipe (MAA-2); the remaining config keys, the crop and essence tints (Slices 2 and 6); the four mod recipe families and Tinkers' Construct data (Gated families).
 
 ## MAA-1: Horizon 0.2.1 parity
 
@@ -70,8 +70,6 @@ The families Horizon 0.2.1 tested in game, as one slice: the six tier-6 crops, s
 | F1 | Farmland | Insanium Farmland block | Same | `insanium_farmland.json` on the farmland template, in `#minecraft:supports_crops`, `#minecraft:grows_crops` and `#minecraft:mineable/shovel`. In `tests/results/ingame-maa-1-2ec08a4.log`: `ROW F1 ok` (line 147). Binds (line 16); `nether_star_seeds` plant on it, so it supports crops (line 27). |
 | F2 | Farmland | Insanium Farmland loot table (silk touch gives itself, else dirt and a 25% essence) | Same | `loot_table/blocks/insanium_farmland.json`, the dirt entry with `minecraft:explosion_decay` as in 9.0.5. In `tests/results/ingame-maa-1-2ec08a4.log`: `ROW F2 ok` (line 148). Silk touch: 1 farmland, 0 dirt (line 86); 40 plain shovel breaks each drop dirt and no farmland (lines 87-88). |
 | I1 | Items | Insanium Essence item | Same | `insanium_essence.json`. In `tests/results/ingame-maa-1-2ec08a4.log`: `ROW I1 ok` (line 149). `give` holds 1 (line 23); 12 essence from 40 plain farmland breaks, in [1, 20] at 25% (lines 87, 89). Its own recipe is a Slice 5 row. |
-| R1 | Recipes | Nether Star Seeds recipe | Differs | `recipe/nether_star_seeds.json`. In `tests/results/ingame-maa-1-2ec08a4.log`: `ROW R1 ok` (line 150). 4 nether star + 4 essence + 1 wheat seeds craft 1 `nether_star_seeds`; a stick for the seeds crafts nothing (lines 91-92). Differs from 9.0.5 (F1, decision O1): 9.0.5 makes the seeds on Mystical Agriculture's Infusion Altar (`seeds_infusion`); its crafting variant `seeds_vanilla` is off by default and has the shape `MEM/ECE/MEM` with the insanium essence and the crop's crafting seed. The carried Horizon recipe is `MEM/ESE/MEM` with the crop's own essence and `minecraft:wheat_seeds`, circular in survival. Replaced by the infusion recipe when Mystical Agriculture's altar slice lands. |
-| R2 | Recipes | Dragon Egg Seeds recipe | Differs | `recipe/dragon_egg_seeds.json`. In `tests/results/ingame-maa-1-2ec08a4.log`: `ROW R2 ok` (line 151). 4 dragon scale + 4 essence + 1 wheat seeds craft 1 `dragon_egg_seeds`; a stick for the seeds crafts nothing (lines 93-94). Differs from 9.0.5 (F1, decision O1): 9.0.5 makes the seeds on Mystical Agriculture's Infusion Altar (`seeds_infusion`); its crafting variant `seeds_vanilla` is off by default and has the shape `MEM/ECE/MEM` with the insanium essence and the crop's crafting seed. The carried Horizon recipe is `MEM/ESE/MEM` with the crop's own essence and `minecraft:wheat_seeds`, circular in survival. Replaced by the infusion recipe when Mystical Agriculture's altar slice lands. |
 | R3 | Recipes | Nether Star Crux recipe | Differs | `recipe/nether_star_crux.json`. In `tests/results/ingame-maa-1-2ec08a4.log`: `ROW R3 ok` (line 152). 4 insanium essence + 2 nether star + 2 withering soul + diamond block craft 1 `nether_star_crux`; dirt for the diamond block crafts nothing (lines 95-96). Differs from 9.0.5 (F2, decision O2): 9.0.5 gates the recipe with `neoforge:conditions` `mysticalagriculture:crop_enabled`; the carried file has no condition, because Mystical Agriculture does not register that id yet and an unknown condition refuses the whole recipe load (engine-checks §11). At the default config every crop is enabled, so it loads as in 9.0.5. The `group` is dropped to match 9.0.5. Add the condition when Mystical Agriculture registers it. |
 | R4 | Recipes | Dragon Egg Crux recipe | Differs | `recipe/dragon_egg_crux.json`. In `tests/results/ingame-maa-1-2ec08a4.log`: `ROW R4 ok` (line 153). 4 insanium essence + 4 dragon scale + diamond block craft 1 `dragon_egg_crux`; dirt for the diamond block crafts nothing (lines 97-98). Dragon Scale has no survival source while D2 is Engine-blocked. Differs from 9.0.5 (F2, decision O2): 9.0.5 gates the recipe with `neoforge:conditions` `mysticalagriculture:crop_enabled`; the carried file has no condition, because Mystical Agriculture does not register that id yet and an unknown condition refuses the whole recipe load (engine-checks §11). At the default config every crop is enabled, so it loads as in 9.0.5. The `group` is dropped to match 9.0.5. Add the condition when Mystical Agriculture registers it. |
 | R5 | Recipes | Insanium Farmland recipe | Same | `recipe/insanium_farmland.json`. In `tests/results/ingame-maa-1-2ec08a4.log`: `ROW R5 ok` (line 154). Insanium essence + farmland craft 1 `insanium_farmland` (shapeless); dirt for the farmland crafts nothing (lines 99-100). |
@@ -88,6 +86,8 @@ The families Horizon 0.2.1 tested in game, as one slice: the six tier-6 crops, s
 | W3 | Drops | Withering Soul respects the `mob_drops` game rule | Same | `living_drops`, which fires for the Wither (engine-checks family 4). In `tests/results/ingame-maa-1-2ec08a4.log`: `ROW W3 ok` (line 165). With `mob_drops false`, 5 killed withers all died and left no withering soul (lines 103-104). |
 | D2 | Drops | Ender Dragon drops Dragon Scale | Engine-blocked | At Sunrise `814d486` the dragon fires `living_death` and `living_death_post` but not `living_drops`, and rolls no `loot_drops` (draft `docs/issues/dragon-living-drops.md` in the coordination repository, not filed; engine-checks family 4). D8 = `wait-engine`: no workaround is built. `ROW D2 ok` (line 166) in `tests/results/ingame-maa-1-2ec08a4.log` is a smoke check only (`/kill` removes the dragon immediately without a killing blow, leaving 0 `dragon_scale`, lines 110–111); the Engine-blocked status rests on the `814d486` source audit, and `maa-dragon-impl` will switch the check to lethal `damage` (`minecraft:generic_kill`) once `e-dragon` clears. |
 | D3 | Drops | Dragon Scale drop count and chance | Engine-blocked | The rule exists in `runtime::mob_drops` (8 scales, unit test `an_ender_dragon_leaves_eight_scales_whatever_the_roll`) and the glue's dragon branch is built, but it is unreachable at the pin behind D2. `ROW D3 no check` (line 167) in `tests/results/ingame-maa-1-2ec08a4.log`. |
+
+> `R1` and `R2` (the Horizon grid seed recipes, which `docs/slices/maa-3.md` §2.4 deletes, D-MAA3-D) are replaced by `SI1` and `SI2` in the MAA-3 section; the 9.0.5 Infusion Altar recipes are the parity target. Their MAA-1 evidence stays in `tests/results/ingame-maa-1-2ec08a4.log` as history.
 
 ## MAA-2: Farmland behaviour, creative tab, tint, config and the 10% fertilized essence
 
@@ -115,6 +115,37 @@ The farmland behaviour of 9.0.5's `InfusedFarmlandBlock(ModCropTiers.SIX)`, its 
 | A2 | Assets | English names and tooltip keys for everything MAA-2 adds | Same | In `tests/results/ingame-maa-2-e426c33.log`: `ROW A2 ok` (line 166). `give` names "Insanium Farmland" (line 40, stick control line 41); the tier keys read "Tier: 6" (line 42); the tab title key reads "Mystical Agradditions" (line 43). |
 | AS2 | Assets | No missing model, texture or blockstate line naming `mysticalagradditions:` after MAA-2 | Same | In `tests/results/ingame-maa-2-e426c33.log`: `ROW AS2 ok` (line 167). The game log names the mod as started (line 146) and has no missing-model, missing-texture, unknown-resource or blockstate line for `mysticalagradditions` (line 147); the pattern is printed and self-checked (line 145). |
 | L2 | Logic | The new pure rules' unit tests (`farm_rules`, `drops`, `fert_rules`, `config`, `runtime`, `seam`) | Same | Pure logic, on the unit tests named in `docs/slices/maa-2.md` §5.1 (`farm_rules`, `drops`, `fert_rules`, `config`, `runtime`, `seam`), all passing under `cargo test` in `tools/gate.sh` on `e426c33`: `test result: ok. 62 passed; 0 failed; 1 ignored` (the ignored one needs an MA checkout). `ROW L2 no check` (line 168) in `tests/results/ingame-maa-2-e426c33.log` is expected: it has no in-game check. |
+
+## MAA-3: The insanium chain, tier-6 seed infusion and the essence-to-item recipes
+
+The insanium block, ingot block, gemstone block, ingot, nugget and gemstone, the nether star shard and dragon egg chunk, their recipes, the nether star and dragon egg seeds on Mystical Agriculture's Infusion Altar (replacing the Horizon grid recipes), the four recipes that stay dormant until Mystical Agriculture registers `supremium_essence`, `supremium_block` and `blank_skull`, the tags, the 18-entry creative tab and the English names. Coal, apples (MAA-4), paxels (MAA-5), ores and fluids (MAA-6) and the four mod-gated crops' recipes (`GT-1` to `GT-4`) are not here. The slice spec is `docs/slices/maa-3.md` in the coordination repository. Nothing has run: every row is Missing at the seam.
+
+| ID | Area | Feature | Status | Notes |
+|---|---|---|---|---|
+| BL1 | Blocks | Insanium Block: stone 4.0/6.0, drops itself, no tool needed, pickaxe | Missing | Moves from S5-4 (part). `block/insanium_block.json`, `loot_table/blocks/insanium_block.json`. |
+| BL2 | Blocks | Insanium Ingot Block: METAL 5.0/6.0, drops itself, no tool needed | Missing | Moves from S5-4 (part). `block/insanium_ingot_block.json` on the `iron_block` template. |
+| BL3 | Blocks | Insanium Gemstone Block: as BL2 | Missing | Moves from S5-4 (part). `block/insanium_gemstone_block.json`. |
+| M1 | Items | Insanium Ingot | Missing | Moves from S5-1. `item/insanium_ingot.json` on the `iron_ingot` template. |
+| M2 | Items | Insanium Nugget | Missing | Moves from S5-3. `item/insanium_nugget.json` on the `iron_nugget` template. |
+| M3 | Items | Insanium Gemstone | Missing | Moves from S5-2. `item/insanium_gemstone.json`. |
+| M4 | Items | Nether Star Shard | Missing | New in MAA-3. `item/nether_star_shard.json`. |
+| M5 | Items | Dragon Egg Chunk | Missing | New in MAA-3. `item/dragon_egg_chunk.json`. |
+| R7 | Recipes | `insanium_ingot`, `insanium_gemstone` from the prosperity item + 2 essence | Missing | Moves from S5-1 and S5-2 (recipes). Shapeless, `docs/slices/maa-3.md` §2.2. |
+| R8 | Recipes | Block packing (3), block uncrafting (3), ingot uncraft to nuggets, nuggets recraft | Missing | Moves from S5-4 (recipes). |
+| R9 | Recipes | `insanium_essence`, `insanium_essence_uncraft`, `insanium_block_combine`: dormant until MA registers `supremium_essence` and `supremium_block` | Missing | Moves from S5-5. Behind `neoforge:registered` (D-MAA3-B); Differs until MA ships the items or CG1 shows the affirmative leg. |
+| R10 | Recipes | `nether_star` (3 shards), `dragon_egg` (3 chunks), `wither_skeleton_skull` (3 souls to 3 skulls) | Missing | Moves from S5-6 (part); new. |
+| R11 | Recipes | Essence to item: `nether_star_shard`, `dragon_egg_chunk` | Missing | Moves from S5-6. Nine essences each. |
+| R12 | Recipes | `dragon_head`: dormant until MA registers `blank_skull` | Missing | Moves from S5-6 (part). Behind `neoforge:registered` (D-MAA3-B). |
+| SI1 | Recipes | Nether star seeds on the Infusion Altar (`prosperity_seed_base` + `[nether_star, nether_star_essence]` x4) | Missing | Replaces R1. `mysticalagriculture:infusion` type from this namespace (§2.4). |
+| SI2 | Recipes | Dragon egg seeds on the altar (`dragon_scale`, `dragon_egg_essence`) | Missing | Replaces R2. No survival source for `dragon_scale` while D2 is Engine-blocked. |
+| IE1 | Cross-mod | A crafted `*_seeds` plants on insanium farmland; the Horizon grid seed recipes no longer craft | Missing | New. D-MAA3-D deletes `recipe/nether_star_seeds.json` and `recipe/dragon_egg_seeds.json`. |
+| CG1 | Cross-mod | `neoforge:registered` gate: a present MA item enables a file, an absent one drops it, and the recipe load stays clean | Missing | New. Gates the four §2.3 files (§3 ED). |
+| T2 | Tags | `c:ingots/insanium`, `c:nuggets/insanium`, `c:gems/insanium`, `c:storage_blocks/insanium_{essence,ingot,gemstone}` (item and block) | Missing | New. |
+| T3 | Tags | `mineable/pickaxe` for the three blocks; `needs_stone_tool` (ingot block), `needs_iron_tool` (gemstone block) | Missing | New. The `needs_*` tags are inert because the blocks are tool-free (D-MAA3-C). |
+| N3 | Creative | The 18 entries of `docs/slices/maa-3.md` §2.5 | Missing | New. MAA-2's tab had 10. |
+| A3 | Assets | English names for every new id | Missing | New. |
+| AS3 | Assets | No missing model, texture or blockstate line naming `mysticalagradditions:` | Missing | New. |
+| L3 | Logic | The data-shape and seam unit tests (`docs/slices/maa-3.md` §6.1) | Missing | New. `src/data_shape.rs` and `src/seam.rs`. |
 
 ## Slice 2: Growth and harvest
 
@@ -144,16 +175,10 @@ The three item groups Horizon left out, six of each tier-6 crop.
 
 ## Slice 5: Materials, ores and fluids
 
-The insanium chain, the essence-to-item recipes, worldgen and the molten fluids.
+The insanium chain and the essence-to-item recipes moved to MAA-3 (`S5-1` to `S5-6` are replaced by the MAA-3 rows `BL1` to `BL3`, `M1` to `M5`, `R7` to `R12`); worldgen and the molten fluids remain here.
 
 | ID | Area | Feature | Status | Notes |
 |---|---|---|---|---|
-| S5-1 | Items | Insanium Ingot | Missing | Needs the parent's `supremium_essence` and the `mysticalagriculture:infusion_crystals` tag. |
-| S5-2 | Items | Insanium Gemstone | Missing | As above. |
-| S5-3 | Items | Insanium Nugget | Missing | As above. |
-| S5-4 | Blocks | Insanium Block | Missing | As above. |
-| S5-5 | Recipes | Insanium Essence recipe | Missing | Needs the parent's `supremium_essence` and the infusion-crystal tag. |
-| S5-6 | Recipes | Essence-to-item recipes (Nether Star Shard, Dragon Egg Chunk and the other four) | Missing | Use the parent's `*_essence` items by id and custom recipe types (engine-checks family 12: available). |
 | S5-7 | Worldgen | Nether and End ore blocks | Missing | Template blocks; engine-checks family 10: available. |
 | S5-8 | Worldgen | Configured and placed features and biome modifiers | Missing | Data-only; config gating is a workaround through a custom `LoadCondition`. |
 | S5-9 | Fluids | Six molten fluids | Missing | `declare_world_fluid` with `bucket: true` (engine-checks family 9: available). |

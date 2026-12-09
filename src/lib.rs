@@ -27,6 +27,8 @@
 //! [`seam`] holds this add-on's own namespace and the Mystical Agriculture ids it names.
 mod client;
 mod config;
+#[cfg(test)]
+mod data_shape;
 mod drops;
 mod farm_rules;
 mod farmland;
