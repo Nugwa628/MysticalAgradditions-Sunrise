@@ -308,6 +308,26 @@ mod tests {
     }
 
     #[test]
+    fn every_new_own_id_has_a_declaration_file() {
+        let sunrise = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("data")
+            .join(NAMESPACE)
+            .join("sunrise");
+        for id in own_ids() {
+            assert_id_in(id, NAMESPACE);
+            let path = id.strip_prefix("mysticalagradditions:").expect("own id");
+            let declared = ["block", "item"]
+                .iter()
+                .any(|kind| sunrise.join(kind).join(format!("{path}.json")).is_file());
+            assert!(
+                declared,
+                "{id} has no block or item declaration under {}",
+                sunrise.display()
+            );
+        }
+    }
+
+    #[test]
     fn the_insanium_tint_is_the_tier_six_colour() {
         assert_eq!(INSANIUM_TIER_COLOR, 0x40005E);
         assert_eq!(0xFF00_0000 | INSANIUM_TIER_COLOR, 0xFF40_005E);
