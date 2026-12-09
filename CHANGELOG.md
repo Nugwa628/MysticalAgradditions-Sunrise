@@ -40,10 +40,30 @@ Slice 3 (the insanium material chain, tier-6 seed infusion, essence-to-item reci
   needs a Mystical Agriculture build that registers the infusion recipe type.
 - Dormant recipes, gated by `neoforge:registered` so they turn on when Mystical Agriculture registers the item and
   are meant to be dropped without an error until then: `insanium_essence` (needs `supremium_essence`), `insanium_essence_uncraft`,
-  `insanium_block_combine` (needs `supremium_block`) and `dragon_head` (needs `blank_skull`).
+  `insanium_block_combine` (eight `supremium_block` around a `master_infusion_crystal`; gated on `supremium_block`) and
+  `dragon_head` (needs `blank_skull`).
   **Until Mystical Agriculture ships supremium, Insanium Essence has no survival source**, so the crux, farmland,
   ingot and gemstone recipes are reachable only with given essence.
 
 Known gaps: the dormant recipes above; the Dragon Scale still has no survival drop, so the Dragon Egg seeds are
 reachable only with a given scale; the Gaia Spirit, Awakened Draconium, Neutronium and Nitro Crystal seed recipes are
-not carried. Nothing in Slice 3 has been run in game yet.
+not carried.
+
+Slice 4 (essence coal, coal blocks and essence apples; carried from 9.0.5, paxels stay out):
+
+- Six essence coals (inferium to insanium) and six essence coal blocks (each drops itself, needs no tool, mines with a
+  pickaxe), with fixed burn times of 2400, 4800, 9600, 19200, 38400 and 76800 ticks per coal and nine times that per
+  block, the `c:storage_blocks/<tier>_coal` tags and the 36-entry creative tab.
+- Six essence apples (always edible, enchantment glint) whose tier-n buffs (Absorption, then Speed, Resistance,
+  Regeneration, Strength, Haste, all level II) add `essenceAppleDuration` seconds to any time left, applied through the
+  `mysticalagradditions:essence_apple` consume effect; Shift on an apple lists the buffs (`tooltip.mysticalagradditions.buff_line`
+  is a key this port adds).
+- Common config key `essenceAppleDuration` (default 180, 1 to 2147483647; larger values saturate instead of wrapping).
+  A config file written by an earlier alpha keeps the default until the key is added.
+- 24 recipes: coal (vanilla coal and two essences), coal block and its uncraft, and apple (golden apple ringed by
+  four essences). The prudentium, tertium, imperium and supremium coal and apple recipes (eight) are dormant, gated by
+  `neoforge:registered` on their tier's essence, so they turn on when Mystical Agriculture ships it. **Insanium coal and
+  apple have no survival source until Mystical Agriculture ships supremium**, because insanium essence has none.
+
+Known gaps: the dormant recipes above (twelve in all with Slice 3's four); paxels (the next slice), ores, buckets and
+fluids; the Patchouli guide entry for the apples. Nothing in Slice 4 has been run in game yet.
