@@ -10,10 +10,14 @@ AdLf0208's Horizon port. **It requires Mystical Agriculture**: it uses that mod'
 
 - **Six tier-6 crops.** Nether Star, Dragon Egg, Gaia Spirit, Awakened Draconium, Neutronium and Nitro Crystal, each
   with its crop block, seeds, essence and crux.
-- **Insanium.** Insanium Essence and Insanium Farmland.
-- **Recipes.** Five recipes: the Nether Star and Dragon Egg seeds and cruxes, and the Insanium Farmland.
+- **Insanium.** Insanium Essence and Insanium Farmland. The farmland is never trampled, dries and moistens like
+  vanilla farmland, is tinted, and can be made by tilling dirt with a hoe and insanium essence.
+- **Recipes.** Six recipes: the Nether Star and Dragon Egg seeds and cruxes, the Insanium Farmland, and the hoe-tilling
+  recipe for it.
 - **Growth and harvest.** A crop grows only while its own crux stands two blocks below it, bone meal never grows it,
-  and a ripe crop drops one essence and one seed.
+  and a ripe crop drops one essence, one seed and a 10% chance of one Fertilized Essence.
+- **Creative tab and config.** A Mystical Agradditions creative tab, and a config file for the tier-6 fertilizer
+  option and the Wither and dragon drop tuning.
 - **Withering Soul.** A dying Wither may leave a Withering Soul (35%), unless the `mob_drops` game rule is off.
 - **What is not here yet.** The Dragon Scale item exists, but nothing in this release drops it: at this Sunrise build
   the Ender Dragon's death does not reach the mob-drop hook, so it does not leave Dragon Scales.

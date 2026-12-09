@@ -17,5 +17,12 @@ First Sunrise release of Mystical Agradditions (Slice 1, Horizon 0.2.1 parity):
 - `LICENSE` and `LICENSE-NOTICE.md` (MIT) travel in the package.
 - Registry page (`page.toml`, `icon.png`) and the release workflow (`.github/workflows/sunrise-release.yml`).
 
+Slice 2 (farmland behaviour, creative tab, tint, config and the Fertilized Essence drop):
+
+- `insanium_farmland_till`: hoe + Insanium Essence + dirt tills to Insanium Farmland (Mystical Agriculture's
+  `farmland_till` recipe kind), carried verbatim from 9.0.5.
+- The Mystical Agradditions creative tab (`mysticalagradditions:creative_tab`) and the Insanium Farmland item's
+  constant tint (`0x40005E`).
+
 Known gaps: the Ender Dragon's Dragon Scale drop is Engine-blocked at Sunrise `814d486` (`living_drops` does not fire
 for the dragon), so the Dragon Scale item has no survival drop yet.

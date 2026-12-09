@@ -70,6 +70,18 @@ CROP_BLOCK = {
     "collision_shapes": {"default": []},
 }
 
+# `TintSourceHandler`: insanium farmland is 0x40005E, as signed ARGB for the item model's constant tint.
+INSANIUM_TINT = 0xFF40005E - (1 << 32)
+
+# `ModCreativeModeTabs`' mod tab entries that exist at this slice, in upstream order.
+CREATIVE_TAB_ITEMS = [
+    "insanium_farmland",
+    *[f"{crop}_crux" for crop in CROPS],
+    "insanium_essence",
+    "withering_soul",
+    "dragon_scale",
+]
+
 # `InfusedFarmlandBlock extends FarmBlock` with `Properties.ofFullCopy(FARMLAND)`.
 FARMLAND_BLOCK = {"template": "minecraft:farmland", "item": True}
 
@@ -270,9 +282,10 @@ def generated() -> dict[str, bytes]:
         "withering_soul",
     ]
     for item in item_models:
-        files[f"assets/{MOD}/items/{item}.json"] = _json(
-            {"model": {"type": "minecraft:model", "model": f"{MOD}:item/{item}"}}
-        )
+        model = {"type": "minecraft:model", "model": f"{MOD}:item/{item}"}
+        if item == "insanium_farmland":
+            model["tints"] = [{"type": "minecraft:constant", "value": INSANIUM_TINT}]
+        files[f"assets/{MOD}/items/{item}.json"] = _json({"model": model})
 
     for crop in CROPS:
         files[f"assets/{MOD}/models/item/{crop}_crux.json"] = _json({"parent": f"{MOD}:block/{crop}_crux"})
@@ -330,6 +343,14 @@ def generated() -> dict[str, bytes]:
         }
     )
 
+    files[f"data/{MOD}/sunrise/creative_tab/creative_tab.json"] = _json(
+        {
+            "title": f"itemGroup.{MOD}",
+            "icon": f"{MOD}:insanium_essence",
+            "items": [f"{MOD}:{item}" for item in CREATIVE_TAB_ITEMS],
+        }
+    )
+
     cruxes = [f"{MOD}:{crop}_crux" for crop in CROPS]
     files["data/c/tags/item/storage_blocks/diamond.json"] = _tag(
         ["minecraft:diamond_block"]
@@ -382,6 +403,7 @@ def verbatim(addon: Path, parent: Path) -> dict[str, bytes]:
             for name in names:
                 rewrite(addon, f"assets/mysticalagriculture/{kind}/{name}.json", f"assets/{MOD}/{kind}/{name}.json")
 
+    copy(f"data/{MOD}/recipe/insanium_farmland_till.json")
     for item in OWN_ITEM_MODELS:
         copy(f"assets/{MOD}/models/item/{item}.json")
     for texture in ("insanium_essence", "dragon_scale", "withering_soul"):
