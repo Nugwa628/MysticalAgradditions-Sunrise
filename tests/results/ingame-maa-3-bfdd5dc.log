@@ -1,0 +1,224 @@
+== mysticalagradditions in game: suite ingame-maa-3, commit bfdd5dc, Sunrise 814d486, 2026-12-09T11:07Z
+== world mysticalagradditions-ingame-maa-3 in ~/code/mysticalagriculture-sunrise/.worktrees/maa-3-run/target/ingame/ingame-maa-3, socket /run/user/1000/mysticalagradditions-ingame-maa-3-3009324381.sock, with: mysticalagriculture@5df926f, modes: none
+== leg 0: bind (z 30)
+PASS BL1 mysticalagradditions:insanium_block reads back (=mysticalagradditions:insanium_block)
+PASS BL2 mysticalagradditions:insanium_ingot_block reads back (=mysticalagradditions:insanium_ingot_block)
+PASS BL3 mysticalagradditions:insanium_gemstone_block reads back (=mysticalagradditions:insanium_gemstone_block)
+PASS BL1 control: setblock of mysticalagradditions:not_a_block is refused and the block stays air
+PASS M1 give mysticalagradditions:insanium_ingot 5 (=5)
+PASS M2 give mysticalagradditions:insanium_nugget 5 (=5)
+PASS M3 give mysticalagradditions:insanium_gemstone 5 (=5)
+PASS M4 give mysticalagradditions:nether_star_shard 5 (=5)
+PASS M5 give mysticalagradditions:dragon_egg_chunk 5 (=5)
+  MA_HAS_SUPREMIUM=no (supremium_essence and supremium_block), MA_HAS_BLANK_SKULL=no
+== leg 1: blocks break tool-free (x 0..8, z 34, survival) and their tool tags
+  break 0 100 34: {"block":"minecraft:air","block_before":"mysticalagradditions:insanium_block","drops":{"mysticalagradditions:insanium_block":1},"held":{"count":1,"item":"mysticalagradditions:insanium_block"},"items_l
+PASS BL1 a bare hand breaks insanium_block (=yes)
+PASS BL1 a bare hand on insanium_block drops it x1 (no tool needed) (=1)
+  break 0 100 34: {"block":"minecraft:air","block_before":"mysticalagradditions:insanium_block","drops":{"mysticalagradditions:insanium_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"du
+PASS BL1 a wooden pickaxe on insanium_block drops it x1 (=1)
+  break 2 100 34: {"block":"minecraft:air","block_before":"mysticalagradditions:insanium_ingot_block","drops":{"mysticalagradditions:insanium_ingot_block":1},"held":null,"items_left_on_ground":1,"ok":true,"on_ground":[
+PASS BL2 a bare hand breaks insanium_ingot_block (=yes)
+PASS BL2 a bare hand on insanium_ingot_block drops it x1 (no tool needed) (=1)
+  break 2 100 34: {"block":"minecraft:air","block_before":"mysticalagradditions:insanium_ingot_block","drops":{"mysticalagradditions:insanium_ingot_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"d
+PASS BL2 a wooden pickaxe on insanium_ingot_block drops it x1 (=1)
+  break 4 100 34: {"block":"minecraft:air","block_before":"mysticalagradditions:insanium_gemstone_block","drops":{"mysticalagradditions:insanium_gemstone_block":1},"held":null,"items_left_on_ground":1,"ok":true,"on_gro
+PASS BL3 a bare hand breaks insanium_gemstone_block (=yes)
+PASS BL3 a bare hand on insanium_gemstone_block drops it x1 (no tool needed) (=1)
+  break 4 100 34: {"block":"minecraft:air","block_before":"mysticalagradditions:insanium_gemstone_block","drops":{"mysticalagradditions:insanium_gemstone_block":1},"held":{"components":"{\"minecraft:damage\":1}","count
+PASS BL3 a wooden pickaxe on insanium_gemstone_block drops it x1 (=1)
+  break 8 100 34: {"block":"minecraft:air","block_before":"minecraft:iron_block","drops":{},"held":null,"items_left_on_ground":0,"ok":true,"on_ground":[],"picked_up":{},"pos":[8,100,34],"ticks":506}
+PASS BL2 control: a bare hand breaks minecraft:iron_block (=yes)
+PASS BL2 control: minecraft:iron_block broken by hand drops nothing (its template needs a tool) (=0)
+PASS T3 mysticalagradditions:insanium_block is in #minecraft:mineable/pickaxe (=1)
+PASS T3 mysticalagradditions:insanium_ingot_block is in #minecraft:mineable/pickaxe (=1)
+PASS T3 mysticalagradditions:insanium_gemstone_block is in #minecraft:mineable/pickaxe (=1)
+PASS T3 control: minecraft:dirt is not in #minecraft:mineable/pickaxe (=0)
+PASS T3 #minecraft:needs_stone_tool holds only the ingot block (block, ingot block, gemstone block) (=0 1 0)
+PASS T3 #minecraft:needs_iron_tool holds only the gemstone block (block, ingot block, gemstone block) (=0 0 1)
+== leg 7: tags (blocks at z 24, items in the main hand)
+PASS T2 the block at 0 100 24 is in #c:storage_blocks/insanium_essence and #c:storage_blocks (=1 1)
+PASS T2 the block at 2 100 24 is in #c:storage_blocks/insanium_ingot and #c:storage_blocks (=1 1)
+PASS T2 the block at 4 100 24 is in #c:storage_blocks/insanium_gemstone and #c:storage_blocks (=1 1)
+PASS T2 control: the ingot block is not in #c:storage_blocks/insanium_essence (=0)
+PASS T2 mysticalagradditions:insanium_ingot in the hand is in #c:ingots/insanium and #c:ingots (=1 1)
+PASS T2 mysticalagradditions:insanium_nugget in the hand is in #c:nuggets/insanium and #c:nuggets (=1 1)
+PASS T2 mysticalagradditions:insanium_gemstone in the hand is in #c:gems/insanium and #c:gems (=1 1)
+PASS T2 mysticalagradditions:insanium_block in the hand is in #c:storage_blocks/insanium_essence and #c:storage_blocks (=1 1)
+PASS T2 mysticalagradditions:insanium_ingot_block in the hand is in #c:storage_blocks/insanium_ingot and #c:storage_blocks (=1 1)
+PASS T2 mysticalagradditions:insanium_gemstone_block in the hand is in #c:storage_blocks/insanium_gemstone and #c:storage_blocks (=1 1)
+PASS T2 control: minecraft:iron_ingot is not in #c:ingots/insanium (=0)
+PASS T2 control: MA's prosperity_ingot is still in #c:ingots (the tag files merge) (=1)
+== leg 2: the active recipes (table at 40 100 36)
+PASS R7 insanium_ingot: the file's inputs (=mysticalagradditions:insanium_essence*2 mysticalagriculture:prosperity_ingot*1)
+PASS R7 insanium_ingot: the file's result (=mysticalagradditions:insanium_ingot x1)
+PASS R7 insanium_ingot makes mysticalagradditions:insanium_ingot x1 (=mysticalagradditions:insanium_ingot x1)
+PASS R7 insanium_ingot: the result reaches the inventory and the inputs are consumed (a crystal stays) (=made=1 left=0)
+PASS R7 control: insanium_ingot with a stick for its first ingredient makes nothing (=empty)
+PASS R7 insanium_gemstone: the file's inputs (=mysticalagradditions:insanium_essence*2 mysticalagriculture:prosperity_gemstone*1)
+PASS R7 insanium_gemstone: the file's result (=mysticalagradditions:insanium_gemstone x1)
+PASS R7 insanium_gemstone makes mysticalagradditions:insanium_gemstone x1 (=mysticalagradditions:insanium_gemstone x1)
+PASS R7 insanium_gemstone: the result reaches the inventory and the inputs are consumed (a crystal stays) (=made=1 left=0)
+PASS R7 control: insanium_gemstone with a stick for its first ingredient makes nothing (=empty)
+PASS R8 insanium_block: the file's inputs (=mysticalagradditions:insanium_essence*9)
+PASS R8 insanium_block: the file's result (=mysticalagradditions:insanium_block x1)
+PASS R8 insanium_block makes mysticalagradditions:insanium_block x1 (=mysticalagradditions:insanium_block x1)
+PASS R8 insanium_block: the result reaches the inventory and the inputs are consumed (a crystal stays) (=made=1 left=0)
+PASS R8 control: insanium_block with a stick for its first ingredient makes nothing (=empty)
+PASS R8 insanium_block_uncraft: the file's inputs (=mysticalagradditions:insanium_block*1)
+PASS R8 insanium_block_uncraft: the file's result (=mysticalagradditions:insanium_essence x9)
+PASS R8 insanium_block_uncraft makes mysticalagradditions:insanium_essence x9 (=mysticalagradditions:insanium_essence x9)
+PASS R8 insanium_block_uncraft: the result reaches the inventory and the inputs are consumed (a crystal stays) (=made=9 left=0)
+PASS R8 control: insanium_block_uncraft with a stick for its first ingredient makes nothing (=empty)
+PASS R8 insanium_ingot_block: the file's inputs (=mysticalagradditions:insanium_ingot*9)
+PASS R8 insanium_ingot_block: the file's result (=mysticalagradditions:insanium_ingot_block x1)
+PASS R8 insanium_ingot_block makes mysticalagradditions:insanium_ingot_block x1 (=mysticalagradditions:insanium_ingot_block x1)
+PASS R8 insanium_ingot_block: the result reaches the inventory and the inputs are consumed (a crystal stays) (=made=1 left=0)
+PASS R8 control: insanium_ingot_block with a stick for its first ingredient makes nothing (=empty)
+PASS R8 insanium_ingot_block_uncraft: the file's inputs (=mysticalagradditions:insanium_ingot_block*1)
+PASS R8 insanium_ingot_block_uncraft: the file's result (=mysticalagradditions:insanium_ingot x9)
+PASS R8 insanium_ingot_block_uncraft makes mysticalagradditions:insanium_ingot x9 (=mysticalagradditions:insanium_ingot x9)
+PASS R8 insanium_ingot_block_uncraft: the result reaches the inventory and the inputs are consumed (a crystal stays) (=made=9 left=0)
+PASS R8 control: insanium_ingot_block_uncraft with a stick for its first ingredient makes nothing (=empty)
+PASS R8 insanium_gemstone_block: the file's inputs (=mysticalagradditions:insanium_gemstone*9)
+PASS R8 insanium_gemstone_block: the file's result (=mysticalagradditions:insanium_gemstone_block x1)
+PASS R8 insanium_gemstone_block makes mysticalagradditions:insanium_gemstone_block x1 (=mysticalagradditions:insanium_gemstone_block x1)
+PASS R8 insanium_gemstone_block: the result reaches the inventory and the inputs are consumed (a crystal stays) (=made=1 left=0)
+PASS R8 control: insanium_gemstone_block with a stick for its first ingredient makes nothing (=empty)
+PASS R8 insanium_gemstone_block_uncraft: the file's inputs (=mysticalagradditions:insanium_gemstone_block*1)
+PASS R8 insanium_gemstone_block_uncraft: the file's result (=mysticalagradditions:insanium_gemstone x9)
+PASS R8 insanium_gemstone_block_uncraft makes mysticalagradditions:insanium_gemstone x9 (=mysticalagradditions:insanium_gemstone x9)
+PASS R8 insanium_gemstone_block_uncraft: the result reaches the inventory and the inputs are consumed (a crystal stays) (=made=9 left=0)
+PASS R8 control: insanium_gemstone_block_uncraft with a stick for its first ingredient makes nothing (=empty)
+PASS R8 insanium_ingot_uncraft: the file's inputs (=mysticalagradditions:insanium_ingot*1)
+PASS R8 insanium_ingot_uncraft: the file's result (=mysticalagradditions:insanium_nugget x9)
+PASS R8 insanium_ingot_uncraft makes mysticalagradditions:insanium_nugget x9 (=mysticalagradditions:insanium_nugget x9)
+PASS R8 insanium_ingot_uncraft: the result reaches the inventory and the inputs are consumed (a crystal stays) (=made=9 left=0)
+PASS R8 control: insanium_ingot_uncraft with a stick for its first ingredient makes nothing (=empty)
+PASS R8 insanium_ingot_recraft: the file's inputs (=mysticalagradditions:insanium_nugget*9)
+PASS R8 insanium_ingot_recraft: the file's result (=mysticalagradditions:insanium_ingot x1)
+PASS R8 insanium_ingot_recraft makes mysticalagradditions:insanium_ingot x1 (=mysticalagradditions:insanium_ingot x1)
+PASS R8 insanium_ingot_recraft: the result reaches the inventory and the inputs are consumed (a crystal stays) (=made=1 left=0)
+PASS R8 control: insanium_ingot_recraft with a stick for its first ingredient makes nothing (=empty)
+PASS R11 nether_star_shard: the file's inputs (=mysticalagradditions:nether_star_essence*9)
+PASS R11 nether_star_shard: the file's result (=mysticalagradditions:nether_star_shard x1)
+PASS R11 nether_star_shard makes mysticalagradditions:nether_star_shard x1 (=mysticalagradditions:nether_star_shard x1)
+PASS R11 nether_star_shard: the result reaches the inventory and the inputs are consumed (a crystal stays) (=made=1 left=0)
+PASS R11 control: nether_star_shard with a stick for its first ingredient makes nothing (=empty)
+PASS R11 dragon_egg_chunk: the file's inputs (=mysticalagradditions:dragon_egg_essence*9)
+PASS R11 dragon_egg_chunk: the file's result (=mysticalagradditions:dragon_egg_chunk x1)
+PASS R11 dragon_egg_chunk makes mysticalagradditions:dragon_egg_chunk x1 (=mysticalagradditions:dragon_egg_chunk x1)
+PASS R11 dragon_egg_chunk: the result reaches the inventory and the inputs are consumed (a crystal stays) (=made=1 left=0)
+PASS R11 control: dragon_egg_chunk with a stick for its first ingredient makes nothing (=empty)
+PASS R10 nether_star: the file's inputs (=mysticalagradditions:nether_star_shard*3)
+PASS R10 nether_star: the file's result (=minecraft:nether_star x1)
+PASS R10 nether_star makes minecraft:nether_star x1 (=minecraft:nether_star x1)
+PASS R10 nether_star: the result reaches the inventory and the inputs are consumed (a crystal stays) (=made=1 left=0)
+PASS R10 control: nether_star with a stick for its first ingredient makes nothing (=empty)
+PASS R10 dragon_egg: the file's inputs (=mysticalagradditions:dragon_egg_chunk*3)
+PASS R10 dragon_egg: the file's result (=minecraft:dragon_egg x1)
+PASS R10 dragon_egg makes minecraft:dragon_egg x1 (=minecraft:dragon_egg x1)
+PASS R10 dragon_egg: the result reaches the inventory and the inputs are consumed (a crystal stays) (=made=1 left=0)
+PASS R10 control: dragon_egg with a stick for its first ingredient makes nothing (=empty)
+PASS R10 wither_skeleton_skull: the file's inputs (=mysticalagradditions:withering_soul*3)
+PASS R10 wither_skeleton_skull: the file's result (=minecraft:wither_skeleton_skull x3)
+PASS R10 wither_skeleton_skull makes minecraft:wither_skeleton_skull x3 (=minecraft:wither_skeleton_skull x3)
+PASS R10 wither_skeleton_skull: the result reaches the inventory and the inputs are consumed (a crystal stays) (=made=3 left=0)
+PASS R10 control: wither_skeleton_skull with a stick for its first ingredient makes nothing (=empty)
+PASS R8 control: 8 insanium_nugget (one short of the recraft) make nothing (=empty)
+== leg 3: the neoforge:registered gate (world pack maa3probe)
+PASS CG1 /reload with the maa3probe pack is accepted
+PASS CG1 control: the unconditioned pack_probe crafts (the pack is loaded) (=minecraft:paper x1)
+PASS CG1 reg_present (registered mysticalagriculture:prosperity_ingot) crafts (=minecraft:paper x1)
+PASS CG1 reg_absent (registered mysticalagriculture:not_an_item) is dropped: makes nothing (=empty)
+PASS CG1 the reload logs no condition or maa3probe error line (=)
+== leg 4: the four gated files (MA_HAS_SUPREMIUM=no, MA_HAS_BLANK_SKULL=no)
+  insanium_essence: branch dormant (mysticalagriculture:supremium_essence is not registered)
+PASS R9 dormant: give mysticalagriculture:supremium_essence is refused (MA does not register it)
+PASS R9 dormant: no recipe or condition error line of the world load or the reload names insanium_essence or mysticalagriculture:supremium_essence (=)
+  insanium_essence_uncraft: branch dormant (mysticalagriculture:supremium_essence is not registered)
+PASS R9 dormant: give mysticalagriculture:supremium_essence is refused (MA does not register it)
+PASS R9 dormant: no recipe or condition error line of the world load or the reload names insanium_essence_uncraft or mysticalagriculture:supremium_essence (=)
+  insanium_block_combine: branch dormant (mysticalagriculture:supremium_block is not registered)
+PASS R9 dormant: give mysticalagriculture:supremium_block is refused (MA does not register it)
+PASS R9 dormant: no recipe or condition error line of the world load or the reload names insanium_block_combine or mysticalagriculture:supremium_block (=)
+  dragon_head: branch dormant (mysticalagriculture:blank_skull is not registered)
+PASS R12 dormant: give mysticalagriculture:blank_skull is refused (MA does not register it)
+PASS R12 dormant: no recipe or condition error line of the world load or the reload names dragon_head or mysticalagriculture:blank_skull (=)
+PASS R9 the game log has no condition error line (the gate drops the dormant files cleanly) (=)
+PASS R9 control after the reload: insanium_ingot: the file's inputs (=mysticalagradditions:insanium_essence*2 mysticalagriculture:prosperity_ingot*1)
+PASS R9 control after the reload: insanium_ingot: the file's result (=mysticalagradditions:insanium_ingot x1)
+PASS R9 control after the reload: insanium_ingot makes mysticalagradditions:insanium_ingot x1 (=mysticalagradditions:insanium_ingot x1)
+PASS R9 control after the reload: insanium_ingot: the result reaches the inventory and the inputs are consumed (a crystal stays) (=made=1 left=0)
+PASS R12 control after the reload: dragon_egg: the file's inputs (=mysticalagradditions:dragon_egg_chunk*3)
+PASS R12 control after the reload: dragon_egg: the file's result (=minecraft:dragon_egg x1)
+PASS R12 control after the reload: dragon_egg makes minecraft:dragon_egg x1 (=minecraft:dragon_egg x1)
+PASS R12 control after the reload: dragon_egg: the result reaches the inventory and the inputs are consumed (a crystal stays) (=made=1 left=0)
+== leg 5: seed infusion (rings A 0 0, B 20 0, C 40 0)
+PASS SI1 the nether star ring matches while unpowered (recipe_id) (="mysticalagradditions:nether_star_seeds_infusion")
+PASS SI1 seed base + [nether_star, nether_star_essence] x4, powered 120 ticks: the altar output is nether_star_seeds x1 (=mysticalagradditions:nether_star_seeds x1)
+PASS SI1 the altar input is consumed (=empty)
+PASS SI1 all eight pedestals are emptied (=- - - - - - - -)
+PASS SI2 seed base + [dragon_scale, dragon_egg_essence] x4, powered 120 ticks: the altar output is dragon_egg_seeds x1 (=mysticalagradditions:dragon_egg_seeds x1)
+PASS SI2 the altar input is consumed (=empty)
+PASS SI2 all eight pedestals are emptied (=- - - - - - - -)
+PASS SI1 control: dirt on the pedestal of one nether star, powered 120 ticks: no craft (=empty)
+PASS SI1 control: with no match the progress stays 0 (=0)
+PASS SI1 control: the input stays when nothing matches (=mysticalagriculture:prosperity_seed_base x1)
+PASS SI2 control: seven of the eight pedestals filled, powered 120 ticks: no craft (=empty)
+== leg 6: the crafted seeds plant on insanium farmland (z 14); the old grid recipes are gone
+PASS IE1 an empty hand on the altar takes the crafted nether_star_seeds (inventory) (=1)
+PASS IE1 the altar-crafted nether_star_seeds plant nether_star_crop at age 0 on insanium farmland (=mysticalagradditions:nether_star_crop[age=0])
+PASS IE1 the planted seed is spent (=0)
+PASS IE1 an empty hand on the altar takes the crafted dragon_egg_seeds (inventory) (=1)
+PASS IE1 the altar-crafted dragon_egg_seeds plant dragon_egg_crop at age 0 on insanium farmland (=mysticalagradditions:dragon_egg_crop[age=0])
+PASS IE1 the planted seed is spent (=0)
+PASS IE1 control: nether_star_seeds still plant on vanilla farmland (=mysticalagradditions:nether_star_crop[age=0])
+PASS IE1 the Horizon grid recipe (4 nether_star + 4 nether_star_essence + wheat_seeds) no longer crafts (=empty)
+PASS IE1 the Horizon grid recipe (4 dragon_scale + 4 dragon_egg_essence + wheat_seeds) no longer crafts (=empty)
+== leg 10: the insanium_essence chain (MA_HAS_SUPREMIUM=no)
+SKIP R9 the insanium_essence chain from crafted essence: MA has no supremium_essence
+== leg 8: the creative tab and the English names
+  the mysticalagradditions tab is 182,70 on page 2
+PASS N3 control: the Building Blocks tab (first item minecraft:oak_log) is found (=yes)
+PASS N3 a creative tab lists this add-on's items first (=found)
+PASS N3 the tab lists the 18 ids of 9.0.5 in order (=mysticalagradditions:insanium_block mysticalagradditions:insanium_ingot_block mysticalagradditions:insanium_gemstone_block mysticalagradditions:insanium_farmland mysticalagradditions:nether_star_crux mysticalagradditions:dragon_egg_crux mysticalagradditions:gaia_spirit_crux mysticalagradditions:awakened_draconium_crux mysticalagradditions:neutronium_crux mysticalagradditions:nitro_crystal_crux mysticalagradditions:insanium_essence mysticalagradditions:insanium_ingot mysticalagradditions:insanium_nugget mysticalagradditions:insanium_gemstone mysticalagradditions:nether_star_shard mysticalagradditions:withering_soul mysticalagradditions:dragon_egg_chunk mysticalagradditions:dragon_scale)
+PASS A3 give mysticalagradditions:insanium_block names it "Insanium Block"
+PASS A3 give mysticalagradditions:insanium_ingot_block names it "Insanium Ingot Block"
+PASS A3 give mysticalagradditions:insanium_gemstone_block names it "Insanium Gemstone Block"
+PASS A3 give mysticalagradditions:insanium_ingot names it "Insanium Ingot"
+PASS A3 give mysticalagradditions:insanium_nugget names it "Insanium Nugget"
+PASS A3 give mysticalagradditions:insanium_gemstone names it "Insanium Gemstone"
+PASS A3 give mysticalagradditions:nether_star_shard names it "Nether Star Shard"
+PASS A3 give mysticalagradditions:dragon_egg_chunk names it "Dragon Egg Chunk"
+PASS A3 control: give minecraft:stick names it "Stick"
+== leg 9: the game log (after quit)
+  pattern: lines naming mysticalagradditions that match /missing[ _-]?(model|texture)|using the missing texture|unknown[ _-]?resource|blockstate definition/ (case-insensitive) in the game log
+PASS AS3 control: the game log names the mod as started (=1, want 1..99)
+PASS AS3 the game log has no missing-model, missing-texture, unknown-resource or blockstate line for mysticalagradditions (=)
+== rows (## MAA-3:)
+ROW BL1    ok       pass=5 fail=0 skip=0
+ROW BL2    ok       pass=6 fail=0 skip=0
+ROW BL3    ok       pass=4 fail=0 skip=0
+ROW M1     ok       pass=1 fail=0 skip=0
+ROW M2     ok       pass=1 fail=0 skip=0
+ROW M3     ok       pass=1 fail=0 skip=0
+ROW M4     ok       pass=1 fail=0 skip=0
+ROW M5     ok       pass=1 fail=0 skip=0
+ROW R7     ok       pass=10 fail=0 skip=0
+ROW R8     ok       pass=41 fail=0 skip=0
+ROW R9     ok       pass=11 fail=0 skip=1
+ROW R10    ok       pass=15 fail=0 skip=0
+ROW R11    ok       pass=10 fail=0 skip=0
+ROW R12    ok       pass=6 fail=0 skip=0
+ROW SI1    ok       pass=7 fail=0 skip=0
+ROW SI2    ok       pass=4 fail=0 skip=0
+ROW IE1    ok       pass=9 fail=0 skip=0
+ROW CG1    ok       pass=5 fail=0 skip=0
+ROW T2     ok       pass=12 fail=0 skip=0
+ROW T3     ok       pass=6 fail=0 skip=0
+ROW N3     ok       pass=3 fail=0 skip=0
+ROW A3     ok       pass=9 fail=0 skip=0
+ROW AS3    ok       pass=2 fail=0 skip=0
+ROW L3     no check pass=0 fail=0 skip=0
+RESULT pass=170 fail=0 skip=1
