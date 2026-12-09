@@ -2,7 +2,7 @@
 # writes it to target/sunrise-mod/mysticalagradditions.page.tar. name, authors, homepage and issues default to
 # sunrise-mod.toml; the icon is icon.png beside it.
 
-summary = "Mystical Agradditions on Sunrise: the tier-6 crops, essences and cruxes, an add-on of Mystical Agriculture. An early scaffold."
+summary = "Mystical Agradditions on Sunrise: the tier-6 crops, the insanium material chain and the essence-to-item recipes, an add-on of Mystical Agriculture. An early scaffold."
 
 description = """
 A Sunrise (Minecraft 26.3) port of **Mystical Agradditions**, the add-on of Mystical Agriculture, carried over from
@@ -10,19 +10,35 @@ AdLf0208's Horizon port. **It requires Mystical Agriculture**: it uses that mod'
 
 - **Six tier-6 crops.** Nether Star, Dragon Egg, Gaia Spirit, Awakened Draconium, Neutronium and Nitro Crystal, each
   with its crop block, seeds, essence and crux.
-- **Insanium.** Insanium Essence and Insanium Farmland. The farmland is never trampled, dries and moistens like
-  vanilla farmland, is tinted, and can be made by tilling dirt with a hoe and insanium essence.
-- **Recipes.** Six recipes: the Nether Star and Dragon Egg seeds and cruxes, the Insanium Farmland, and the hoe-tilling
-  recipe for it.
+- **Insanium.** Insanium Essence, Insanium Farmland and the insanium chain: Insanium Ingot, Nugget and Gemstone, and
+  the Insanium, Insanium Ingot and Insanium Gemstone Blocks (no tool needed to break them). The farmland is never
+  trampled, dries and moistens like vanilla farmland, is tinted, and can be made by tilling dirt with a hoe and
+  insanium essence. Essence, ingots and gemstones store in blocks and uncraft again; an ingot uncrafts into nine
+  nuggets and nine nuggets recraft an ingot.
+- **Seeds on the altar.** The Nether Star and Dragon Egg seeds are made on Mystical Agriculture's Infusion Altar
+  from a Prosperity Seed Base, four of the crop's material and four of its essence; the old crafting-grid seed
+  recipes are gone. A crafted seed plants on insanium farmland.
+- **Essence to item.** Nine Nether Star Essence make a Nether Star Shard and nine Dragon Egg Essence a Dragon Egg
+  Chunk; three shards make a Nether Star, three chunks a Dragon Egg, and three Withering Souls in a row make three
+  Wither Skeleton Skulls.
+- **Crux and farmland recipes.** The Nether Star and Dragon Egg cruxes, the Insanium Farmland and the hoe-tilling
+  recipe for it are carried over from earlier releases.
 - **Growth and harvest.** A crop grows only while its own crux stands two blocks below it, bone meal never grows it,
   and a ripe crop drops one essence, one seed and a 10% chance of one Fertilized Essence.
 - **Creative tab and config.** A Mystical Agradditions creative tab, and a config file for the tier-6 fertilizer
   option and the Wither and dragon drop tuning.
 - **Withering Soul.** A dying Wither may leave a Withering Soul (35%), unless the `mob_drops` game rule is off.
-- **What is not here yet.** The Dragon Scale item exists, but nothing in this release drops it: at this Sunrise build
-  the Ender Dragon's death does not reach the mob-drop hook, so it does not leave Dragon Scales.
+- **What is not here yet.** Four recipes are dormant: each is gated on an item Mystical Agriculture has not registered yet, is
+  meant to be dropped without an error until then, and turns on by itself once the item exists. **The Insanium Essence recipe needs Mystical
+  Agriculture's Supremium Essence, which that mod does not ship yet, so Insanium Essence has no survival source in
+  this release** (it can only be given or taken from the creative tab); every crux, farmland, ingot and gemstone
+  recipe needs it. The Insanium Essence uncrafting recipe, the Insanium Block recipe from Supremium Blocks and the
+  Dragon Head recipe (Blank Skull) are dormant the same way. The Dragon Scale item exists, but nothing drops it: at
+  this Sunrise build the Ender Dragon's death does not reach the mob-drop hook, so Dragon Egg seeds are reachable
+  only by giving the scale. The Gaia Spirit, Awakened Draconium, Neutronium and Nitro Crystal seed recipes need other
+  mods' materials and are not carried.
 
-This is an early alpha scaffold, not the full mod.
+This is an early alpha scaffold, not the full mod; the insanium chain has not yet been run in game.
 
 **Credits and licences.** Mystical Agradditions is by BlakeBr0 (MIT), an add-on of his Mystical Agriculture. This is
 a Sunrise port of AdLf0208's Horizon port (MIT), a clean-room Rust rewrite; the textures, models and language files

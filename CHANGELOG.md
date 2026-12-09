@@ -26,3 +26,24 @@ Slice 2 (farmland behaviour, creative tab, tint, config and the Fertilized Essen
 
 Known gaps: the Ender Dragon's Dragon Scale drop is Engine-blocked at Sunrise `814d486` (`living_drops` does not fire
 for the dragon), so the Dragon Scale item has no survival drop yet.
+
+Slice 3 (the insanium material chain, tier-6 seed infusion, essence-to-item recipes; carried from 9.0.5):
+
+- Insanium Ingot, Nugget and Gemstone, and the Insanium, Insanium Ingot and Insanium Gemstone Blocks (each drops
+  itself, needs no tool, mines with a pickaxe), with their tags and the 18-entry creative tab.
+- Recipes: ingot and gemstone from Prosperity material plus two Insanium Essence; the three block recipes and their
+  uncraft recipes; ingot uncraft into nine nuggets and recraft; Nether Star Shard and Dragon Egg Chunk from nine
+  essence; Nether Star and Dragon Egg from three shards or chunks; three Withering Souls into three Wither Skeleton
+  Skulls.
+- `nether_star_seeds_infusion` and `dragon_egg_seeds_infusion` (`mysticalagriculture:infusion`, a Prosperity Seed Base
+  with four material and four essence) replace the Horizon crafting-grid seed recipes, which no longer craft. This
+  needs a Mystical Agriculture build that registers the infusion recipe type.
+- Dormant recipes, gated by `neoforge:registered` so they turn on when Mystical Agriculture registers the item and
+  are meant to be dropped without an error until then: `insanium_essence` (needs `supremium_essence`), `insanium_essence_uncraft`,
+  `insanium_block_combine` (needs `supremium_block`) and `dragon_head` (needs `blank_skull`).
+  **Until Mystical Agriculture ships supremium, Insanium Essence has no survival source**, so the crux, farmland,
+  ingot and gemstone recipes are reachable only with given essence.
+
+Known gaps: the dormant recipes above; the Dragon Scale still has no survival drop, so the Dragon Egg seeds are
+reachable only with a given scale; the Gaia Spirit, Awakened Draconium, Neutronium and Nitro Crystal seed recipes are
+not carried. Nothing in Slice 3 has been run in game yet.
