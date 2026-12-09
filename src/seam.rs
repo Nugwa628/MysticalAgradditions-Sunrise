@@ -94,6 +94,7 @@ mod tests {
         crops
             .chain([
                 runtime::FARMLAND,
+                "mysticalagradditions:insanium_essence",
                 runtime::WITHERING_SOUL,
                 runtime::DRAGON_SCALE,
             ])
