@@ -545,7 +545,7 @@ snap_after 16
 same "H3 100 young crops drop seeds+essence+fertilized" "$(broke "$NSEEDS")+$(broke "$NESS")+$(broke "$FERT")" "100+0+0"
 clear_items
 
-echo "== leg 7: hand breaks and an explosion (z 75 and x 82..87)"
+echo "== leg 7: hand breaks (z 75) and five explosions (x 82..87, z 16..68)"
 mode survival
 for hx in 30 32 34 36 38; do
   cell "${NCROP}[age=7]" "$hx" 75 "${INS}[moisture=7]"
@@ -560,16 +560,21 @@ between "H2 control: ripe minecraft:wheat broken by hand drops minecraft:wheat" 
 same "H2 control: ripe minecraft:wheat drops no fertilized essence" "$(broke "$FERT")" 0
 cmd "clear @s"
 mode creative
-cmd "fill 82 $FARM 76 87 $FARM 80 ${INS}[moisture=7]"
-cmd "fill 82 $Y 76 87 $Y 80 ${NCROP}[age=7]"
-go 84 88
-need "30 ripe crops for the explosion" "$(of "$(census 82 "$Y" 76 87 "$Y" 80)" "$NCROP")" 30
-clear_items
-snap_before
-cmd "summon minecraft:tnt 84.5 $Y 78.5 {fuse:1}"; w 40
-snap_after 20
-echo "  explosion over 30 ripe crops: essence $(broke "$NESS"), seeds $(broke "$NSEEDS"), fertilized $(broke "$FERT"), crops left $(of "$(census 82 "$Y" 76 87 "$Y" 80)" "$NCROP")"
-between "H2 an explosion over 30 ripe crops drops their essence (the loot_drops path)" "$(broke "$NESS")" 1 30
+boom_ess=0
+for z0 in 16 28 40 52 64; do # one blast often leaves 0 or 1 essence (decay and the blast itself), so five apart are summed
+  cmd "fill 82 $FARM $z0 87 $FARM $((z0 + 4)) ${INS}[moisture=7]"
+  cmd "fill 82 $Y $z0 87 $Y $((z0 + 4)) ${NCROP}[age=7]"
+  go 74 $((z0 + 2))
+  need "30 ripe crops for the explosion at z $z0" "$(of "$(census 82 "$Y" "$z0" 87 "$Y" $((z0 + 4)))" "$NCROP")" 30
+  clear_items
+  snap_before
+  cmd "summon minecraft:tnt 84.5 $Y $((z0 + 2)).5 {fuse:1}"; w 40
+  snap_after 16
+  e=$(broke "$NESS")
+  echo "  explosion over 30 ripe crops at z $z0: essence $e, seeds $(broke "$NSEEDS"), fertilized $(broke "$FERT"), crops left $(of "$(census 82 "$Y" "$z0" 87 "$Y" $((z0 + 4)))" "$NCROP")"
+  if isnum "$e"; then boom_ess=$((boom_ess + e)); else boom_ess=NaN; fi
+done
+between "H2 five explosions over 30 ripe crops each drop their essence (the loot_drops path)" "$boom_ess" 1 150
 clear_items
 
 echo "== leg 8: fertilizers on tier-6 crops, default config (z 86, survival)"
@@ -650,7 +655,7 @@ cmd "clear @s"
 
 echo "== leg 11: the Wither's soul follows witheringSoulChance (kill point 40 96)"
 KX=40 KZ=96
-cmd "difficulty easy"; rule mob_griefing false; rule spawn_mobs false
+rule spawn_mobs false; rule mob_griefing false; cmd "difficulty easy"
 c tp "$KX.5" "$Y" "$((KZ - 6)).5" >/dev/null; w 5
 summon(){ # TYPE N: N NoAI mobs at the kill point; a FAIL SETUP unless N stand there
   local k
