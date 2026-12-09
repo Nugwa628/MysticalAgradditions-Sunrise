@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
+    "mysticalagradditions:insanium_block",
+    "mysticalagradditions:insanium_ingot_block",
+    "mysticalagradditions:insanium_gemstone_block",
     "mysticalagradditions:nether_star_crux",
     "mysticalagradditions:dragon_egg_crux",
     "mysticalagradditions:gaia_spirit_crux",

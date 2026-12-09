@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Carry the tier-6 crop/crux/farmland slice of Mystical Agradditions 9.0.5.
+"""Carry the tier-6 crop/crux/farmland slice and the insanium material chain of Mystical Agradditions 9.0.5.
 
 Provenance: BlakeBr0/MysticalAgradditions branch 26.1, release 9.0.5 (commit f376538, MIT), and the shared
 crop-stage and infused-farmland models of BlakeBr0/MysticalAgriculture branch 26.1, release 9.0.12 (commit
@@ -46,7 +46,51 @@ TITLES = {
 }
 
 # Item models the add-on ships in our own namespace, copied verbatim.
-OWN_ITEM_MODELS = ["insanium_essence", "dragon_scale", "withering_soul"]
+OWN_ITEM_MODELS = [
+    "insanium_essence",
+    "dragon_scale",
+    "withering_soul",
+    "insanium_ingot",
+    "insanium_nugget",
+    "insanium_gemstone",
+    "nether_star_shard",
+    "dragon_egg_chunk",
+]
+
+# The three insanium storage blocks and their titles, in upstream creative-tab order.
+MATERIAL_BLOCKS = {
+    "insanium_block": "Insanium Block",
+    "insanium_ingot_block": "Insanium Ingot Block",
+    "insanium_gemstone_block": "Insanium Gemstone Block",
+}
+
+# The five new items (no block item) and their titles.
+MATERIAL_ITEMS = {
+    "insanium_ingot": "Insanium Ingot",
+    "insanium_nugget": "Insanium Nugget",
+    "insanium_gemstone": "Insanium Gemstone",
+    "nether_star_shard": "Nether Star Shard",
+    "dragon_egg_chunk": "Dragon Egg Chunk",
+}
+
+# `ModBlocks`: the three blocks use the four-argument `BaseBlock`, whose `tool` flag is false, so a bare hand drops them.
+MATERIAL_BLOCK_DECLS = {
+    "insanium_block": {
+        "template": "minecraft:stone",
+        "properties": {"hardness": 4.0, "explosion_resistance": 6.0, "requires_tool": False},
+        "item": True,
+    },
+    "insanium_ingot_block": {
+        "template": "minecraft:iron_block",
+        "properties": {"requires_tool": False},
+        "item": True,
+    },
+    "insanium_gemstone_block": {
+        "template": "minecraft:iron_block",
+        "properties": {"requires_tool": False},
+        "item": True,
+    },
+}
 
 # `ModBlocks`: `BaseBlock(SoundType.STONE, 5.0F, 10.0F)` and the
 # `mineable/pickaxe` + `needs_stone_tool` tags.
@@ -75,10 +119,16 @@ INSANIUM_TINT = 0xFF40005E - (1 << 32)
 
 # `ModCreativeModeTabs`' mod tab entries that exist at this slice, in upstream order.
 CREATIVE_TAB_ITEMS = [
+    *MATERIAL_BLOCKS,
     "insanium_farmland",
     *[f"{crop}_crux" for crop in CROPS],
     "insanium_essence",
+    "insanium_ingot",
+    "insanium_nugget",
+    "insanium_gemstone",
+    "nether_star_shard",
     "withering_soul",
+    "dragon_egg_chunk",
     "dragon_scale",
 ]
 
@@ -97,14 +147,11 @@ ITEM_DECLS = {
     "insanium_essence": {"template": "minecraft:iron_nugget"},
     "dragon_scale": {"template": "minecraft:iron_nugget"},
     "withering_soul": {"template": "minecraft:iron_nugget"},
-}
-
-# The two families whose seed material exists here (vanilla nether star, and
-# the add-on's own dragon scale, a carried recipe item). The other four name
-# botania/avaritia/draconicevolution/powah and are gaps.
-SEED_MATERIALS = {
-    "nether_star": "minecraft:nether_star",
-    "dragon_egg": f"{MOD}:dragon_scale",
+    "insanium_ingot": {"template": "minecraft:iron_ingot"},
+    "insanium_nugget": {"template": "minecraft:iron_nugget"},
+    "insanium_gemstone": {"template": "minecraft:iron_nugget"},
+    "nether_star_shard": {"template": "minecraft:iron_nugget"},
+    "dragon_egg_chunk": {"template": "minecraft:iron_nugget"},
 }
 
 # The two crux recipes whose materials exist here; the other four are gaps.
@@ -239,22 +286,6 @@ def _loot_farmland() -> dict:
     }
 
 
-def _seed_recipe(crop: str, material: str) -> dict:
-    """The Horizon port's `MEM/ESE/MEM` seed recipe, with the crop's own essence and vanilla wheat seeds
-    (a deliberate difference from 9.0.5, finding F1: the seeds there come from the Infusion Altar)."""
-    return {
-        "type": "minecraft:crafting_shaped",
-        "group": f"{MOD}:seeds",
-        "pattern": ["MEM", "ESE", "MEM"],
-        "key": {
-            "M": material,
-            "E": f"{MOD}:{crop}_essence",
-            "S": "minecraft:wheat_seeds",
-        },
-        "result": {"id": f"{MOD}:{crop}_seeds", "count": 1},
-    }
-
-
 def _crux_recipe(name: str, spec: dict) -> dict:
     return {
         "type": "minecraft:crafting_shaped",
@@ -280,6 +311,8 @@ def generated() -> dict[str, bytes]:
         "insanium_farmland",
         "dragon_scale",
         "withering_soul",
+        *MATERIAL_BLOCKS,
+        *MATERIAL_ITEMS,
     ]
     for item in item_models:
         model = {"type": "minecraft:model", "model": f"{MOD}:item/{item}"}
@@ -289,6 +322,9 @@ def generated() -> dict[str, bytes]:
 
     for crop in CROPS:
         files[f"assets/{MOD}/models/item/{crop}_crux.json"] = _json({"parent": f"{MOD}:block/{crop}_crux"})
+
+    for block in MATERIAL_BLOCKS:
+        files[f"assets/{MOD}/models/item/{block}.json"] = _json({"parent": f"{MOD}:block/{block}"})
 
     files[f"assets/{MOD}/models/item/insanium_farmland.json"] = _json({"parent": f"{MOD}:block/infused_farmland"})
 
@@ -300,6 +336,10 @@ def generated() -> dict[str, bytes]:
         f"item.{MOD}.withering_soul": "Withering Soul",
         f"cropTier.{MOD}.6": "6",
     }
+    for block, title in MATERIAL_BLOCKS.items():
+        lang[f"block.{MOD}.{block}"] = title
+    for item, title in MATERIAL_ITEMS.items():
+        lang[f"item.{MOD}.{item}"] = title
     for crop in CROPS:
         title = TITLES[crop]
         lang[f"block.{MOD}.{crop}_crop"] = f"{title} Crop"
@@ -321,6 +361,9 @@ def generated() -> dict[str, bytes]:
     files[f"data/{MOD}/sunrise/block/insanium_farmland.json"] = _json(
         FARMLAND_BLOCK
     )
+    for block, decl in MATERIAL_BLOCK_DECLS.items():
+        files[f"data/{MOD}/sunrise/block/{block}.json"] = _json(decl)
+        files[f"data/{MOD}/loot_table/blocks/{block}.json"] = _json(_loot_crux(block))
     files[f"data/{MOD}/loot_table/blocks/insanium_farmland.json"] = _json(
         _loot_farmland()
     )
@@ -328,10 +371,6 @@ def generated() -> dict[str, bytes]:
     for item, decl in ITEM_DECLS.items():
         files[f"data/{MOD}/sunrise/item/{item}.json"] = _json(decl)
 
-    for crop, material in SEED_MATERIALS.items():
-        files[f"data/{MOD}/recipe/{crop}_seeds.json"] = _json(
-            _seed_recipe(crop, material)
-        )
     for name, spec in CRUX_RECIPES.items():
         files[f"data/{MOD}/recipe/{name}.json"] = _json(_crux_recipe(name, spec))
     files[f"data/{MOD}/recipe/insanium_farmland.json"] = _json(
@@ -352,9 +391,23 @@ def generated() -> dict[str, bytes]:
     )
 
     cruxes = [f"{MOD}:{crop}_crux" for crop in CROPS]
+    blocks = [f"{MOD}:{block}" for block in MATERIAL_BLOCKS]
     files["data/c/tags/item/storage_blocks/diamond.json"] = _tag(
         ["minecraft:diamond_block"]
     )
+    # Item and block trees pair up; the parents list only the insanium leaves this slice ships.
+    storage = {
+        "insanium_essence": "insanium_block",
+        "insanium_ingot": "insanium_ingot_block",
+        "insanium_gemstone": "insanium_gemstone_block",
+    }
+    for tree in ("item", "block"):
+        for leaf, block in storage.items():
+            files[f"data/c/tags/{tree}/storage_blocks/{leaf}.json"] = _tag([f"{MOD}:{block}"])
+        files[f"data/c/tags/{tree}/storage_blocks.json"] = _tag([f"#c:storage_blocks/{leaf}" for leaf in storage])
+    for kind, item in (("ingots", "insanium_ingot"), ("nuggets", "insanium_nugget"), ("gems", "insanium_gemstone")):
+        files[f"data/c/tags/item/{kind}/insanium.json"] = _tag([f"{MOD}:{item}"])
+        files[f"data/c/tags/item/{kind}.json"] = _tag(["#c:" + kind + "/insanium"])
     files["data/minecraft/tags/block/supports_crops.json"] = _tag(
         [f"{MOD}:insanium_farmland"]
     )
@@ -364,8 +417,9 @@ def generated() -> dict[str, bytes]:
     files["data/minecraft/tags/block/mineable/shovel.json"] = _tag(
         [f"{MOD}:insanium_farmland"]
     )
-    files["data/minecraft/tags/block/mineable/pickaxe.json"] = _tag(cruxes)
-    files["data/minecraft/tags/block/needs_stone_tool.json"] = _tag(cruxes)
+    files["data/minecraft/tags/block/mineable/pickaxe.json"] = _tag([*blocks, *cruxes])
+    files["data/minecraft/tags/block/needs_stone_tool.json"] = _tag([f"{MOD}:insanium_ingot_block", *cruxes])
+    files["data/minecraft/tags/block/needs_iron_tool.json"] = _tag([f"{MOD}:insanium_gemstone_block"])
     return files
 
 
@@ -406,8 +460,12 @@ def verbatim(addon: Path, parent: Path) -> dict[str, bytes]:
     copy(f"data/{MOD}/recipe/insanium_farmland_till.json")
     for item in OWN_ITEM_MODELS:
         copy(f"assets/{MOD}/models/item/{item}.json")
-    for texture in ("insanium_essence", "dragon_scale", "withering_soul"):
+    for texture in ("insanium_essence", "dragon_scale", "withering_soul", *MATERIAL_ITEMS):
         copy(f"assets/{MOD}/textures/item/{texture}.png")
+    for block in MATERIAL_BLOCKS:
+        copy(f"assets/{MOD}/blockstates/{block}.json")
+        copy(f"assets/{MOD}/models/block/{block}.json")
+        copy(f"assets/{MOD}/textures/block/{block}.png")
     copy(f"assets/{MOD}/blockstates/insanium_farmland.json", f"assets/{MOD}/blockstates/insanium_farmland.json")
     files[f"assets/{MOD}/blockstates/insanium_farmland.json"] = _rewrite_namespace(
         files[f"assets/{MOD}/blockstates/insanium_farmland.json"].decode()
@@ -434,10 +492,10 @@ def verbatim(addon: Path, parent: Path) -> dict[str, bytes]:
 
 # Files that differ from 9.0.5 on purpose, with the reason; `--check` prints them and fails on any other drift.
 INTENDED = {
-    f"data/{MOD}/recipe/nether_star_seeds.json": "F1: crafting seeds, 9.0.5 uses the Infusion Altar (O1)",
-    f"data/{MOD}/recipe/dragon_egg_seeds.json": "F1: crafting seeds, 9.0.5 uses the Infusion Altar (O1)",
     f"data/{MOD}/recipe/nether_star_crux.json": "F2: no crop_enabled condition (O2)",
     f"data/{MOD}/recipe/dragon_egg_crux.json": "F2: no crop_enabled condition (O2)",
+    f"data/{MOD}/loot_table/blocks/insanium_*block.json": "26.3 singular loot-condition shape; 9.0.5 uses the 1.21 `conditions` list",
+    f"data/{MOD}/sunrise/block/insanium_*block.json": "D-MAA3-C: requires_tool false, as 9.0.5's four-argument BaseBlock",
     f"data/{MOD}/loot_table/blocks/<crop>_crop.json": "9.0.5 has none: the drops are code; fallback for paths loot_drops does not hear (CL1)",
 }
 

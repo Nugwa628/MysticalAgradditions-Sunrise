@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#c:storage_blocks/insanium_essence",
+    "#c:storage_blocks/insanium_ingot",
+    "#c:storage_blocks/insanium_gemstone"
+  ]
+}
