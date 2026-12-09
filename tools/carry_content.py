@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Carry the tier-6 crop/crux/farmland slice and the insanium material chain of Mystical Agradditions 9.0.5.
+"""Carry the tier-6 crop/crux/farmland slice, the insanium material chain and the essence coal and apples of Mystical Agradditions 9.0.5.
 
 Provenance: BlakeBr0/MysticalAgradditions branch 26.1, release 9.0.5 (commit f376538, MIT), and the shared
 crop-stage and infused-farmland models of BlakeBr0/MysticalAgriculture branch 26.1, release 9.0.12 (commit
@@ -25,6 +25,27 @@ SRC_COMMIT = "f376538"
 PARENT_COMMIT = "e78eb78"
 MOD = "mysticalagradditions"
 MAX_AGE = 7
+
+# The six essence tiers and their coal burn ticks (`ModItems`: 2400 doubling); a coal block burns nine coals (`ModBlocks`).
+TIERS = ["inferium", "prudentium", "tertium", "imperium", "supremium", "insanium"]
+COAL_BURN = {tier: 2400 * 2**index for index, tier in enumerate(TIERS)}
+
+# `EssenceAppleTier`: nutrition and saturation (nutrition * modifier * 2), tier 1 to 6.
+APPLE_FOOD = {
+    "inferium": (6, 3.6),
+    "prudentium": (8, 6.4),
+    "tertium": (10, 10.0),
+    "imperium": (12, 14.4),
+    "supremium": (16, 22.4),
+    "insanium": (20, 32.0),
+}
+
+# The custom consume-effect kind of `maa-4-rust-apple` (D-MAA4-B).
+APPLE_EFFECT_KIND = "mysticalagradditions:essence_apple"
+
+COAL_BLOCKS = [f"{tier}_coal_block" for tier in TIERS]
+COALS = [f"{tier}_coal" for tier in TIERS]
+APPLES = [f"{tier}_apple" for tier in TIERS]
 
 # `ModCrops`' six tier-6 crops, in registration order.
 CROPS = [
@@ -121,6 +142,7 @@ INSANIUM_TINT = 0xFF40005E - (1 << 32)
 CREATIVE_TAB_ITEMS = [
     *MATERIAL_BLOCKS,
     "insanium_farmland",
+    *COAL_BLOCKS,
     *[f"{crop}_crux" for crop in CROPS],
     "insanium_essence",
     "insanium_ingot",
@@ -130,6 +152,8 @@ CREATIVE_TAB_ITEMS = [
     "withering_soul",
     "dragon_egg_chunk",
     "dragon_scale",
+    *COALS,
+    *APPLES,
 ]
 
 # `InfusedFarmlandBlock extends FarmBlock` with `Properties.ofFullCopy(FARMLAND)`.
@@ -299,6 +323,40 @@ def _tag(values: list[str]) -> bytes:
     return _json({"replace": False, "values": values})
 
 
+def _fuel(ticks: int) -> dict:
+    """`EssenceCoalItem.getBurnTime` is one fixed value for every furnace kind (D-MAA4-C)."""
+    return {"minecraft:cooking_fuel": {"burn_time": ticks, "speed_multiplier": 1.0}}
+
+
+def _coal_decl(tier: str) -> dict:
+    return {"template": "minecraft:iron_ingot", "components": _fuel(COAL_BURN[tier])}
+
+
+def _coal_block_decl(tier: str) -> dict:
+    """`BaseBlock(id, STONE, 5.0F, 6.0F)` has no tool flag, so a bare hand drops it (D-MAA4-D)."""
+    return {
+        "template": "minecraft:stone",
+        "properties": {"hardness": 5.0, "explosion_resistance": 6.0, "requires_tool": False},
+        "item": True,
+        "components": _fuel(COAL_BURN[tier] * 9),
+    }
+
+
+def _apple_decl(tier: str) -> dict:
+    """The golden-apple template has no `compostable`; the effects come from the custom consume effect (D-MAA4-B)."""
+    nutrition, saturation = APPLE_FOOD[tier]
+    return {
+        "template": "minecraft:golden_apple",
+        "components": {
+            "minecraft:food": {"nutrition": nutrition, "saturation": saturation, "can_always_eat": True},
+            "minecraft:consumable": {
+                "on_consume_effects": [{"type": APPLE_EFFECT_KIND, "tier": TIERS.index(tier) + 1}]
+            },
+            "minecraft:enchantment_glint_override": True,
+        },
+    }
+
+
 def generated() -> dict[str, bytes]:
     """Every file the carry writes beyond the verbatim source bytes."""
     files: dict[str, bytes] = {}
@@ -340,6 +398,15 @@ def generated() -> dict[str, bytes]:
         lang[f"block.{MOD}.{block}"] = title
     for item, title in MATERIAL_ITEMS.items():
         lang[f"item.{MOD}.{item}"] = title
+    for tier in TIERS:
+        lang[f"block.{MOD}.{tier}_coal_block"] = f"{tier.title()} Coal Block"
+    for tier in TIERS:
+        lang[f"item.{MOD}.{tier}_coal"] = f"{tier.title()} Coal"
+    for tier in TIERS:
+        lang[f"item.{MOD}.{tier}_apple"] = f"{tier.title()} Apple"
+    lang["tooltip.cucumber.hold_shift_for_info"] = "Hold \u00a7e\u00a7oSHIFT \u00a7r\u00a77for info"
+    lang[f"tooltip.{MOD}.gives_buffs"] = "Gives Buffs:"
+    lang[f"tooltip.{MOD}.buff_line"] = " - %s %s (%s)"
     for crop in CROPS:
         title = TITLES[crop]
         lang[f"block.{MOD}.{crop}_crop"] = f"{title} Crop"
@@ -367,6 +434,11 @@ def generated() -> dict[str, bytes]:
     files[f"data/{MOD}/loot_table/blocks/insanium_farmland.json"] = _json(
         _loot_farmland()
     )
+    for tier in TIERS:
+        files[f"data/{MOD}/sunrise/block/{tier}_coal_block.json"] = _json(_coal_block_decl(tier))
+        files[f"data/{MOD}/loot_table/blocks/{tier}_coal_block.json"] = _json(_loot_crux(f"{tier}_coal_block"))
+        files[f"data/{MOD}/sunrise/item/{tier}_coal.json"] = _json(_coal_decl(tier))
+        files[f"data/{MOD}/sunrise/item/{tier}_apple.json"] = _json(_apple_decl(tier))
 
     for item, decl in ITEM_DECLS.items():
         files[f"data/{MOD}/sunrise/item/{item}.json"] = _json(decl)
@@ -392,6 +464,7 @@ def generated() -> dict[str, bytes]:
 
     cruxes = [f"{MOD}:{crop}_crux" for crop in CROPS]
     blocks = [f"{MOD}:{block}" for block in MATERIAL_BLOCKS]
+    coal_blocks = [f"{MOD}:{block}" for block in COAL_BLOCKS]
     files["data/c/tags/item/storage_blocks/diamond.json"] = _tag(
         ["minecraft:diamond_block"]
     )
@@ -400,6 +473,7 @@ def generated() -> dict[str, bytes]:
         "insanium_essence": "insanium_block",
         "insanium_ingot": "insanium_ingot_block",
         "insanium_gemstone": "insanium_gemstone_block",
+        **{f"{tier}_coal": f"{tier}_coal_block" for tier in TIERS},
     }
     for tree in ("item", "block"):
         for leaf, block in storage.items():
@@ -417,7 +491,7 @@ def generated() -> dict[str, bytes]:
     files["data/minecraft/tags/block/mineable/shovel.json"] = _tag(
         [f"{MOD}:insanium_farmland"]
     )
-    files["data/minecraft/tags/block/mineable/pickaxe.json"] = _tag([*blocks, *cruxes])
+    files["data/minecraft/tags/block/mineable/pickaxe.json"] = _tag([*blocks, *coal_blocks, *cruxes])
     files["data/minecraft/tags/block/needs_stone_tool.json"] = _tag([f"{MOD}:insanium_ingot_block", *cruxes])
     files["data/minecraft/tags/block/needs_iron_tool.json"] = _tag([f"{MOD}:insanium_gemstone_block"])
     return files
@@ -466,6 +540,14 @@ def verbatim(addon: Path, parent: Path) -> dict[str, bytes]:
         copy(f"assets/{MOD}/blockstates/{block}.json")
         copy(f"assets/{MOD}/models/block/{block}.json")
         copy(f"assets/{MOD}/textures/block/{block}.png")
+    for tier in TIERS:
+        for kind in ("blockstates", "models/block", "items"):
+            copy(f"assets/{MOD}/{kind}/{tier}_coal_block.json")
+        copy(f"assets/{MOD}/textures/block/{tier}_coal_block.png")
+        for item in (f"{tier}_coal", f"{tier}_apple"):
+            copy(f"assets/{MOD}/items/{item}.json")
+            copy(f"assets/{MOD}/models/item/{item}.json")
+            copy(f"assets/{MOD}/textures/item/{item}.png")
     copy(f"assets/{MOD}/blockstates/insanium_farmland.json", f"assets/{MOD}/blockstates/insanium_farmland.json")
     files[f"assets/{MOD}/blockstates/insanium_farmland.json"] = _rewrite_namespace(
         files[f"assets/{MOD}/blockstates/insanium_farmland.json"].decode()
@@ -496,6 +578,9 @@ INTENDED = {
     f"data/{MOD}/recipe/dragon_egg_crux.json": "F2: no crop_enabled condition (O2)",
     f"data/{MOD}/loot_table/blocks/insanium_*block.json": "26.3 singular loot-condition shape; 9.0.5 uses the 1.21 `conditions` list",
     f"data/{MOD}/sunrise/block/insanium_*block.json": "D-MAA3-C: requires_tool false, as 9.0.5's four-argument BaseBlock",
+    f"data/{MOD}/loot_table/blocks/<tier>_coal_block.json": "26.3 singular loot-condition shape (MAA-4)",
+    f"data/{MOD}/sunrise/block/<tier>_coal_block.json": "D-MAA4-C/D: constant cooking_fuel, requires_tool false",
+    f"data/{MOD}/sunrise/item/<tier>_apple.json": "D-MAA4-B: effects through the custom consume effect, not a static apply_effects",
     f"data/{MOD}/loot_table/blocks/<crop>_crop.json": "9.0.5 has none: the drops are code; fallback for paths loot_drops does not hear (CL1)",
 }
 
