@@ -27,3 +27,10 @@ are the original's. The port is MIT. Not endorsed by the original author.
 
 # Up to eight ids from registry/categories.toml in sunrise-mods.
 categories = ["game-mechanics", "magic"]
+
+# Screenshots: taken in game offscreen (`--offscreen`, 1600x900, HUD hidden) on Sunrise Dev 814d486 by tests/page-shot.sh,
+# as PNG under page/ (at most 5 MiB each). The first is the page's lead image.
+
+[[screenshots]]
+path = "page/tier-6-crops.png"
+caption = "The six tier-6 crops, ripe on insanium farmland, each over its own crux (bared in a trench), with a row of young crops behind, on Sunrise Dev 814d486 (offscreen capture)"
