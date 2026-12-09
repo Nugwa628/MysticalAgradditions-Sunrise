@@ -1,0 +1,168 @@
+== mysticalagradditions in game: suite ingame-maa-1, commit e426c33, Sunrise 814d486, 2026-12-09T10:17Z
+== world mysticalagradditions-ingame-maa-1 in ~/code/mysticalagriculture-sunrise/.worktrees/maa-2-run/target/ingame/ingame-maa-1, socket /run/user/1000/mysticalagradditions-ingame-maa-1-2826348581.sock, with: mysticalagriculture@5040e72, modes: none
+== leg 0: the crops, cruxes, farmland and items bind
+PASS C1 nether_star_crop binds and reads back at age 0 (=mysticalagradditions:nether_star_crop age=0)
+PASS X1 nether_star_crux binds (=mysticalagradditions:nether_star_crux)
+PASS C2 dragon_egg_crop binds and reads back at age 0 (=mysticalagradditions:dragon_egg_crop age=0)
+PASS X2 dragon_egg_crux binds (=mysticalagradditions:dragon_egg_crux)
+PASS C3 gaia_spirit_crop binds and reads back at age 0 (=mysticalagradditions:gaia_spirit_crop age=0)
+PASS X3 gaia_spirit_crux binds (=mysticalagradditions:gaia_spirit_crux)
+PASS C4 awakened_draconium_crop binds and reads back at age 0 (=mysticalagradditions:awakened_draconium_crop age=0)
+PASS X4 awakened_draconium_crux binds (=mysticalagradditions:awakened_draconium_crux)
+PASS C5 neutronium_crop binds and reads back at age 0 (=mysticalagradditions:neutronium_crop age=0)
+PASS X5 neutronium_crux binds (=mysticalagradditions:neutronium_crux)
+PASS C6 nitro_crystal_crop binds and reads back at age 0 (=mysticalagradditions:nitro_crystal_crop age=0)
+PASS X6 nitro_crystal_crux binds (=mysticalagradditions:nitro_crystal_crux)
+PASS F1 insanium_farmland binds (=mysticalagradditions:insanium_farmland)
+PASS E1 nether_star_essence gives 1 (=1)
+PASS E2 dragon_egg_essence gives 1 (=1)
+PASS E3 gaia_spirit_essence gives 1 (=1)
+PASS E4 awakened_draconium_essence gives 1 (=1)
+PASS E5 neutronium_essence gives 1 (=1)
+PASS E6 nitro_crystal_essence gives 1 (=1)
+PASS I1 insanium_essence gives 1 (=1)
+PASS W1 withering_soul gives 1 (=1)
+PASS D1 dragon_scale gives 1 (=1)
+== leg 1: seeds plant their crop on farmland; a stick plants nothing
+PASS S1 nether_star_seeds plant nether_star_crop at age 0 on insanium farmland (=mysticalagradditions:nether_star_crop age=0)
+PASS S2 dragon_egg_seeds plant dragon_egg_crop at age 0 on plain farmland (=mysticalagradditions:dragon_egg_crop age=0)
+PASS S3 gaia_spirit_seeds plant gaia_spirit_crop at age 0 on plain farmland (=mysticalagradditions:gaia_spirit_crop age=0)
+PASS S4 awakened_draconium_seeds plant awakened_draconium_crop at age 0 on plain farmland (=mysticalagradditions:awakened_draconium_crop age=0)
+PASS S5 neutronium_seeds plant neutronium_crop at age 0 on plain farmland (=mysticalagradditions:neutronium_crop age=0)
+PASS S6 nitro_crystal_seeds plant nitro_crystal_crop at age 0 on plain farmland (=mysticalagradditions:nitro_crystal_crop age=0)
+PASS S1 control: a stick on insanium farmland leaves air above (=minecraft:air)
+== leg 2: growth needs the crop's own crux two blocks below
+PASS G1 random_tick_speed 0 holds every cell for 300 ticks (six crux cells, no crux, wrong crux) (=0 0 0 0 0 0 0 3)
+  growth after 120 ticks at random_tick_speed 400: 3 3 3 2 4 3 0 3 (crux cells, no crux, wrong crux)
+PASS X1 nether_star_crop over its own crux grows under random ticks (=3, want 1..7)
+PASS X2 dragon_egg_crop over its own crux grows under random ticks (=3, want 1..7)
+PASS X3 gaia_spirit_crop over its own crux grows under random ticks (=3, want 1..7)
+PASS X4 awakened_draconium_crop over its own crux grows under random ticks (=2, want 1..7)
+PASS X5 neutronium_crop over its own crux grows under random ticks (=4, want 1..7)
+PASS X6 nitro_crystal_crop over its own crux grows under random ticks (=3, want 1..7)
+PASS G1 nether_star_crop with stone two below holds at age 0 (=0)
+PASS G2 nether_star_crop over dragon_egg_crux holds at age 3 (=3)
+== leg 2b: awakened draconium from seed to harvest
+PASS S4 awakened_draconium_seeds plant on plain farmland over the crux (=mysticalagradditions:awakened_draconium_crop age=0)
+PASS G1 random_tick_speed 0 holds the planted awakened_draconium_crop for 100 ticks (=0)
+  awakened_draconium_crop at age 7 after 700 ticks at random_tick_speed 400
+PASS C4 awakened_draconium_crop over its crux reaches age 7 (=7)
+PASS H1 the ripe awakened_draconium_crop broken by hand drops essence+seeds (=1+1)
+== leg 3: bone meal is spent and refused with the crux, not a target without it
+PASS B1 bone meal on nether_star_crop with its crux: the age stays 0 and the meal is spent (=age=0 spent=1)
+PASS B1 bone meal on nether_star_crop without a crux: the age stays 0 and the meal is kept (=age=0 spent=0)
+PASS B1 control: bone meal grows minecraft:wheat (age=5 spent=1) (=5, want 1..7)
+PASS B1 bone meal on a ripe nether_star_crop with its crux: not a target, the meal is kept (=age=7 spent=0)
+== leg 4: harvest counts
+PASS E1 ripe nether_star_crop broken by hand drops essence+seeds (=1+1)
+PASS H1 young nether_star_crop (age 0) drops no essence (=0)
+PASS H1 young nether_star_crop (age 0) drops 1 seeds (=1)
+PASS E2 ripe dragon_egg_crop broken by hand drops essence+seeds (=1+1)
+PASS H1 young dragon_egg_crop (age 0) drops no essence (=0)
+PASS H1 young dragon_egg_crop (age 0) drops 1 seeds (=1)
+PASS E3 ripe gaia_spirit_crop broken by hand drops essence+seeds (=1+1)
+PASS H1 young gaia_spirit_crop (age 0) drops no essence (=0)
+PASS H1 young gaia_spirit_crop (age 0) drops 1 seeds (=1)
+PASS E4 ripe awakened_draconium_crop broken by hand drops essence+seeds (=1+1)
+PASS H1 young awakened_draconium_crop (age 0) drops no essence (=0)
+PASS H1 young awakened_draconium_crop (age 0) drops 1 seeds (=1)
+PASS E5 ripe neutronium_crop broken by hand drops essence+seeds (=1+1)
+PASS H1 young neutronium_crop (age 0) drops no essence (=0)
+PASS H1 young neutronium_crop (age 0) drops 1 seeds (=1)
+PASS E6 ripe nitro_crystal_crop broken by hand drops essence+seeds (=1+1)
+PASS H1 young nitro_crystal_crop (age 0) drops no essence (=0)
+PASS H1 young nitro_crystal_crop (age 0) drops 1 seeds (=1)
+PASS H1 control: ripe minecraft:wheat drops minecraft:wheat (wheat+seeds 1+3) (=1, want 1..64)
+PASS CL1 setblock destroy on a ripe nether_star_crop (the loot-table path) drops essence+seeds (=1+1)
+== leg 5: cruxes drop themselves to an iron pickaxe, nothing to a wooden one
+PASS XL1 nether_star_crux broken with an iron pickaxe drops 1 of itself (=1)
+PASS XL2 dragon_egg_crux broken with an iron pickaxe drops 1 of itself (=1)
+PASS XL3 gaia_spirit_crux broken with an iron pickaxe drops 1 of itself (=1)
+PASS XL4 awakened_draconium_crux broken with an iron pickaxe drops 1 of itself (=1)
+PASS XL5 neutronium_crux broken with an iron pickaxe drops 1 of itself (=1)
+PASS XL6 nitro_crystal_crux broken with an iron pickaxe drops 1 of itself (=1)
+PASS X1 nether_star_crux broken with a wooden pickaxe drops 0 (needs_stone_tool) (=0)
+== leg 6: insanium farmland silk-touches itself, else drops dirt and a 25% essence
+PASS F2 silk touch on insanium_farmland drops farmland+dirt (=1+0)
+  40 plain breaks: dirt=40 insanium_essence=8
+PASS F2 40 plain breaks of insanium_farmland each drop dirt and no farmland (breaks that did not) (=0)
+PASS I1 insanium_essence from 40 plain insanium_farmland breaks (25% each) (=8, want 1..20)
+== leg 7: the five carried recipes and their wrong-ingredient controls
+PASS R1 4 nether_star + 4 nether_star_essence + 1 wheat_seeds craft nether_star_seeds (=mysticalagradditions:nether_star_seedsx1)
+PASS R1 control: a stick for the wheat_seeds crafts nothing (=empty)
+PASS R2 4 dragon_scale + 4 dragon_egg_essence + 1 wheat_seeds craft dragon_egg_seeds (=mysticalagradditions:dragon_egg_seedsx1)
+PASS R2 control: a stick for the wheat_seeds crafts nothing (=empty)
+PASS R3 4 insanium_essence + 2 nether_star + 2 withering_soul + diamond_block craft nether_star_crux (=mysticalagradditions:nether_star_cruxx1)
+PASS R3 control: dirt for the diamond_block crafts nothing (=empty)
+PASS R4 4 insanium_essence + 4 dragon_scale + diamond_block craft dragon_egg_crux (=mysticalagradditions:dragon_egg_cruxx1)
+PASS R4 control: dirt for the diamond_block crafts nothing (=empty)
+PASS R5 insanium_essence + farmland craft insanium_farmland (shapeless) (=mysticalagradditions:insanium_farmlandx1)
+PASS R5 control: dirt for the farmland crafts nothing (=empty)
+PASS T1 the crux recipes take minecraft:diamond_block through #c:storage_blocks/diamond (R3 R4) (=mysticalagradditions:nether_star_cruxx1 mysticalagradditions:dragon_egg_cruxx1)
+== leg 8: the Wither's withering soul
+PASS W3 with mob_drops false, all 5 killed withers died (=0)
+PASS W3 with mob_drops false, 5 killed withers leave no withering_soul (=0)
+PASS W2 all 30 killed withers died (=0)
+  30 withers: withering_soul=13 nether_star=30
+PASS W2 30 killed withers leave withering_soul (binomial 30, 0.35) (=13, want 2..20)
+PASS W2 control: a zombie killed the same way leaves withering_soul+dragon_scale (=0+0)
+== leg 9: the Ender Dragon
+PASS SETUP the ender dragon is gone within 0 ticks of the kill
+PASS D2 /kill removes the ender dragon with 0 dragon_scale (smoke check; Engine-blocked at 814d486 per source audit) (=0)
+== leg 10: the game log
+  pattern: lines naming mysticalagradditions: that match /missing[ _-]?(model|texture)|unknown[ _-]?resource/ (case-insensitive) in the game log
+PASS AS1 the game log has no missing-model, missing-texture or unknown-resource line for mysticalagradditions (=)
+== rows (## MAA-1:)
+ROW C1     ok       pass=1 fail=0 skip=0
+ROW C2     ok       pass=1 fail=0 skip=0
+ROW C3     ok       pass=1 fail=0 skip=0
+ROW C4     ok       pass=2 fail=0 skip=0
+ROW C5     ok       pass=1 fail=0 skip=0
+ROW C6     ok       pass=1 fail=0 skip=0
+ROW S1     ok       pass=2 fail=0 skip=0
+ROW S2     ok       pass=1 fail=0 skip=0
+ROW S3     ok       pass=1 fail=0 skip=0
+ROW S4     ok       pass=2 fail=0 skip=0
+ROW S5     ok       pass=1 fail=0 skip=0
+ROW S6     ok       pass=1 fail=0 skip=0
+ROW E1     ok       pass=2 fail=0 skip=0
+ROW E2     ok       pass=2 fail=0 skip=0
+ROW E3     ok       pass=2 fail=0 skip=0
+ROW E4     ok       pass=2 fail=0 skip=0
+ROW E5     ok       pass=2 fail=0 skip=0
+ROW E6     ok       pass=2 fail=0 skip=0
+ROW X1     ok       pass=3 fail=0 skip=0
+ROW X2     ok       pass=2 fail=0 skip=0
+ROW X3     ok       pass=2 fail=0 skip=0
+ROW X4     ok       pass=2 fail=0 skip=0
+ROW X5     ok       pass=2 fail=0 skip=0
+ROW X6     ok       pass=2 fail=0 skip=0
+ROW XL1    ok       pass=1 fail=0 skip=0
+ROW XL2    ok       pass=1 fail=0 skip=0
+ROW XL3    ok       pass=1 fail=0 skip=0
+ROW XL4    ok       pass=1 fail=0 skip=0
+ROW XL5    ok       pass=1 fail=0 skip=0
+ROW XL6    ok       pass=1 fail=0 skip=0
+ROW CL1    ok       pass=1 fail=0 skip=0
+ROW F1     ok       pass=1 fail=0 skip=0
+ROW F2     ok       pass=2 fail=0 skip=0
+ROW I1     ok       pass=2 fail=0 skip=0
+ROW R1     ok       pass=2 fail=0 skip=0
+ROW R2     ok       pass=2 fail=0 skip=0
+ROW R3     ok       pass=2 fail=0 skip=0
+ROW R4     ok       pass=2 fail=0 skip=0
+ROW R5     ok       pass=2 fail=0 skip=0
+ROW T1     ok       pass=1 fail=0 skip=0
+ROW W1     ok       pass=1 fail=0 skip=0
+ROW D1     ok       pass=1 fail=0 skip=0
+ROW AS1    ok       pass=1 fail=0 skip=0
+ROW L1     no check pass=0 fail=0 skip=0
+ROW G1     ok       pass=3 fail=0 skip=0
+ROW G2     ok       pass=1 fail=0 skip=0
+ROW B1     ok       pass=4 fail=0 skip=0
+ROW H1     ok       pass=14 fail=0 skip=0
+ROW W2     ok       pass=3 fail=0 skip=0
+ROW W3     ok       pass=2 fail=0 skip=0
+ROW D2     ok       pass=1 fail=0 skip=0
+ROW D3     no check pass=0 fail=0 skip=0
+RESULT pass=95 fail=0 skip=0

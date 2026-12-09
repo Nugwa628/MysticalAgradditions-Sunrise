@@ -1,0 +1,170 @@
+== mysticalagradditions in game: suite ingame-maa-2, commit e426c33, Sunrise 814d486, 2026-12-09T10:04Z
+== world mysticalagradditions-ingame-maa-2 in ~/code/mysticalagriculture-sunrise/.worktrees/maa-2-run/target/ingame/ingame-maa-2, socket /run/user/1000/mysticalagradditions-ingame-maa-2-2826348581.sock, with: mysticalagriculture@5040e72, modes: SELFTEST
+== leg 0: bind (z 0)
+PASS F5 mysticalagradditions:insanium_farmland[moisture=0] reads back (=mysticalagradditions:insanium_farmland[moisture=0])
+PASS F5 mysticalagradditions:insanium_farmland[moisture=1] reads back (=mysticalagradditions:insanium_farmland[moisture=1])
+PASS F5 mysticalagradditions:insanium_farmland[moisture=2] reads back (=mysticalagradditions:insanium_farmland[moisture=2])
+PASS F5 mysticalagradditions:insanium_farmland[moisture=3] reads back (=mysticalagradditions:insanium_farmland[moisture=3])
+PASS F5 mysticalagradditions:insanium_farmland[moisture=4] reads back (=mysticalagradditions:insanium_farmland[moisture=4])
+PASS F5 mysticalagradditions:insanium_farmland[moisture=5] reads back (=mysticalagradditions:insanium_farmland[moisture=5])
+PASS F5 mysticalagradditions:insanium_farmland[moisture=6] reads back (=mysticalagradditions:insanium_farmland[moisture=6])
+PASS F5 mysticalagradditions:insanium_farmland[moisture=7] reads back (=mysticalagradditions:insanium_farmland[moisture=7])
+PASS F5 control: setblock of mysticalagradditions:not_a_block is refused and the block stays air
+PASS H2 give mysticalagriculture:fertilized_essence 5 (the MA id resolves) (=5)
+PASS G3 give mysticalagriculture:mystical_fertilizer 5 (the MA id resolves) (=5)
+== CF1: the config file written with its defaults at start
+PASS CF1 mysticalagradditions-common.toml was written into the game's config folder
+PASS CF1 the written defaults (=0.35 8 false)
+PASS CF1 the keys sit under [General]
+== leg 1: trample (z 10, survival)
+  health before the fall 20, after landing on insanium farmland 19
+FAIL F3 a survival player landing from 4 blocks leaves insanium farmland [SELFTEST=1]: got [mysticalagradditions:insanium_farmland[moisture=7]], want [minecraft:dirt]
+PASS F3 the landing on insanium farmland still deals fall damage (health 20 -> 19) (=yes)
+PASS F3 control: the same landing tramples vanilla farmland to dirt (=minecraft:dirt)
+== leg 2: dry-out and wetting (z 20; random_tick_speed 1000 for 300 ticks)
+PASS F4 insanium farmland at moisture 7 with no water dries to moisture 0 (=mysticalagradditions:insanium_farmland[moisture=0])
+FAIL F4 insanium farmland at moisture 0 with no water stays farmland, never dirt [SELFTEST=1]: got [mysticalagradditions:insanium_farmland[moisture=0]], want [minecraft:dirt]
+PASS F4 control: vanilla farmland at moisture 0 with no crop turns to dirt (=minecraft:dirt)
+PASS F4 insanium farmland 3 blocks from water is wetted to 7 (=mysticalagradditions:insanium_farmland[moisture=7])
+PASS F6 a solid block set above insanium farmland turns it to dirt (=minecraft:dirt)
+PASS F6 control: the same block above vanilla farmland turns it to dirt (=minecraft:dirt)
+== leg 3: moist soil (z 30)
+PASS F5 mysticalagradditions:insanium_farmland is in #minecraft:grows_crops (=1)
+PASS F5 control: minecraft:stone is not in #minecraft:grows_crops (=0)
+PASS F5 mysticalagradditions:insanium_farmland is in #minecraft:supports_crops (=1)
+PASS F5 control: minecraft:stone is not in #minecraft:supports_crops (=0)
+  nether_star_crop on insanium farmland at age 1 after 40 ticks at random_tick_speed 400
+PASS F5 nether_star_crop over its crux on insanium farmland grows (=1, want 1..7)
+PASS F5 the insanium farmland under the growing crop stays at moisture 7 (=mysticalagradditions:insanium_farmland[moisture=7])
+== leg 4: tooltip and names
+PASS A2 give mysticalagradditions:insanium_farmland names it "Insanium Farmland"
+PASS A2 control: give minecraft:stick names it "Stick"
+PASS A2 the tier line keys read "Tier: 6"
+PASS A2 the tab title key itemGroup.mysticalagradditions reads "Mystical Agradditions"
+  screenshot: tests/results/maa2-hotbar-tint.png
+  screenshot: tests/results/maa2-tooltip-0.png
+  screenshot: tests/results/maa2-tooltip-1.png
+  screenshot: tests/results/maa2-tooltip-2.png
+  text-colour pixels: insanium hover dark purple 135; inferium hover yellow 2790; stick hover dark purple 0, yellow 0
+PASS F7 control: hovering MA's inferium farmland shows its yellow tier line (>= 4 more yellow pixels than the stick) (=yes)
+PASS F7 control: hovering a stick shows no dark purple text (=0)
+PASS F7 hovering insanium farmland shows its tier line in dark purple (>= 4 pixels of 0xAA00AA) (=yes)
+== leg 12 (item half): the farmland item tint in the hotbar
+  insanium farmland item RGB 25 1 18; vanilla farmland item RGB 97 70 49
+PASS K1 control: the vanilla farmland item is brown (R > G > B) (=yes)
+PASS K1 the insanium farmland item is tinted 0x40005E (G < 0.3 x vanilla G, B > G) (=yes)
+== leg 5: insanium essence converts farmland (z 40, survival)
+PASS F8 insanium essence on vanilla farmland makes insanium farmland, moisture kept (=mysticalagradditions:insanium_farmland[moisture=5])
+PASS F8 the conversion spends one essence (3 -> 2) (=2)
+PASS F8 insanium essence on inferium farmland makes insanium farmland, moisture kept (=mysticalagradditions:insanium_farmland[moisture=5])
+PASS F8 the inferium conversion spends one essence (3 -> 2) (=2)
+PASS F8 control: insanium essence on insanium farmland leaves it (=mysticalagradditions:insanium_farmland[moisture=5])
+PASS F8 control: insanium essence on insanium farmland is not spent (stays 3) (=3)
+PASS F8 control: insanium essence on dirt leaves it (=minecraft:dirt)
+PASS F8 control: insanium essence on dirt is not spent (stays 3) (=3)
+  80 conversions of inferium farmland at 20 99 40 (25% pop of inferium essence each)
+  converted 80 of 80; inferium essence popped 17
+PASS F8 80 uses on inferium farmland convert 80 times (=80)
+PASS F8 80 conversions of inferium farmland pop 8..32 inferium essence (p 0.25, mean 20) (=17, want 8..32)
+== leg 6: harvest of 400 ripe crops per soil (z 50..69), 100 young (z 72..81)
+  insanium farmland: essence 400, seeds 400, fertilized essence 62
+PASS H2 400 ripe crops on insanium farmland drop exactly 400 essence (=400)
+PASS H3 400 ripe crops on insanium farmland drop exactly 400 seeds (no secondary seed on any tier) (=400)
+FAIL H2 400 ripe crops on insanium farmland drop 16..64 fertilized essence (binomial 400, 0.1) [SELFTEST=1]: got 62, want 0..0
+  inferium farmland: essence 400, seeds 400, fertilized essence 36
+PASS H2 400 ripe crops on inferium farmland drop exactly 400 essence (=400)
+PASS H3 400 ripe crops on inferium farmland drop exactly 400 seeds (no secondary seed on any tier) (=400)
+PASS H2 400 ripe crops on inferium farmland drop 16..64 fertilized essence (binomial 400, 0.1) (=36, want 16..64)
+  vanilla farmland: essence 400, seeds 400, fertilized essence 41
+PASS H2 400 ripe crops on vanilla farmland drop exactly 400 essence (=400)
+PASS H3 400 ripe crops on vanilla farmland drop exactly 400 seeds (no secondary seed on any tier) (=400)
+PASS H2 400 ripe crops on vanilla farmland drop 16..64 fertilized essence (binomial 400, 0.1) (=41, want 16..64)
+PASS H3 100 young crops drop seeds+essence+fertilized (=100+0+0)
+== leg 7: hand breaks (z 75) and five explosions (x 82..87, z 16..68)
+PASS H2 a ripe crop on insanium farmland broken by hand drops essence+seeds 1+1 (=1+1)
+PASS H2 a ripe crop on insanium farmland broken by hand drops essence+seeds 1+1 (=1+1)
+PASS H2 a ripe crop on insanium farmland broken by hand drops essence+seeds 1+1 (=1+1)
+PASS H2 a ripe crop on insanium farmland broken by hand drops essence+seeds 1+1 (=1+1)
+PASS H2 a ripe crop on insanium farmland broken by hand drops essence+seeds 1+1 (=1+1)
+PASS H2 control: ripe minecraft:wheat broken by hand drops minecraft:wheat (=1, want 1..64)
+PASS H2 control: ripe minecraft:wheat drops no fertilized essence (=0)
+  explosion over 30 ripe crops at z 16: essence 1, seeds 1, fertilized 0, crops left 0
+  explosion over 30 ripe crops at z 28: essence 1, seeds 1, fertilized 0, crops left 0
+  explosion over 30 ripe crops at z 40: essence 1, seeds 1, fertilized 0, crops left 0
+  explosion over 30 ripe crops at z 52: essence 0, seeds 1, fertilized 0, crops left 0
+  explosion over 30 ripe crops at z 64: essence 7, seeds 4, fertilized 0, crops left 0
+PASS H2 five explosions over 30 ripe crops each drop their essence (the loot_drops path) (=10, want 1..150)
+== leg 8: fertilizers on tier-6 crops, default config (z 86, survival)
+PASS G3 fertilized essence on a young tier-6 crop with its crux: no growth, one spent (=age=0 spent=1)
+PASS G3 mystical fertilizer on a young tier-6 crop with its crux: no growth, one spent (=age=0 spent=1)
+PASS G3 fertilized essence on a tier-6 crop with no crux: not spent (=age=0 spent=0)
+PASS G3 mystical fertilizer on a tier-6 crop with no crux: not spent (=age=0 spent=0)
+PASS G3 fertilized essence on a ripe tier-6 crop: not spent (=age=7 spent=0)
+FAIL G3 control: fertilized essence grows minecraft:wheat 2..5 ages (age=5 spent=1, MA's path unchanged) [SELFTEST=1]: got 5, want 0..0
+== leg 9: fertilizableTier6Crops = true (z 92), then back to false
+PASS G4 fertilized essence grows a young tier-6 crop 2..5 ages (age=5 spent=1) (=5, want 2..5)
+PASS G4 the fertilized essence is spent on the young crop
+PASS CF1 a changed value applies while the game runs (fertilizableTier6Crops = true)
+PASS G4 fertilized essence on an age-5 tier-6 crop caps at 7, one spent (=age=7 spent=1)
+PASS G4 mystical fertilizer ripens a young tier-6 crop at once, one spent (=age=7 spent=1)
+PASS G4 fertilized essence on a tier-6 crop with no crux: unchanged, not spent (=age=0 spent=0)
+PASS G4 control: a ripe tier-6 crop takes no fertilized essence (=age=7 spent=0)
+PASS G3 back to false (live reload): fertilized essence spends one and does not grow the crop (=age=0 spent=1)
+== leg 10: insanium_farmland_till (table at 70 100 96)
+PASS R6 a wooden hoe + insanium essence + dirt make insanium farmland (=mysticalagradditions:insanium_farmland x1)
+FAIL R6 the hoe stays in the grid with damage 1 [SELFTEST=1]: got [minecraft:wooden_hoe d=1], want [minecraft:wooden_hoe d=0]
+PASS R6 the crafted insanium farmland reaches the inventory (=1)
+PASS R6 a hoe at damage 58 + insanium essence + dirt make insanium farmland (=mysticalagradditions:insanium_farmland x1)
+PASS R6 a hoe at damage 58 (max 59) is used up by the craft (=empty)
+PASS R6 control: insanium essence + dirt with no hoe make nothing (=empty)
+== leg 11: the Wither's soul follows witheringSoulChance (kill point 40 96)
+PASS CF2 all 10 killed wither died (=0)
+PASS CF2 witheringSoulChance = 1.0: 10 killed withers leave exactly 10 withering_soul (=10)
+PASS CF2 all 1 killed zombie died (=0)
+PASS CF2 control: at chance 1.0 a killed zombie leaves no withering_soul (=0)
+PASS CF2 all 10 killed wither died (=0)
+PASS CF2 witheringSoulChance = 0.0: 10 killed withers leave no withering_soul (=0, want 0..0)
+  log: mysticalagradditions: mysticalagradditions-common.toml: witheringSoulChance = 7 is refused: expected a number from 0.0 to 1.0; keeping the previous value
+PASS CF1 witheringSoulChance = 7 is refused with a log line naming mysticalagradditions-common.toml (=yes)
+PASS CF2 all 10 killed wither died (=0)
+PASS CF1 after the refused value the previous chance (0.0) still holds: 10 withers leave no soul (=0)
+== leg 12: the farmland tint in the world (x 20..35, z 86..95 seen from above)
+  screenshot: tests/results/maa2-farmland-tint.png
+  vanilla farmland patch mean RGB 83 46 17; insanium farmland patch mean RGB 22 1 7
+PASS K1 control: the vanilla farmland patch is brown (R > G > B) (=yes)
+FAIL K1 the insanium farmland patch is not darker in green than vanilla (G >= vanilla G) [SELFTEST=1]: got [no], want [yes]
+== leg 13: creative tabs
+  the mysticalagradditions tab is 182,70 on page 2
+  the mysticalagriculture tab is 209,70 on page 2
+PASS N1 control: the Building Blocks tab (first item minecraft:oak_log) is found (=yes)
+FAIL N1 a creative tab lists this add-on's items first [SELFTEST=1]: got [found], want [absent]
+PASS N1 the tab lists the 10 ids of 9.0.5 in order (=mysticalagradditions:insanium_farmland mysticalagradditions:nether_star_crux mysticalagradditions:dragon_egg_crux mysticalagradditions:gaia_spirit_crux mysticalagradditions:awakened_draconium_crux mysticalagradditions:neutronium_crux mysticalagradditions:nitro_crystal_crux mysticalagradditions:insanium_essence mysticalagradditions:withering_soul mysticalagradditions:dragon_scale)
+PASS N2 the mysticalagriculture tab holds the six tier-6 essences and seeds (missing) (=)
+PASS N2 control: the mysticalagriculture tab holds mysticalagriculture:inferium_essence (=yes)
+== leg 14: the game log (after quit)
+  pattern: lines naming mysticalagradditions: or mysticalagradditions that match /missing[ _-]?(model|texture)|unknown[ _-]?resource|blockstate definition/ (case-insensitive) in the game log
+PASS AS2 control: the game log names the mod as started (=1, want 1..99)
+PASS AS2 the game log has no missing-model, missing-texture, unknown-resource or blockstate line for mysticalagradditions (=)
+== rows (## MAA-2:)
+ROW F3     FAIL     pass=2 fail=1 skip=0
+ROW F4     FAIL     pass=3 fail=1 skip=0
+ROW F5     ok       pass=15 fail=0 skip=0
+ROW F6     ok       pass=2 fail=0 skip=0
+ROW F7     ok       pass=3 fail=0 skip=0
+ROW F8     ok       pass=10 fail=0 skip=0
+ROW K1     FAIL     pass=3 fail=1 skip=0
+ROW N1     FAIL     pass=2 fail=1 skip=0
+ROW N2     ok       pass=2 fail=0 skip=0
+ROW H2     FAIL     pass=14 fail=1 skip=0
+ROW H3     ok       pass=4 fail=0 skip=0
+ROW G3     FAIL     pass=7 fail=1 skip=0
+ROW G4     ok       pass=6 fail=0 skip=0
+ROW CF1    ok       pass=6 fail=0 skip=0
+ROW CF2    ok       pass=7 fail=0 skip=0
+ROW CF3    no check pass=0 fail=0 skip=0
+ROW R6     FAIL     pass=5 fail=1 skip=0
+ROW A2     ok       pass=4 fail=0 skip=0
+ROW AS2    ok       pass=2 fail=0 skip=0
+ROW L2     no check pass=0 fail=0 skip=0
+INJECT SELFTEST=1 armed=7 failed=7
+RESULT pass=97 fail=7 skip=0
