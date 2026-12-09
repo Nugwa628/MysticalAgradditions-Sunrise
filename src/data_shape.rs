@@ -13,11 +13,19 @@ mod tests {
         ma::INFUSION_RECIPE_TYPE,
         ma::FARMLAND_TILL,
     ];
-    const DORMANT: [&str; 4] = [
+    const DORMANT: [&str; 12] = [
         "insanium_essence",
         "insanium_essence_uncraft",
         "insanium_block_combine",
         "dragon_head",
+        "prudentium_coal",
+        "prudentium_apple",
+        "tertium_coal",
+        "tertium_apple",
+        "imperium_coal",
+        "imperium_apple",
+        "supremium_coal",
+        "supremium_apple",
     ];
     const UNCRAFT: [&str; 5] = [
         "insanium_block_uncraft",
@@ -38,10 +46,16 @@ mod tests {
             "mysticalagradditions:dragon_egg_essence",
         ),
     ];
-    const STORAGE_BLOCKS: [(&str, &str); 3] = [
+    const STORAGE_BLOCKS: [(&str, &str); 9] = [
         ("insanium_essence", "insanium_block"),
         ("insanium_ingot", "insanium_ingot_block"),
         ("insanium_gemstone", "insanium_gemstone_block"),
+        ("inferium_coal", "inferium_coal_block"),
+        ("prudentium_coal", "prudentium_coal_block"),
+        ("tertium_coal", "tertium_coal_block"),
+        ("imperium_coal", "imperium_coal_block"),
+        ("supremium_coal", "supremium_coal_block"),
+        ("insanium_coal", "insanium_coal_block"),
     ];
     const NEW_BLOCKS: [&str; 3] = [
         "insanium_block",
@@ -55,11 +69,17 @@ mod tests {
         "nether_star_shard",
         "dragon_egg_chunk",
     ];
-    const CREATIVE_TAB: [&str; 18] = [
+    const CREATIVE_TAB: [&str; 36] = [
         "insanium_block",
         "insanium_ingot_block",
         "insanium_gemstone_block",
         "insanium_farmland",
+        "inferium_coal_block",
+        "prudentium_coal_block",
+        "tertium_coal_block",
+        "imperium_coal_block",
+        "supremium_coal_block",
+        "insanium_coal_block",
         "nether_star_crux",
         "dragon_egg_crux",
         "gaia_spirit_crux",
@@ -74,6 +94,18 @@ mod tests {
         "withering_soul",
         "dragon_egg_chunk",
         "dragon_scale",
+        "inferium_coal",
+        "prudentium_coal",
+        "tertium_coal",
+        "imperium_coal",
+        "supremium_coal",
+        "insanium_coal",
+        "inferium_apple",
+        "prudentium_apple",
+        "tertium_apple",
+        "imperium_apple",
+        "supremium_apple",
+        "insanium_apple",
     ];
 
     fn root() -> PathBuf {
@@ -314,7 +346,7 @@ mod tests {
     }
 
     #[test]
-    fn the_four_dormant_files_are_exactly_the_four_of_2_3() {
+    fn the_dormant_files_are_exactly_the_expected_set() {
         let gated: Vec<String> = recipes()
             .into_iter()
             .filter(|(_, recipe)| recipe.get("neoforge:conditions").is_some())
@@ -379,7 +411,7 @@ mod tests {
         let found: BTreeSet<&str> = all
             .keys()
             .map(|id| stem(id))
-            .filter(|name| name.ends_with("_uncraft"))
+            .filter(|name| name.ends_with("_uncraft") && !name.ends_with("_coal_block_uncraft"))
             .collect();
         assert_eq!(found, UNCRAFT.iter().copied().collect());
         for name in UNCRAFT {
@@ -562,7 +594,11 @@ mod tests {
         }
         let leaves = |kind: &str| -> BTreeSet<String> {
             all.iter()
-                .filter(|t| t.kind == kind && t.id.starts_with("c:storage_blocks/insanium_"))
+                .filter(|t| {
+                    t.kind == kind
+                        && t.id.starts_with("c:storage_blocks/")
+                        && t.values.iter().all(|v| v.starts_with(&own("")))
+                })
                 .map(|t| t.id.clone())
                 .collect()
         };
@@ -571,7 +607,7 @@ mod tests {
     }
 
     #[test]
-    fn the_creative_tab_lists_the_18_ids_in_order() {
+    fn the_creative_tab_lists_the_36_ids_in_order() {
         let path = root()
             .join("data")
             .join(NAMESPACE)
