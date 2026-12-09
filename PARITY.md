@@ -1,8 +1,8 @@
 # Parity audit: Mystical Agradditions
 
-**Parity: 70%** (86 of 122 rows are Same). The MAA-1 rows rest on the in-game run of `2ec08a4` (see Evidence); the MAA-2 rows rest on the in-game run of `e426c33` (`CF3` is Engine-blocked); the MAA-3 rows rest on the in-game run of `bfdd5dc` (`R9` and `R12` Differ: dormant until Mystical Agriculture registers their items); every other row is still Missing (or Engine-blocked where the engine audit says so). The 23 coverage families of the Horizon port are split here per item group and re-counted as each slice lands. Every table row has an id in its first cell (`MAA-1`, `MAA-2` and `MAA-3` rows use the ids of `docs/slices/maa-1.md`, `docs/slices/maa-2.md` and `docs/slices/maa-3.md`; the others are `S<slice>-<n>`, `GT-<n>` and `MP-<n>`).
+**Parity: 64%** (86 of 135 rows are Same). The MAA-1 rows rest on the in-game run of `2ec08a4` (see Evidence); the MAA-2 rows rest on the in-game run of `e426c33` (`CF3` is Engine-blocked); the MAA-3 rows rest on the in-game run of `bfdd5dc` (`R9` and `R12` Differ: dormant until Mystical Agriculture registers their items); the MAA-4 rows are Missing until their run; every other row is still Missing (or Engine-blocked where the engine audit says so). The 23 coverage families of the Horizon port are split here per item group and re-counted as each slice lands. Every table row has an id in its first cell (`MAA-1` to `MAA-4` rows use the ids of `docs/slices/maa-1.md` to `docs/slices/maa-4.md`; the others are `S<slice>-<n>`, `GT-<n>` and `MP-<n>`).
 
-Same 86 · Differs 5 · Missing 28 · Untested 0 · Engine-blocked 3
+Same 86 · Differs 5 · Missing 41 · Untested 0 · Engine-blocked 3
 
 Original: Mystical Agradditions 9.0.5 (Minecraft 26.1.2, MIT, [BlakeBr0/MysticalAgradditions](https://github.com/BlakeBr0/MysticalAgradditions)), an add-on of Mystical Agriculture 9.0.12. Port: Sunrise Dev 814d486, `sunrise-mod.toml` 0.1.0-alpha.1. The parity baseline is 9.0.5 and only 9.0.5.
 
@@ -148,6 +148,29 @@ The insanium block, ingot block, gemstone block, ingot, nugget and gemstone, the
 | AS3 | Assets | No missing model, texture or blockstate line naming `mysticalagradditions:` | Same | New. In `tests/results/ingame-maa-3-bfdd5dc.log`: `ROW AS3 ok` (line 222), checks at lines 197-198. The game log names the mod as started (line 197) and has no missing-model, missing-texture, unknown-resource or blockstate line for `mysticalagradditions` (line 198). |
 | L3 | Logic | The data-shape and seam unit tests (`docs/slices/maa-3.md` §6.1) | Same | New. `src/data_shape.rs` and `src/seam.rs`. Pure logic, on the 29 unit tests of `docs/slices/maa-3.md` §6.1 in `src/data_shape.rs` (14) and `src/seam.rs` (15), all passing under `cargo test` in `tools/gate.sh` on `bfdd5dc`: `test result: ok. 79 passed; 0 failed; 1 ignored` (28 of the 29 are `data_shape::tests` and `seam::tests`; the ignored `seam::tests::the_parent_checkout_ships_every_id_this_add_on_names` passes with `MA_WITH=<MA at 5df926f> cargo test -- --ignored`). `ROW L3 no check` (line 223) in `tests/results/ingame-maa-3-bfdd5dc.log` is expected: it has no in-game check. |
 
+## MAA-4: Essence coal, coal blocks and essence apples
+
+The six essence coals, six coal blocks and six essence apples, the Common config key `essenceAppleDuration`, their 24 recipes (the eight tier-2 to tier-5 coal and apple recipes stay dormant behind `neoforge:registered` until Mystical Agriculture registers those essences), the storage-block tags, the 36-entry creative tab and the English names. Paxels (MAA-5), ores and fluids are not here. `S4-1`, `S4-2` and `S4-3` are replaced by `FU1` to `FU3` and `AP1` to `AP4`; the coal and apple half of `S4-7` is `R13` to `R15`; the `essenceAppleDuration` half of `S6-4` is `AP3`. The slice spec is `docs/slices/maa-4.md` in the coordination repository. No row has run yet.
+
+| ID | Area | Feature | Status | Notes |
+|---|---|---|---|---|
+| FU1 | Fuel | Six essence coals burn 2400/4800/9600/19200/38400/76800 ticks in a furnace | Missing | Moves from S4-1. |
+| FU2 | Blocks | Six coal blocks: stone 5.0/6.0, no tool needed, drop themselves, pickaxe tag | Missing | Moves from S4-2 (part). |
+| FU3 | Fuel | Six coal-block items burn 21600/43200/86400/172800/345600/691200 ticks | Missing | Moves from S4-2 (part). |
+| AP1 | Food | Six apples: nutrition 6/8/10/12/16/20, saturation 3.6/6.4/10/14.4/22.4/32, always edible, foil | Missing | Moves from S4-3 (part). |
+| AP2 | Food | Eating applies the tier's effects at amplifier 1 for `essenceAppleDuration` s, added to a running effect | Missing | Moves from S4-3 (part). Custom consume-effect kind `mysticalagradditions:essence_apple` (D-MAA4-B). |
+| AP3 | Config | `essenceAppleDuration` (default 180, 1..2147483647) written, read, live, bad value refused | Missing | Moves from S6-4 (part). |
+| AP4 | Client | Apple tooltip: "Hold SHIFT for info", with Shift "Gives Buffs:" and one line per effect `II (m:ss)` | Missing | Moves from S4-3 (part). |
+| R13 | Recipes | The six `<tier>_coal` recipes (coal + 2 essence) | Missing | Moves from S4-7 (part). |
+| R14 | Recipes | Six coal-block packs and six uncrafts (9) | Missing | Moves from S4-7 (part). |
+| R15 | Recipes | The six `<tier>_apple` recipes (golden apple ringed by 4 essence, plus shape) | Missing | Moves from S4-7 (part). |
+| CG2 | Cross-mod | The 8 tier-2..5 coal/apple recipes are dormant until MA registers `<tier>_essence`, wake with no MAA change, reload stays clean | Missing | New. Behind `neoforge:registered` (D-MAA4-E). |
+| T4 | Tags | `c:storage_blocks/<tier>_coal` x6 (item+block+parent), the coal blocks in `mineable/pickaxe` | Missing | New. |
+| N4 | Creative | The 36 entries of `docs/slices/maa-4.md` §2.3 | Missing | New. MAA-3's tab had 18. |
+| A4 | Assets | English names, tooltip keys for every new id | Missing | New. |
+| AS4 | Assets | No missing model, texture or blockstate line naming `mysticalagradditions:` | Missing | New. |
+| L4 | Logic | Pure-rule and data-shape unit tests (`docs/slices/maa-4.md` §6.1) | Missing | New. `src/apple_rules.rs`, `src/config.rs`, `src/seam.rs`, `src/fuel_shape.rs`. |
+
 ## Slice 2: Growth and harvest
 
 What is left of the growth and harvest logic after MAA-1 and MAA-2. S2-2 to S2-6 moved to the MAA-2 rows H3, H2, F3, F4, F5, G3 and G4.
@@ -162,17 +185,14 @@ All rows moved to MAA-1.
 
 ## Slice 4: Fuel, food and tools
 
-The three item groups Horizon left out, six of each tier-6 crop.
+Coal, coal blocks and apples moved to MAA-4 (`S4-1` to `S4-3` are replaced by the MAA-4 rows `FU1` to `FU3` and `AP1` to `AP4`); the paxels remain here for MAA-5.
 
 | ID | Area | Feature | Status | Notes |
 |---|---|---|---|---|
-| S4-1 | Fuel | Six essence coal items (burn time) | Missing | `minecraft:cooking_fuel` item component (engine-checks family 6: available). Not carried by Horizon. |
-| S4-2 | Fuel | Six essence coal blocks (burn time) | Missing | As above. |
-| S4-3 | Food | Six essence apples (effects and `essenceAppleDuration`) | Missing | `minecraft:food` and `minecraft:consumable` components (engine-checks family 7: available). |
 | S4-4 | Tools | Six essence paxels (mining of the shovel, axe and pickaxe tags) | Missing | `minecraft:tool` rules (engine-checks family 8: available). |
 | S4-5 | Tools | Paxel strip, path and till | Missing | A workaround at the pin: item-class behaviour does not follow a template (engine-checks family 8). |
 | S4-6 | Tools | Per-stack paxel break speed | Missing | `player_break_speed` or `item_attribute_modifier` (engine-checks family 8). |
-| S4-7 | Recipes | Coal, apple and paxel recipes | Missing | Not carried by Horizon. |
+| S4-7 | Recipes | Paxel recipes | Missing | The coal and apple recipes are MAA-4 rows R13-R15. Not carried by Horizon. |
 
 ## Slice 5: Materials, ores and fluids
 
@@ -193,7 +213,7 @@ The presentation and settings layer. S6-1 (creative tab), the farmland half of S
 |---|---|---|---|---|
 | S6-2 | Client | Crop flower tint (six crops) | Missing | `register_block_tint_sources` (engine-checks family 14: available). |
 | S6-3 | Client | The essence item tints (the farmland tint is MAA-2 row K1) | Missing | `register_item_tint_sources`; the upstream source was not read in the MAA-2 pass. |
-| S6-4 | Config | Common config keys of later slices (the four `generate*Ore` toggles, `essenceAppleDuration`) | Missing | Join `mysticalagradditions-common.toml` with their features; the file and its other three keys are MAA-2 rows CF1-CF3. |
+| S6-4 | Config | Common config keys of later slices (the four `generate*Ore` toggles) | Missing | Join `mysticalagradditions-common.toml` with their features; the file and its other three keys are MAA-2 rows CF1-CF3, and `essenceAppleDuration` is MAA-4 row AP3. |
 | S6-5 | Data | Every recipe that uses a parent-mod serializer carries `neoforge:mod_loaded` | Missing | An unregistered serializer refuses the whole recipe load (engine-checks family 11, limit 1). |
 | S6-6 | Data | Optional dependency on Mystical Agriculture and the load order | Missing | `[dependencies]` with `mod_api::if_installed!` (engine-checks family 16: available). |
 

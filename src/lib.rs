@@ -25,6 +25,8 @@
 //! missing id refuses the mod at load instead of failing silently at the first tick.
 //!
 //! [`seam`] holds this add-on's own namespace and the Mystical Agriculture ids it names.
+mod apple;
+mod apple_rules;
 mod client;
 mod config;
 #[cfg(test)]
@@ -34,14 +36,16 @@ mod farm_rules;
 mod farmland;
 mod fert_rules;
 mod fertilizers;
+#[cfg(test)]
+mod fuel_shape;
 pub mod runtime;
 pub mod seam;
 mod support;
 
 use mod_api::{
-    self, BlockDropsEvent, BuildCreativeModeTabContentsEvent, FarmlandTrampleEvent, Flow, Hooks,
-    HostSide, LevelHost, LivingDropsEvent, LootDropsEvent, RegisterBlockTintSourcesEvent,
-    Registrar, RegistrationContext, ServerHost,
+    self, BlockDropsEvent, BuildCreativeModeTabContentsEvent, ConsumeEffectEvent,
+    FarmlandTrampleEvent, Flow, Hooks, HostSide, LevelHost, LivingDropsEvent, LootDropsEvent,
+    RegisterBlockTintSourcesEvent, Registrar, RegistrationContext, ServerHost,
 };
 
 /// What the mod keeps is the content's own ids, resolved once, and the Common config's snapshot.
@@ -57,6 +61,7 @@ impl Hooks for Mod {
         fertilizers::register(r);
         config::register(r);
         client::register(r);
+        apple::register(r);
     }
 
     /// The insanium farmland is never trampled.
@@ -84,6 +89,11 @@ impl Hooks for Mod {
         event: &mut BuildCreativeModeTabContentsEvent<'_>,
     ) {
         client::build_creative_mode_tab_contents(host, event);
+    }
+
+    /// An essence apple is eaten: its tier's effects, added to any running ones.
+    fn consume_effect(&self, host: &mut dyn ServerHost, event: &mut ConsumeEffectEvent<'_>) {
+        apple::on_consume_effect(host, event);
     }
 
     /// A non-explosion break of a tier-6 crop drops its harvest.

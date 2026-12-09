@@ -1,6 +1,6 @@
-//! The Common config, `mysticalagradditions-common.toml` (upstream `config/ModConfigs.java`): three options with 9.0.5's names, defaults and ranges.
+//! The Common config, `mysticalagradditions-common.toml` (upstream `config/ModConfigs.java`): four options with 9.0.5's names, defaults and ranges.
 
-use crate::runtime;
+use crate::{runtime, seam};
 use mod_api::{ConfigEvent, ConfigKind, ConfigListener, ConfigSnapshot, ConfigSpec};
 use std::sync::{Arc, RwLock};
 
@@ -10,12 +10,13 @@ const DEFAULT_TEXT: &str = "\
 witheringSoulChance = 0.35     # 0.0 - 1.0
 dragonScalesAmount = 8         # 0 - 64
 fertilizableTier6Crops = false
+essenceAppleDuration = 180   # 1 - 2147483647
 ";
 
 /// The one table the keys live in.
 const TABLE: &str = "General";
 
-/// The three options whose behaviour exists, with 9.0.5's defaults.
+/// The four options whose behaviour exists, with 9.0.5's defaults.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(crate) struct Config {
     /// `witheringSoulChance`, 0.0 to 1.0.
@@ -24,6 +25,8 @@ pub(crate) struct Config {
     pub(crate) dragon_scales_amount: u32,
     /// `fertilizableTier6Crops`.
     pub(crate) fertilizable_tier6_crops: bool,
+    /// `essenceAppleDuration` in seconds, 1 to `i32::MAX`.
+    pub(crate) essence_apple_duration: i32,
 }
 
 impl Default for Config {
@@ -32,6 +35,7 @@ impl Default for Config {
             withering_soul_chance: runtime::WITHERING_SOUL_CHANCE,
             dragon_scales_amount: runtime::DRAGON_SCALES_AMOUNT,
             fertilizable_tier6_crops: false,
+            essence_apple_duration: seam::APPLE_DEFAULT_SECONDS,
         }
     }
 }
@@ -41,6 +45,7 @@ static CURRENT: RwLock<Config> = RwLock::new(Config {
     withering_soul_chance: runtime::WITHERING_SOUL_CHANCE,
     dragon_scales_amount: runtime::DRAGON_SCALES_AMOUNT,
     fertilizable_tier6_crops: false,
+    essence_apple_duration: seam::APPLE_DEFAULT_SECONDS,
 });
 
 /// The current snapshot.
@@ -50,7 +55,7 @@ pub(crate) fn current() -> Config {
         .unwrap_or_else(|poisoned| poisoned.into_inner())
 }
 
-/// Read the three keys of the `[General]` table; a missing key keeps its default, an unknown key is ignored.
+/// Read the four keys of the `[General]` table; a missing key keeps its default, an unknown key is ignored.
 fn parse(text: &str) -> Result<Config, String> {
     let mut config = Config::default();
     let mut in_table = false;
@@ -89,6 +94,13 @@ fn parse(text: &str) -> Result<Config, String> {
                 config.fertilizable_tier6_crops = value
                     .parse::<bool>()
                     .map_err(|_| refused(key, value, "true or false"))?;
+            }
+            "essenceAppleDuration" => {
+                config.essence_apple_duration = value
+                    .parse::<i32>()
+                    .ok()
+                    .filter(|seconds| *seconds >= 1)
+                    .ok_or_else(|| refused(key, value, "a whole number from 1 to 2147483647"))?;
             }
             _ => {}
         }
@@ -136,6 +148,8 @@ mod tests {
         assert_eq!(defaults.withering_soul_chance, 0.35);
         assert_eq!(defaults.dragon_scales_amount, 8);
         assert!(!defaults.fertilizable_tier6_crops);
+        assert_eq!(defaults.essence_apple_duration, 180);
+        assert_eq!(defaults.essence_apple_duration, seam::APPLE_DEFAULT_SECONDS);
         assert_eq!(parse(DEFAULT_TEXT), Ok(defaults));
         assert_eq!(
             defaults.withering_soul_chance,
@@ -147,13 +161,14 @@ mod tests {
     #[test]
     fn a_value_is_read_from_the_general_table() {
         let text = "witheringSoulChance = 0.9\n[General]\n  witheringSoulChance = 1.0 # always\n\
-                    dragonScalesAmount = 64\nfertilizableTier6Crops = true\n[Other]\ndragonScalesAmount = 1\n";
+                    dragonScalesAmount = 64\nfertilizableTier6Crops = true\nessenceAppleDuration = 30\n[Other]\ndragonScalesAmount = 1\n";
         assert_eq!(
             parse(text),
             Ok(Config {
                 withering_soul_chance: 1.0,
                 dragon_scales_amount: 64,
                 fertilizable_tier6_crops: true,
+                essence_apple_duration: 30,
             })
         );
     }
@@ -168,6 +183,11 @@ mod tests {
             ("dragonScalesAmount = 65", "dragonScalesAmount"),
             ("dragonScalesAmount = -1", "dragonScalesAmount"),
             ("fertilizableTier6Crops = 1", "fertilizableTier6Crops"),
+            ("essenceAppleDuration = 0", "essenceAppleDuration"),
+            ("essenceAppleDuration = -1", "essenceAppleDuration"),
+            ("essenceAppleDuration = 2147483648", "essenceAppleDuration"),
+            ("essenceAppleDuration = abc", "essenceAppleDuration"),
+            ("essenceAppleDuration = 1.5", "essenceAppleDuration"),
         ] {
             let error = parse(&format!("[General]\n{line}\n")).unwrap_err();
             assert!(error.contains(key), "{line}: {error}");
@@ -175,9 +195,15 @@ mod tests {
     }
 
     #[test]
+    fn the_largest_duration_is_accepted() {
+        let config = parse("[General]\nessenceAppleDuration = 2147483647\n").unwrap();
+        assert_eq!(config.essence_apple_duration, i32::MAX);
+    }
+
+    #[test]
     fn an_unknown_key_is_ignored() {
         let text =
-            "[General]\nessenceAppleDuration = 600\nunrelated\n[Other]\nwitheringSoulChance = 7\n";
+            "[General]\ndragonScalesBonus = 600\nunrelated\n[Other]\nwitheringSoulChance = 7\n";
         assert_eq!(parse(text), Ok(Config::default()));
     }
 

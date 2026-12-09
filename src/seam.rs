@@ -6,6 +6,10 @@ pub const NAMESPACE: &str = "mysticalagradditions";
 pub const INSANIUM_TIER: u8 = ma::MAX_TIER + 1;
 /// `CropTier.SIX`'s colour, which tints the insanium farmland block and its item (RGB; the tint adds full alpha).
 pub const INSANIUM_TIER_COLOR: u32 = 0x40_00_5E;
+/// The essence apples' consume-effect kind (`EssenceAppleItem`'s buffs), in this package's namespace.
+pub const CONSUME_EFFECT_KIND: &str = "mysticalagradditions:essence_apple";
+/// `essenceAppleDuration`'s default in seconds (`ModConfigs.ESSENCE_APPLE_DURATION`).
+pub const APPLE_DEFAULT_SECONDS: i32 = 180;
 
 /// The Mystical Agriculture side: values must equal the same-named constants in its `seam` module.
 pub mod ma {
@@ -49,8 +53,21 @@ pub mod ma {
     pub const SUPREMIUM_BLOCK: &str = "mysticalagriculture:supremium_block";
     /// The parent's blank skull (not shipped yet): the dormant dragon head recipe needs it.
     pub const BLANK_SKULL: &str = "mysticalagriculture:blank_skull";
+    /// The parent's tier-2 essence (not shipped yet): the dormant prudentium coal and apple recipes need it.
+    pub const PRUDENTIUM_ESSENCE: &str = "mysticalagriculture:prudentium_essence";
+    /// The parent's tier-3 essence (not shipped yet): the dormant tertium coal and apple recipes need it.
+    pub const TERTIUM_ESSENCE: &str = "mysticalagriculture:tertium_essence";
+    /// The parent's tier-4 essence (not shipped yet): the dormant imperium coal and apple recipes need it.
+    pub const IMPERIUM_ESSENCE: &str = "mysticalagriculture:imperium_essence";
     /// The parent ids above that its release does not ship yet; gated recipes name them behind `neoforge:registered`.
-    pub const MA_PENDING: [&str; 3] = [SUPREMIUM_ESSENCE, SUPREMIUM_BLOCK, BLANK_SKULL];
+    pub const MA_PENDING: [&str; 6] = [
+        SUPREMIUM_ESSENCE,
+        SUPREMIUM_BLOCK,
+        BLANK_SKULL,
+        PRUDENTIUM_ESSENCE,
+        TERTIUM_ESSENCE,
+        IMPERIUM_ESSENCE,
+    ];
 }
 
 #[cfg(test)]
@@ -107,11 +124,30 @@ mod tests {
         assert_eq!(ns, namespace, "{id} is outside {namespace}");
     }
 
-    fn own_ids() -> Vec<&'static str> {
+    const TIERS: [&str; 6] = [
+        "inferium",
+        "prudentium",
+        "tertium",
+        "imperium",
+        "supremium",
+        "insanium",
+    ];
+
+    /// The 18 MAA-4 ids: each tier's coal, coal block and apple.
+    fn maa4_ids() -> Vec<String> {
+        TIERS
+            .iter()
+            .flat_map(|tier| {
+                ["coal", "coal_block", "apple"].map(|kind| format!("{NAMESPACE}:{tier}_{kind}"))
+            })
+            .collect()
+    }
+
+    fn own_ids() -> Vec<String> {
         let crops = runtime::CROPS
             .iter()
             .flat_map(|crop| [crop.block, crop.seeds, crop.essence, crop.crux]);
-        crops
+        let carried = crops
             .chain([
                 runtime::FARMLAND,
                 "mysticalagradditions:insanium_essence",
@@ -126,7 +162,8 @@ mod tests {
                 "mysticalagradditions:nether_star_shard",
                 "mysticalagradditions:dragon_egg_chunk",
             ])
-            .collect()
+            .map(str::to_owned);
+        carried.chain(maa4_ids()).collect()
     }
 
     fn ma_content_file(root: &Path, kind: &str, id: &str) -> PathBuf {
@@ -226,7 +263,7 @@ mod tests {
     fn every_own_id_stays_in_this_namespace() {
         assert_ne!(NAMESPACE, ma::NAMESPACE);
         for id in own_ids() {
-            assert_id_in(id, NAMESPACE);
+            assert_id_in(&id, NAMESPACE);
         }
     }
 
@@ -295,6 +332,9 @@ mod tests {
                 "mysticalagriculture:supremium_essence",
                 "mysticalagriculture:supremium_block",
                 "mysticalagriculture:blank_skull",
+                "mysticalagriculture:prudentium_essence",
+                "mysticalagriculture:tertium_essence",
+                "mysticalagriculture:imperium_essence",
             ]
         );
     }
@@ -313,18 +353,41 @@ mod tests {
             .join("data")
             .join(NAMESPACE)
             .join("sunrise");
-        for id in own_ids() {
-            assert_id_in(id, NAMESPACE);
+        let declaration = |id: &str| {
             let path = id.strip_prefix("mysticalagradditions:").expect("own id");
-            let declared = ["block", "item"]
+            ["block", "item"]
                 .iter()
-                .any(|kind| sunrise.join(kind).join(format!("{path}.json")).is_file());
+                .any(|kind| sunrise.join(kind).join(format!("{path}.json")).is_file())
+        };
+        // The MAA-4 declarations arrive with `maa-4-content-materials`; once any is carried, all 18 are required.
+        let maa4_carried = maa4_ids().iter().any(|id| declaration(id));
+        for id in own_ids() {
+            assert_id_in(&id, NAMESPACE);
+            if !maa4_carried && maa4_ids().contains(&id) {
+                continue;
+            }
             assert!(
-                declared,
+                declaration(&id),
                 "{id} has no block or item declaration under {}",
                 sunrise.display()
             );
         }
+    }
+
+    #[test]
+    fn the_consume_effect_kind_is_in_this_namespace() {
+        assert_id_in(CONSUME_EFFECT_KIND, NAMESPACE);
+        assert_eq!(CONSUME_EFFECT_KIND, "mysticalagradditions:essence_apple");
+        assert_eq!(APPLE_DEFAULT_SECONDS, 180);
+    }
+
+    #[test]
+    fn the_maa4_ids_are_the_eighteen_coals_blocks_and_apples() {
+        let ids = maa4_ids();
+        assert_eq!(ids.len(), 18);
+        assert_eq!(ids[0], "mysticalagradditions:inferium_coal");
+        assert_eq!(ids[1], "mysticalagradditions:inferium_coal_block");
+        assert_eq!(ids[17], "mysticalagradditions:insanium_apple");
     }
 
     #[test]
@@ -351,7 +414,7 @@ mod tests {
                 continue;
             }
             assert!(
-                own.contains(&id.as_str()) || id.starts_with("minecraft:") || id.starts_with('#'),
+                own.contains(&id) || id.starts_with("minecraft:") || id.starts_with('#'),
                 "{id} is not declared by this package or Minecraft"
             );
         }
