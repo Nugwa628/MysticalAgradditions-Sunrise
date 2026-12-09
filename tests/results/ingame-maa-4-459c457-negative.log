@@ -1,0 +1,441 @@
+== mysticalagradditions in game: suite ingame-maa-4, commit 459c457, Sunrise 814d486, 2026-12-09T13:08Z
+== world mysticalagradditions-ingame-maa-4 in ~/code/mysticalagriculture-sunrise/.worktrees/maa-4-run/target/ingame/ingame-maa-4, socket /run/user/1000/mysticalagradditions-ingame-maa-4-4068902709.sock, with: mysticalagriculture@0e29a20, modes: NEGATIVE
+== leg 0: bind (z 30)
+PASS FU2 mysticalagradditions:inferium_coal_block reads back (=mysticalagradditions:inferium_coal_block)
+PASS FU2 mysticalagradditions:prudentium_coal_block reads back (=mysticalagradditions:prudentium_coal_block)
+PASS FU2 mysticalagradditions:tertium_coal_block reads back (=mysticalagradditions:tertium_coal_block)
+PASS FU2 mysticalagradditions:imperium_coal_block reads back (=mysticalagradditions:imperium_coal_block)
+PASS FU2 mysticalagradditions:supremium_coal_block reads back (=mysticalagradditions:supremium_coal_block)
+PASS FU2 mysticalagradditions:insanium_coal_block reads back (=mysticalagradditions:insanium_coal_block)
+PASS FU2 control: setblock of mysticalagradditions:not_a_block is refused and the block stays air
+PASS FU1 give mysticalagradditions:inferium_coal 5 (=5)
+PASS FU3 give mysticalagradditions:inferium_coal_block 5 (=5)
+PASS AP1 give mysticalagradditions:inferium_apple 5 (=5)
+PASS FU1 give mysticalagradditions:prudentium_coal 5 (=5)
+PASS FU3 give mysticalagradditions:prudentium_coal_block 5 (=5)
+PASS AP1 give mysticalagradditions:prudentium_apple 5 (=5)
+PASS FU1 give mysticalagradditions:tertium_coal 5 (=5)
+PASS FU3 give mysticalagradditions:tertium_coal_block 5 (=5)
+PASS AP1 give mysticalagradditions:tertium_apple 5 (=5)
+PASS FU1 give mysticalagradditions:imperium_coal 5 (=5)
+PASS FU3 give mysticalagradditions:imperium_coal_block 5 (=5)
+PASS AP1 give mysticalagradditions:imperium_apple 5 (=5)
+PASS FU1 give mysticalagradditions:supremium_coal 5 (=5)
+PASS FU3 give mysticalagradditions:supremium_coal_block 5 (=5)
+PASS AP1 give mysticalagradditions:supremium_apple 5 (=5)
+PASS FU1 give mysticalagradditions:insanium_coal 5 (=5)
+PASS FU3 give mysticalagradditions:insanium_coal_block 5 (=5)
+PASS AP1 give mysticalagradditions:insanium_apple 5 (=5)
+  MA_HAS: prudentium=yes tertium=yes imperium=no supremium=no (give mysticalagriculture:<tier>_essence)
+== leg 1: burn times (furnaces z 20 coal, z 18 coal blocks, z 16 controls and blast furnaces)
+PASS FU1 control: minecraft:coal in a furnace burns 1600 ticks (=1600)
+PASS FU3 control: minecraft:coal_block in a furnace burns 16000 ticks (=16000)
+PASS FU1 a furnace takes mysticalagradditions:inferium_coal into its fuel slot (hopper-style insert) (=mysticalagradditions:inferium_coal)
+PASS FU1 mysticalagradditions:inferium_coal burns 2400 ticks in a furnace (lit_total_time) (=2400)
+PASS FU3 a furnace takes mysticalagradditions:inferium_coal_block into its fuel slot (hopper-style insert) (=mysticalagradditions:inferium_coal_block)
+PASS FU3 mysticalagradditions:inferium_coal_block burns 21600 ticks in a furnace (lit_total_time) (=21600)
+PASS FU1 a furnace takes mysticalagradditions:prudentium_coal into its fuel slot (hopper-style insert) (=mysticalagradditions:prudentium_coal)
+PASS FU1 mysticalagradditions:prudentium_coal burns 4800 ticks in a furnace (lit_total_time) (=4800)
+PASS FU3 a furnace takes mysticalagradditions:prudentium_coal_block into its fuel slot (hopper-style insert) (=mysticalagradditions:prudentium_coal_block)
+PASS FU3 mysticalagradditions:prudentium_coal_block burns 43200 ticks in a furnace (lit_total_time) (=43200)
+PASS FU1 a furnace takes mysticalagradditions:tertium_coal into its fuel slot (hopper-style insert) (=mysticalagradditions:tertium_coal)
+PASS FU1 mysticalagradditions:tertium_coal burns 9600 ticks in a furnace (lit_total_time) (=9600)
+PASS FU3 a furnace takes mysticalagradditions:tertium_coal_block into its fuel slot (hopper-style insert) (=mysticalagradditions:tertium_coal_block)
+PASS FU3 mysticalagradditions:tertium_coal_block burns 86400 ticks in a furnace (lit_total_time) (=86400)
+PASS FU1 a furnace takes mysticalagradditions:imperium_coal into its fuel slot (hopper-style insert) (=mysticalagradditions:imperium_coal)
+PASS FU1 mysticalagradditions:imperium_coal burns 19200 ticks in a furnace (lit_total_time) (=19200)
+PASS FU3 a furnace takes mysticalagradditions:imperium_coal_block into its fuel slot (hopper-style insert) (=mysticalagradditions:imperium_coal_block)
+PASS FU3 mysticalagradditions:imperium_coal_block burns 172800 ticks in a furnace (lit_total_time) (=172800)
+PASS FU1 a furnace takes mysticalagradditions:supremium_coal into its fuel slot (hopper-style insert) (=mysticalagradditions:supremium_coal)
+PASS FU1 mysticalagradditions:supremium_coal burns 38400 ticks in a furnace (lit_total_time) (=38400)
+PASS FU3 a furnace takes mysticalagradditions:supremium_coal_block into its fuel slot (hopper-style insert) (=mysticalagradditions:supremium_coal_block)
+PASS FU3 mysticalagradditions:supremium_coal_block burns 345600 ticks in a furnace (lit_total_time) (=345600)
+PASS FU1 a furnace takes mysticalagradditions:insanium_coal into its fuel slot (hopper-style insert) (=mysticalagradditions:insanium_coal)
+PASS FU1 mysticalagradditions:insanium_coal burns 76800 ticks in a furnace (lit_total_time) (=76800)
+PASS FU3 a furnace takes mysticalagradditions:insanium_coal_block into its fuel slot (hopper-style insert) (=mysticalagradditions:insanium_coal_block)
+PASS FU3 mysticalagradditions:insanium_coal_block burns 691200 ticks in a furnace (lit_total_time) (=691200)
+PASS FU1 mysticalagradditions:inferium_coal burns the same 2400 ticks in a blast furnace (a constant, D-MAA4-C) (=2400)
+PASS FU3 mysticalagradditions:inferium_coal_block burns the same 21600 ticks in a blast furnace (a constant, D-MAA4-C) (=21600)
+  for comparison: minecraft:coal in a blast furnace reads lit_total_time 800 (vanilla's time_coal provider)
+== leg 2: coal blocks break tool-free (x 0..10, z 34, survival) and their tags (z 24)
+  break 0 100 34: {"block":"minecraft:air","block_before":"mysticalagradditions:inferium_coal_block","drops":{"mysticalagradditions:inferium_coal_block":1},"held":null,"items_left_on_ground":1,"ok":true,"on_ground":[{"
+PASS FU2 a bare hand breaks inferium_coal_block (=yes)
+PASS FU2 a bare hand on inferium_coal_block drops it x1 (no tool needed) (=1)
+  break 0 100 34: {"block":"minecraft:air","block_before":"mysticalagradditions:inferium_coal_block","drops":{"mysticalagradditions:inferium_coal_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"dam
+PASS FU2 a wooden pickaxe on inferium_coal_block drops it x1 (=1)
+  break 2 100 34: {"block":"minecraft:air","block_before":"mysticalagradditions:prudentium_coal_block","drops":{"mysticalagradditions:prudentium_coal_block":1},"held":{"count":1,"item":"mysticalagradditions:prudentium_
+PASS FU2 a bare hand breaks prudentium_coal_block (=yes)
+PASS FU2 a bare hand on prudentium_coal_block drops it x1 (no tool needed) (=1)
+  break 2 100 34: {"block":"minecraft:air","block_before":"mysticalagradditions:prudentium_coal_block","drops":{"mysticalagradditions:prudentium_coal_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,
+PASS FU2 a wooden pickaxe on prudentium_coal_block drops it x1 (=1)
+  break 4 100 34: {"block":"minecraft:air","block_before":"mysticalagradditions:tertium_coal_block","drops":{"mysticalagradditions:tertium_coal_block":1},"held":null,"items_left_on_ground":1,"ok":true,"on_ground":[{"co
+PASS FU2 a bare hand breaks tertium_coal_block (=yes)
+PASS FU2 a bare hand on tertium_coal_block drops it x1 (no tool needed) (=1)
+  break 4 100 34: {"block":"minecraft:air","block_before":"mysticalagradditions:tertium_coal_block","drops":{"mysticalagradditions:tertium_coal_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damag
+PASS FU2 a wooden pickaxe on tertium_coal_block drops it x1 (=1)
+  break 6 100 34: {"block":"minecraft:air","block_before":"mysticalagradditions:imperium_coal_block","drops":{"mysticalagradditions:imperium_coal_block":1},"held":null,"items_left_on_ground":1,"ok":true,"on_ground":[{"
+PASS FU2 a bare hand breaks imperium_coal_block (=yes)
+PASS FU2 a bare hand on imperium_coal_block drops it x1 (no tool needed) (=1)
+  break 6 100 34: {"block":"minecraft:air","block_before":"mysticalagradditions:imperium_coal_block","drops":{"mysticalagradditions:imperium_coal_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"dam
+PASS FU2 a wooden pickaxe on imperium_coal_block drops it x1 (=1)
+  break 8 100 34: {"block":"minecraft:air","block_before":"mysticalagradditions:supremium_coal_block","drops":{"mysticalagradditions:supremium_coal_block":1},"held":{"count":1,"item":"mysticalagradditions:supremium_coa
+PASS FU2 a bare hand breaks supremium_coal_block (=yes)
+PASS FU2 a bare hand on supremium_coal_block drops it x1 (no tool needed) (=1)
+  break 8 100 34: {"block":"minecraft:air","block_before":"mysticalagradditions:supremium_coal_block","drops":{"mysticalagradditions:supremium_coal_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"d
+PASS FU2 a wooden pickaxe on supremium_coal_block drops it x1 (=1)
+  break 10 100 34: {"block":"minecraft:air","block_before":"mysticalagradditions:insanium_coal_block","drops":{"mysticalagradditions:insanium_coal_block":1},"held":null,"items_left_on_ground":1,"ok":true,"on_ground":[{"
+PASS FU2 a bare hand breaks insanium_coal_block (=yes)
+PASS FU2 a bare hand on insanium_coal_block drops it x1 (no tool needed) (=1)
+  break 10 100 34: {"block":"minecraft:air","block_before":"mysticalagradditions:insanium_coal_block","drops":{"mysticalagradditions:insanium_coal_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"dam
+PASS FU2 a wooden pickaxe on insanium_coal_block drops it x1 (=1)
+  break 12 100 34: {"block":"minecraft:air","block_before":"minecraft:iron_block","drops":{},"held":null,"items_left_on_ground":0,"ok":true,"on_ground":[],"picked_up":{},"pos":[12,100,34],"ticks":506}
+PASS FU2 control: a bare hand breaks minecraft:iron_block (=yes)
+PASS FU2 control: minecraft:iron_block broken by hand drops nothing (its template needs a tool) (=0)
+PASS FU2 inferium_coal_block is in #minecraft:mineable/pickaxe (=1)
+PASS FU2 inferium_coal_block is in no needs_*_tool tag (stone, iron, diamond) (=0 0 0)
+PASS T4 the inferium_coal_block block is in #c:storage_blocks/inferium_coal and #c:storage_blocks (=1 1)
+PASS T4 the inferium_coal_block item is in #c:storage_blocks/inferium_coal and #c:storage_blocks (=1 1)
+PASS FU2 prudentium_coal_block is in #minecraft:mineable/pickaxe (=1)
+PASS FU2 prudentium_coal_block is in no needs_*_tool tag (stone, iron, diamond) (=0 0 0)
+PASS T4 the prudentium_coal_block block is in #c:storage_blocks/prudentium_coal and #c:storage_blocks (=1 1)
+PASS T4 the prudentium_coal_block item is in #c:storage_blocks/prudentium_coal and #c:storage_blocks (=1 1)
+PASS FU2 tertium_coal_block is in #minecraft:mineable/pickaxe (=1)
+PASS FU2 tertium_coal_block is in no needs_*_tool tag (stone, iron, diamond) (=0 0 0)
+PASS T4 the tertium_coal_block block is in #c:storage_blocks/tertium_coal and #c:storage_blocks (=1 1)
+PASS T4 the tertium_coal_block item is in #c:storage_blocks/tertium_coal and #c:storage_blocks (=1 1)
+PASS FU2 imperium_coal_block is in #minecraft:mineable/pickaxe (=1)
+PASS FU2 imperium_coal_block is in no needs_*_tool tag (stone, iron, diamond) (=0 0 0)
+PASS T4 the imperium_coal_block block is in #c:storage_blocks/imperium_coal and #c:storage_blocks (=1 1)
+PASS T4 the imperium_coal_block item is in #c:storage_blocks/imperium_coal and #c:storage_blocks (=1 1)
+PASS FU2 supremium_coal_block is in #minecraft:mineable/pickaxe (=1)
+PASS FU2 supremium_coal_block is in no needs_*_tool tag (stone, iron, diamond) (=0 0 0)
+PASS T4 the supremium_coal_block block is in #c:storage_blocks/supremium_coal and #c:storage_blocks (=1 1)
+PASS T4 the supremium_coal_block item is in #c:storage_blocks/supremium_coal and #c:storage_blocks (=1 1)
+PASS FU2 insanium_coal_block is in #minecraft:mineable/pickaxe (=1)
+PASS FU2 insanium_coal_block is in no needs_*_tool tag (stone, iron, diamond) (=0 0 0)
+PASS T4 the insanium_coal_block block is in #c:storage_blocks/insanium_coal and #c:storage_blocks (=1 1)
+PASS T4 the insanium_coal_block item is in #c:storage_blocks/insanium_coal and #c:storage_blocks (=1 1)
+PASS FU2 control: minecraft:dirt is not in #minecraft:mineable/pickaxe (=0)
+PASS T4 control: minecraft:coal_block is not in #c:storage_blocks/inferium_coal (=0)
+PASS T4 control: the inferium coal block is not in #c:storage_blocks/insanium_coal (=0)
+PASS T4 control: the inferium_coal item is not in #c:storage_blocks (=0)
+== leg 3: food (survival, difficulty easy so the food level holds)
+PASS AP1 inferium_apple is eaten at food 20 (always edible): none left in the hand (=0)
+PASS AP1 inferium_apple at a full food level leaves it at 20 (=20)
+PASS AP1 inferium_apple raises saturation 5.0 by 3.6 (capped at the food level 20): 8.600000381469727 (=yes)
+PASS AP1 prudentium_apple is eaten at food 20 (always edible): none left in the hand (=0)
+PASS AP1 prudentium_apple at a full food level leaves it at 20 (=20)
+PASS AP1 prudentium_apple raises saturation 8.600000381469727 by 6.4 (capped at the food level 20): 15.0 (=yes)
+PASS AP1 tertium_apple is eaten at food 20 (always edible): none left in the hand (=0)
+PASS AP1 tertium_apple at a full food level leaves it at 20 (=20)
+PASS AP1 tertium_apple raises saturation 15.0 by 10.0 (capped at the food level 20): 20.0 (=yes)
+PASS AP1 imperium_apple is eaten at food 20 (always edible): none left in the hand (=0)
+PASS AP1 imperium_apple at a full food level leaves it at 20 (=20)
+PASS AP1 imperium_apple raises saturation 20.0 by 14.4 (capped at the food level 20): 20.0 (=yes)
+PASS AP1 supremium_apple is eaten at food 20 (always edible): none left in the hand (=0)
+PASS AP1 supremium_apple at a full food level leaves it at 20 (=20)
+PASS AP1 supremium_apple raises saturation 20.0 by 22.4 (capped at the food level 20): 20.0 (=yes)
+PASS AP1 insanium_apple is eaten at food 20 (always edible): none left in the hand (=0)
+PASS AP1 insanium_apple at a full food level leaves it at 20 (=20)
+PASS AP1 insanium_apple raises saturation 20.0 by 32.0 (capped at the food level 20): 20.0 (=yes)
+FAIL AP1 control: a minecraft:apple at food 20 is not eaten [NEGATIVE=1]: got [1], want [0]
+PASS AP1 inferium_apple at food 5 adds nutrition 6 (capped at 20) (=11)
+PASS AP1 inferium_apple at food 5 sets saturation 0.0 + 3.6 (capped at the food level): 3.5999999046325684 (=yes)
+PASS AP1 prudentium_apple at food 5 adds nutrition 8 (capped at 20) (=13)
+PASS AP1 prudentium_apple at food 5 sets saturation 0.0 + 6.4 (capped at the food level): 6.400000095367432 (=yes)
+PASS AP1 tertium_apple at food 6 adds nutrition 10 (capped at 20) (=16)
+PASS AP1 tertium_apple at food 6 sets saturation 0.0 + 10.0 (capped at the food level): 10.0 (=yes)
+PASS AP1 imperium_apple at food 5 adds nutrition 12 (capped at 20) (=17)
+PASS AP1 imperium_apple at food 5 sets saturation 0.0 + 14.4 (capped at the food level): 14.399999618530273 (=yes)
+PASS AP1 supremium_apple at food 5 adds nutrition 16 (capped at 20) (=20)
+PASS AP1 supremium_apple at food 5 sets saturation 0.0 + 22.4 (capped at the food level): 20.0 (=yes)
+PASS AP1 insanium_apple at food 6 adds nutrition 20 (capped at 20) (=20)
+PASS AP1 insanium_apple at food 6 sets saturation 0.0 + 32.0 (capped at the food level): 20.0 (=yes)
+== leg 4: effects (survival; one creative eat)
+PASS AP2 inferium_apple gives exactly 1 effects (=absorption)
+PASS AP2 inferium_apple gives each at amplifier 1 (II) (=absorption=1)
+PASS AP2 inferium_apple gives absorption for essenceAppleDuration 180 s (=3587, want 3540..3600)
+PASS AP2 prudentium_apple gives exactly 2 effects (=absorption speed)
+PASS AP2 prudentium_apple gives each at amplifier 1 (II) (=absorption=1 speed=1)
+PASS AP2 prudentium_apple gives absorption for essenceAppleDuration 180 s (=3587, want 3540..3600)
+PASS AP2 prudentium_apple gives speed for essenceAppleDuration 180 s (=3586, want 3540..3600)
+PASS AP2 tertium_apple gives exactly 3 effects (=absorption resistance speed)
+PASS AP2 tertium_apple gives each at amplifier 1 (II) (=absorption=1 resistance=1 speed=1)
+PASS AP2 tertium_apple gives absorption for essenceAppleDuration 180 s (=3588, want 3540..3600)
+PASS AP2 tertium_apple gives speed for essenceAppleDuration 180 s (=3587, want 3540..3600)
+PASS AP2 tertium_apple gives resistance for essenceAppleDuration 180 s (=3587, want 3540..3600)
+PASS AP2 imperium_apple gives exactly 4 effects (=absorption regeneration resistance speed)
+PASS AP2 imperium_apple gives each at amplifier 1 (II) (=absorption=1 regeneration=1 resistance=1 speed=1)
+PASS AP2 imperium_apple gives absorption for essenceAppleDuration 180 s (=3587, want 3540..3600)
+PASS AP2 imperium_apple gives speed for essenceAppleDuration 180 s (=3586, want 3540..3600)
+PASS AP2 imperium_apple gives resistance for essenceAppleDuration 180 s (=3586, want 3540..3600)
+PASS AP2 imperium_apple gives regeneration for essenceAppleDuration 180 s (=3585, want 3540..3600)
+PASS AP2 supremium_apple gives exactly 5 effects (=absorption regeneration resistance speed strength)
+PASS AP2 supremium_apple gives each at amplifier 1 (II) (=absorption=1 regeneration=1 resistance=1 speed=1 strength=1)
+PASS AP2 supremium_apple gives absorption for essenceAppleDuration 180 s (=3587, want 3540..3600)
+PASS AP2 supremium_apple gives speed for essenceAppleDuration 180 s (=3586, want 3540..3600)
+PASS AP2 supremium_apple gives resistance for essenceAppleDuration 180 s (=3586, want 3540..3600)
+PASS AP2 supremium_apple gives regeneration for essenceAppleDuration 180 s (=3585, want 3540..3600)
+PASS AP2 supremium_apple gives strength for essenceAppleDuration 180 s (=3584, want 3540..3600)
+PASS AP2 insanium_apple gives exactly 6 effects (=absorption haste regeneration resistance speed strength)
+PASS AP2 insanium_apple gives each at amplifier 1 (II) (=absorption=1 haste=1 regeneration=1 resistance=1 speed=1 strength=1)
+PASS AP2 insanium_apple gives absorption for essenceAppleDuration 180 s (=3588, want 3540..3600)
+PASS AP2 insanium_apple gives speed for essenceAppleDuration 180 s (=3587, want 3540..3600)
+PASS AP2 insanium_apple gives resistance for essenceAppleDuration 180 s (=3587, want 3540..3600)
+PASS AP2 insanium_apple gives regeneration for essenceAppleDuration 180 s (=3586, want 3540..3600)
+PASS AP2 insanium_apple gives strength for essenceAppleDuration 180 s (=3585, want 3540..3600)
+PASS AP2 insanium_apple gives haste for essenceAppleDuration 180 s (=3585, want 3540..3600)
+PASS AP2 control: an inferium_apple gives no speed (=no)
+PASS AP2 a second prudentium_apple adds 3600 ticks to the running absorption (3487 left) (=7037, want 7027..7087)
+PASS AP2 a second prudentium_apple adds 3600 ticks to the running speed (3486 left) (=7037, want 7026..7086)
+PASS AP2 a creative-mode eat applies the effects too (inferium: absorption at amplifier 1) (=absorption=1)
+PASS AP2 the creative-mode absorption lasts essenceAppleDuration (=3589, want 3540..3600)
+== leg 5: essenceAppleDuration (mysticalagradditions-common.toml)
+PASS AP3 the written file holds essenceAppleDuration = 180 (=180)
+PASS AP3 the key sits under [General]
+PASS AP3 essenceAppleDuration = 30 applies without a restart: absorption for 600 ticks (=588, want 540..600)
+  log: mysticalagradditions: mysticalagradditions-common.toml: essenceAppleDuration = 0 is refused: expected a whole number from 1 to 2147483647; keeping the previous value
+PASS AP3 essenceAppleDuration = 0 is refused with a log line naming the key (=yes)
+PASS AP3 after the refused 0 the previous 30 s still holds: absorption for 600 ticks (=587, want 540..600)
+  log: mysticalagradditions: mysticalagradditions-common.toml: essenceAppleDuration = abc is refused: expected a whole number from 1 to 2147483647; keeping the previous value
+PASS AP3 essenceAppleDuration = abc is refused with a log line naming the key (=yes)
+PASS AP3 after the refused abc the previous 30 s still holds: absorption for 600 ticks (=587, want 540..600)
+PASS AP3 control: back to 180, absorption for 3600 ticks (=3587, want 3540..3600)
+== leg 6: the apple tooltip (survival inventory; hover by a drag from an empty slot, Shift held by key down)
+PASS A4 tooltip.cucumber.hold_shift_for_info reads "Hold SHIFT for info"
+PASS A4 tooltip.mysticalagradditions.gives_buffs reads "Gives Buffs:"
+PASS A4 tooltip.mysticalagradditions.buff_line reads " - Absorption II (3:00)"
+  pass criterion (a box around the hovered slot): with Shift the capture has >= 6 more rows of gray (0xAAAAAA) text than without; without Shift it has >= 4 more yellow (0xFFFF55, "SHIFT") pixels than with
+  screenshot: tests/results/maa4-tooltip-0.png
+  screenshot: tests/results/maa4-tooltip-1.png
+  inferium: gray rows 21 -> 45 with Shift, yellow pixels 603 -> 0
+PASS AP4 inferium_apple without Shift shows the "Hold SHIFT for info" hint (yellow SHIFT gone with Shift held) (=yes)
+PASS AP4 inferium_apple with Shift shows "Gives Buffs:" and 1 gray buff lines (>= 6 more gray rows) (=yes)
+  screenshot: tests/results/maa4-tooltip-prudentium-0.png
+  screenshot: tests/results/maa4-tooltip-prudentium-1.png
+  prudentium: gray rows 21 -> 69 with Shift, yellow pixels 603 -> 0
+PASS AP4 prudentium_apple without Shift shows the "Hold SHIFT for info" hint (yellow SHIFT gone with Shift held) (=yes)
+PASS AP4 prudentium_apple with Shift shows "Gives Buffs:" and 2 gray buff lines (>= 6 more gray rows) (=yes)
+  screenshot: tests/results/maa4-tooltip-tertium-0.png
+  screenshot: tests/results/maa4-tooltip-tertium-1.png
+  tertium: gray rows 21 -> 90 with Shift, yellow pixels 603 -> 0
+PASS AP4 tertium_apple without Shift shows the "Hold SHIFT for info" hint (yellow SHIFT gone with Shift held) (=yes)
+PASS AP4 tertium_apple with Shift shows "Gives Buffs:" and 3 gray buff lines (>= 6 more gray rows) (=yes)
+  screenshot: tests/results/maa4-tooltip-imperium-0.png
+  screenshot: tests/results/maa4-tooltip-imperium-1.png
+  imperium: gray rows 21 -> 114 with Shift, yellow pixels 603 -> 0
+PASS AP4 imperium_apple without Shift shows the "Hold SHIFT for info" hint (yellow SHIFT gone with Shift held) (=yes)
+PASS AP4 imperium_apple with Shift shows "Gives Buffs:" and 4 gray buff lines (>= 6 more gray rows) (=yes)
+  screenshot: tests/results/maa4-tooltip-supremium-0.png
+  screenshot: tests/results/maa4-tooltip-supremium-1.png
+  supremium: gray rows 21 -> 138 with Shift, yellow pixels 603 -> 0
+PASS AP4 supremium_apple without Shift shows the "Hold SHIFT for info" hint (yellow SHIFT gone with Shift held) (=yes)
+PASS AP4 supremium_apple with Shift shows "Gives Buffs:" and 5 gray buff lines (>= 6 more gray rows) (=yes)
+  screenshot: tests/results/maa4-tooltip-insanium-0.png
+  screenshot: tests/results/maa4-tooltip-insanium-1.png
+  insanium: gray rows 21 -> 159 with Shift, yellow pixels 603 -> 0
+PASS AP4 insanium_apple without Shift shows the "Hold SHIFT for info" hint (yellow SHIFT gone with Shift held) (=yes)
+PASS AP4 insanium_apple with Shift shows "Gives Buffs:" and 6 gray buff lines (>= 6 more gray rows) (=yes)
+  screenshot: tests/results/maa4-tooltip-stick-0.png
+  screenshot: tests/results/maa4-tooltip-stick-1.png
+  stick: gray rows 0 -> 0 with Shift, yellow pixels 0 -> 0
+  screenshot: tests/results/maa4-tooltip-2.png
+PASS AP4 control: a stick's tooltip lacks both the hint and the buff lines (=yes)
+== leg 7: recipes (table at 40 100 36)
+PASS R13 inferium_coal: the file's inputs (=minecraft:coal*1 mysticalagriculture:inferium_essence*2)
+PASS R13 inferium_coal: the file's result (=mysticalagradditions:inferium_coal x1)
+PASS R13 inferium_coal makes mysticalagradditions:inferium_coal x1 (=mysticalagradditions:inferium_coal x1)
+PASS R13 inferium_coal: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS R13 control: inferium_coal with a stick for its first ingredient makes nothing (=empty)
+PASS R15 inferium_apple: the file's inputs (=minecraft:golden_apple*1 mysticalagriculture:inferium_essence*4)
+PASS R15 inferium_apple: the file's result (=mysticalagradditions:inferium_apple x1)
+PASS R15 inferium_apple makes mysticalagradditions:inferium_apple x1 (=mysticalagradditions:inferium_apple x1)
+PASS R15 inferium_apple: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS R15 control: inferium_apple with a stick for its first ingredient makes nothing (=empty)
+PASS R13 insanium_coal: the file's inputs (=minecraft:coal*1 mysticalagradditions:insanium_essence*2)
+PASS R13 insanium_coal: the file's result (=mysticalagradditions:insanium_coal x1)
+PASS R13 insanium_coal makes mysticalagradditions:insanium_coal x1 (=mysticalagradditions:insanium_coal x1)
+PASS R13 insanium_coal: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS R13 control: insanium_coal with a stick for its first ingredient makes nothing (=empty)
+PASS R15 insanium_apple: the file's inputs (=minecraft:golden_apple*1 mysticalagradditions:insanium_essence*4)
+PASS R15 insanium_apple: the file's result (=mysticalagradditions:insanium_apple x1)
+PASS R15 insanium_apple makes mysticalagradditions:insanium_apple x1 (=mysticalagradditions:insanium_apple x1)
+PASS R15 insanium_apple: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS R15 control: insanium_apple with a stick for its first ingredient makes nothing (=empty)
+PASS R14 inferium_coal_block: the file's inputs (=mysticalagradditions:inferium_coal*9)
+PASS R14 inferium_coal_block: the file's result (=mysticalagradditions:inferium_coal_block x1)
+PASS R14 inferium_coal_block makes mysticalagradditions:inferium_coal_block x1 (=mysticalagradditions:inferium_coal_block x1)
+PASS R14 inferium_coal_block: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS R14 control: inferium_coal_block with a stick for its first ingredient makes nothing (=empty)
+PASS R14 inferium_coal_block_uncraft: the file's inputs (=mysticalagradditions:inferium_coal_block*1)
+PASS R14 inferium_coal_block_uncraft: the file's result (=mysticalagradditions:inferium_coal x9)
+PASS R14 inferium_coal_block_uncraft makes mysticalagradditions:inferium_coal x9 (=mysticalagradditions:inferium_coal x9)
+PASS R14 inferium_coal_block_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS R14 control: inferium_coal_block_uncraft with a stick for its first ingredient makes nothing (=empty)
+PASS R14 prudentium_coal_block: the file's inputs (=mysticalagradditions:prudentium_coal*9)
+PASS R14 prudentium_coal_block: the file's result (=mysticalagradditions:prudentium_coal_block x1)
+PASS R14 prudentium_coal_block makes mysticalagradditions:prudentium_coal_block x1 (=mysticalagradditions:prudentium_coal_block x1)
+PASS R14 prudentium_coal_block: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS R14 control: prudentium_coal_block with a stick for its first ingredient makes nothing (=empty)
+PASS R14 prudentium_coal_block_uncraft: the file's inputs (=mysticalagradditions:prudentium_coal_block*1)
+PASS R14 prudentium_coal_block_uncraft: the file's result (=mysticalagradditions:prudentium_coal x9)
+PASS R14 prudentium_coal_block_uncraft makes mysticalagradditions:prudentium_coal x9 (=mysticalagradditions:prudentium_coal x9)
+PASS R14 prudentium_coal_block_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS R14 control: prudentium_coal_block_uncraft with a stick for its first ingredient makes nothing (=empty)
+PASS R14 tertium_coal_block: the file's inputs (=mysticalagradditions:tertium_coal*9)
+PASS R14 tertium_coal_block: the file's result (=mysticalagradditions:tertium_coal_block x1)
+PASS R14 tertium_coal_block makes mysticalagradditions:tertium_coal_block x1 (=mysticalagradditions:tertium_coal_block x1)
+PASS R14 tertium_coal_block: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS R14 control: tertium_coal_block with a stick for its first ingredient makes nothing (=empty)
+PASS R14 tertium_coal_block_uncraft: the file's inputs (=mysticalagradditions:tertium_coal_block*1)
+PASS R14 tertium_coal_block_uncraft: the file's result (=mysticalagradditions:tertium_coal x9)
+PASS R14 tertium_coal_block_uncraft makes mysticalagradditions:tertium_coal x9 (=mysticalagradditions:tertium_coal x9)
+PASS R14 tertium_coal_block_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS R14 control: tertium_coal_block_uncraft with a stick for its first ingredient makes nothing (=empty)
+PASS R14 imperium_coal_block: the file's inputs (=mysticalagradditions:imperium_coal*9)
+PASS R14 imperium_coal_block: the file's result (=mysticalagradditions:imperium_coal_block x1)
+PASS R14 imperium_coal_block makes mysticalagradditions:imperium_coal_block x1 (=mysticalagradditions:imperium_coal_block x1)
+PASS R14 imperium_coal_block: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS R14 control: imperium_coal_block with a stick for its first ingredient makes nothing (=empty)
+PASS R14 imperium_coal_block_uncraft: the file's inputs (=mysticalagradditions:imperium_coal_block*1)
+PASS R14 imperium_coal_block_uncraft: the file's result (=mysticalagradditions:imperium_coal x9)
+PASS R14 imperium_coal_block_uncraft makes mysticalagradditions:imperium_coal x9 (=mysticalagradditions:imperium_coal x9)
+PASS R14 imperium_coal_block_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS R14 control: imperium_coal_block_uncraft with a stick for its first ingredient makes nothing (=empty)
+PASS R14 supremium_coal_block: the file's inputs (=mysticalagradditions:supremium_coal*9)
+PASS R14 supremium_coal_block: the file's result (=mysticalagradditions:supremium_coal_block x1)
+PASS R14 supremium_coal_block makes mysticalagradditions:supremium_coal_block x1 (=mysticalagradditions:supremium_coal_block x1)
+PASS R14 supremium_coal_block: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS R14 control: supremium_coal_block with a stick for its first ingredient makes nothing (=empty)
+PASS R14 supremium_coal_block_uncraft: the file's inputs (=mysticalagradditions:supremium_coal_block*1)
+PASS R14 supremium_coal_block_uncraft: the file's result (=mysticalagradditions:supremium_coal x9)
+PASS R14 supremium_coal_block_uncraft makes mysticalagradditions:supremium_coal x9 (=mysticalagradditions:supremium_coal x9)
+PASS R14 supremium_coal_block_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS R14 control: supremium_coal_block_uncraft with a stick for its first ingredient makes nothing (=empty)
+PASS R14 insanium_coal_block: the file's inputs (=mysticalagradditions:insanium_coal*9)
+PASS R14 insanium_coal_block: the file's result (=mysticalagradditions:insanium_coal_block x1)
+PASS R14 insanium_coal_block makes mysticalagradditions:insanium_coal_block x1 (=mysticalagradditions:insanium_coal_block x1)
+PASS R14 insanium_coal_block: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS R14 control: insanium_coal_block with a stick for its first ingredient makes nothing (=empty)
+PASS R14 insanium_coal_block_uncraft: the file's inputs (=mysticalagradditions:insanium_coal_block*1)
+PASS R14 insanium_coal_block_uncraft: the file's result (=mysticalagradditions:insanium_coal x9)
+PASS R14 insanium_coal_block_uncraft makes mysticalagradditions:insanium_coal x9 (=mysticalagradditions:insanium_coal x9)
+PASS R14 insanium_coal_block_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS R14 control: insanium_coal_block_uncraft with a stick for its first ingredient makes nothing (=empty)
+  prudentium_coal: branch active (mysticalagriculture:prudentium_essence is registered)
+PASS R13 prudentium_coal: the file's inputs (=minecraft:coal*1 mysticalagriculture:prudentium_essence*2)
+PASS R13 prudentium_coal: the file's result (=mysticalagradditions:prudentium_coal x1)
+PASS R13 prudentium_coal makes mysticalagradditions:prudentium_coal x1 (=mysticalagradditions:prudentium_coal x1)
+PASS R13 prudentium_coal: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS R13 control: prudentium_coal with a stick for its first ingredient makes nothing (=empty)
+  prudentium_apple: branch active (mysticalagriculture:prudentium_essence is registered)
+PASS R15 prudentium_apple: the file's inputs (=minecraft:golden_apple*1 mysticalagriculture:prudentium_essence*4)
+PASS R15 prudentium_apple: the file's result (=mysticalagradditions:prudentium_apple x1)
+PASS R15 prudentium_apple makes mysticalagradditions:prudentium_apple x1 (=mysticalagradditions:prudentium_apple x1)
+PASS R15 prudentium_apple: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS R15 control: prudentium_apple with a stick for its first ingredient makes nothing (=empty)
+  tertium_coal: branch active (mysticalagriculture:tertium_essence is registered)
+PASS R13 tertium_coal: the file's inputs (=minecraft:coal*1 mysticalagriculture:tertium_essence*2)
+PASS R13 tertium_coal: the file's result (=mysticalagradditions:tertium_coal x1)
+PASS R13 tertium_coal makes mysticalagradditions:tertium_coal x1 (=mysticalagradditions:tertium_coal x1)
+PASS R13 tertium_coal: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS R13 control: tertium_coal with a stick for its first ingredient makes nothing (=empty)
+  tertium_apple: branch active (mysticalagriculture:tertium_essence is registered)
+PASS R15 tertium_apple: the file's inputs (=minecraft:golden_apple*1 mysticalagriculture:tertium_essence*4)
+PASS R15 tertium_apple: the file's result (=mysticalagradditions:tertium_apple x1)
+PASS R15 tertium_apple makes mysticalagradditions:tertium_apple x1 (=mysticalagradditions:tertium_apple x1)
+PASS R15 tertium_apple: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS R15 control: tertium_apple with a stick for its first ingredient makes nothing (=empty)
+  imperium_coal: branch dormant (mysticalagriculture:imperium_essence is not registered; leg 8 checks it)
+  imperium_apple: branch dormant (mysticalagriculture:imperium_essence is not registered; leg 8 checks it)
+  supremium_coal: branch dormant (mysticalagriculture:supremium_essence is not registered; leg 8 checks it)
+  supremium_apple: branch dormant (mysticalagriculture:supremium_essence is not registered; leg 8 checks it)
+PASS R13 control: coal + one inferium_essence (one short) makes nothing (=empty)
+PASS R15 control: inferium_essence ringing a minecraft:apple (not golden) makes nothing (=empty)
+== leg 8: the registered gate (world pack maa4probe; MA_HAS printed in leg 0)
+PASS CG2 /reload with the maa4probe pack is accepted
+PASS CG2 control: the unconditioned pack_probe crafts (the pack is loaded) (=minecraft:paper x1)
+PASS CG2 reg_present (registered mysticalagriculture:inferium_essence) crafts (=minecraft:paper x1)
+PASS CG2 reg_absent (registered mysticalagriculture:not_an_item) is dropped: makes nothing (=empty)
+PASS CG2 the reload logs no condition or maa4probe error line (=)
+  prudentium: branch awake (mysticalagriculture:prudentium_essence is registered; prudentium_coal and prudentium_apple crafted in leg 7)
+PASS CG2 awake after the reload, no change to this add-on: prudentium_coal: the file's inputs (=minecraft:coal*1 mysticalagriculture:prudentium_essence*2)
+PASS CG2 awake after the reload, no change to this add-on: prudentium_coal: the file's result (=mysticalagradditions:prudentium_coal x1)
+PASS CG2 awake after the reload, no change to this add-on: prudentium_coal makes mysticalagradditions:prudentium_coal x1 (=mysticalagradditions:prudentium_coal x1)
+PASS CG2 awake after the reload, no change to this add-on: prudentium_coal: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS CG2 awake after the reload, no change to this add-on: prudentium_apple: the file's inputs (=minecraft:golden_apple*1 mysticalagriculture:prudentium_essence*4)
+PASS CG2 awake after the reload, no change to this add-on: prudentium_apple: the file's result (=mysticalagradditions:prudentium_apple x1)
+PASS CG2 awake after the reload, no change to this add-on: prudentium_apple makes mysticalagradditions:prudentium_apple x1 (=mysticalagradditions:prudentium_apple x1)
+PASS CG2 awake after the reload, no change to this add-on: prudentium_apple: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+  tertium: branch awake (mysticalagriculture:tertium_essence is registered; tertium_coal and tertium_apple crafted in leg 7)
+PASS CG2 awake after the reload, no change to this add-on: tertium_coal: the file's inputs (=minecraft:coal*1 mysticalagriculture:tertium_essence*2)
+PASS CG2 awake after the reload, no change to this add-on: tertium_coal: the file's result (=mysticalagradditions:tertium_coal x1)
+PASS CG2 awake after the reload, no change to this add-on: tertium_coal makes mysticalagradditions:tertium_coal x1 (=mysticalagradditions:tertium_coal x1)
+PASS CG2 awake after the reload, no change to this add-on: tertium_coal: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS CG2 awake after the reload, no change to this add-on: tertium_apple: the file's inputs (=minecraft:golden_apple*1 mysticalagriculture:tertium_essence*4)
+PASS CG2 awake after the reload, no change to this add-on: tertium_apple: the file's result (=mysticalagradditions:tertium_apple x1)
+PASS CG2 awake after the reload, no change to this add-on: tertium_apple makes mysticalagradditions:tertium_apple x1 (=mysticalagradditions:tertium_apple x1)
+PASS CG2 awake after the reload, no change to this add-on: tertium_apple: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+  imperium: branch dormant (mysticalagriculture:imperium_essence is not registered; dormancy rests on CG1's semantics and a clean log)
+PASS CG2 dormant: give mysticalagriculture:imperium_essence is refused (MA does not register it)
+PASS CG2 dormant: no recipe or condition error line of the world load or the reload names imperium_coal, imperium_apple or mysticalagriculture:imperium_essence (=)
+  supremium: branch dormant (mysticalagriculture:supremium_essence is not registered; dormancy rests on CG1's semantics and a clean log)
+PASS CG2 dormant: give mysticalagriculture:supremium_essence is refused (MA does not register it)
+PASS CG2 dormant: no recipe or condition error line of the world load or the reload names supremium_coal, supremium_apple or mysticalagriculture:supremium_essence (=)
+PASS CG2 the game log has no condition error line (the gate drops the dormant files cleanly) (=)
+PASS CG2 control after the reload: inferium_coal: the file's inputs (=minecraft:coal*1 mysticalagriculture:inferium_essence*2)
+PASS CG2 control after the reload: inferium_coal: the file's result (=mysticalagradditions:inferium_coal x1)
+PASS CG2 control after the reload: inferium_coal makes mysticalagradditions:inferium_coal x1 (=mysticalagradditions:inferium_coal x1)
+PASS CG2 control after the reload: inferium_coal: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS CG2 control after the reload: insanium_apple: the file's inputs (=minecraft:golden_apple*1 mysticalagradditions:insanium_essence*4)
+PASS CG2 control after the reload: insanium_apple: the file's result (=mysticalagradditions:insanium_apple x1)
+PASS CG2 control after the reload: insanium_apple makes mysticalagradditions:insanium_apple x1 (=mysticalagradditions:insanium_apple x1)
+PASS CG2 control after the reload: insanium_apple: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+== leg 9: the creative tab and the English names
+  the mysticalagradditions tab is 182,70 on page 2
+PASS N4 control: the Building Blocks tab (first item minecraft:oak_log) is found (=yes)
+PASS N4 a creative tab lists this add-on's items first (=found)
+PASS N4 the tab lists the 36 ids of 9.0.5 in order (=mysticalagradditions:insanium_block mysticalagradditions:insanium_ingot_block mysticalagradditions:insanium_gemstone_block mysticalagradditions:insanium_farmland mysticalagradditions:inferium_coal_block mysticalagradditions:prudentium_coal_block mysticalagradditions:tertium_coal_block mysticalagradditions:imperium_coal_block mysticalagradditions:supremium_coal_block mysticalagradditions:insanium_coal_block mysticalagradditions:nether_star_crux mysticalagradditions:dragon_egg_crux mysticalagradditions:gaia_spirit_crux mysticalagradditions:awakened_draconium_crux mysticalagradditions:neutronium_crux mysticalagradditions:nitro_crystal_crux mysticalagradditions:insanium_essence mysticalagradditions:insanium_ingot mysticalagradditions:insanium_nugget mysticalagradditions:insanium_gemstone mysticalagradditions:nether_star_shard mysticalagradditions:withering_soul mysticalagradditions:dragon_egg_chunk mysticalagradditions:dragon_scale mysticalagradditions:inferium_coal mysticalagradditions:prudentium_coal mysticalagradditions:tertium_coal mysticalagradditions:imperium_coal mysticalagradditions:supremium_coal mysticalagradditions:insanium_coal mysticalagradditions:inferium_apple mysticalagradditions:prudentium_apple mysticalagradditions:tertium_apple mysticalagradditions:imperium_apple mysticalagradditions:supremium_apple mysticalagradditions:insanium_apple)
+PASS A4 give mysticalagradditions:inferium_coal_block names it "Inferium Coal Block"
+PASS A4 give mysticalagradditions:inferium_coal names it "Inferium Coal"
+PASS A4 give mysticalagradditions:inferium_apple names it "Inferium Apple"
+PASS A4 give mysticalagradditions:prudentium_coal_block names it "Prudentium Coal Block"
+PASS A4 give mysticalagradditions:prudentium_coal names it "Prudentium Coal"
+PASS A4 give mysticalagradditions:prudentium_apple names it "Prudentium Apple"
+PASS A4 give mysticalagradditions:tertium_coal_block names it "Tertium Coal Block"
+PASS A4 give mysticalagradditions:tertium_coal names it "Tertium Coal"
+PASS A4 give mysticalagradditions:tertium_apple names it "Tertium Apple"
+PASS A4 give mysticalagradditions:imperium_coal_block names it "Imperium Coal Block"
+PASS A4 give mysticalagradditions:imperium_coal names it "Imperium Coal"
+PASS A4 give mysticalagradditions:imperium_apple names it "Imperium Apple"
+PASS A4 give mysticalagradditions:supremium_coal_block names it "Supremium Coal Block"
+PASS A4 give mysticalagradditions:supremium_coal names it "Supremium Coal"
+PASS A4 give mysticalagradditions:supremium_apple names it "Supremium Apple"
+PASS A4 give mysticalagradditions:insanium_coal_block names it "Insanium Coal Block"
+PASS A4 give mysticalagradditions:insanium_coal names it "Insanium Coal"
+PASS A4 give mysticalagradditions:insanium_apple names it "Insanium Apple"
+PASS A4 control: give minecraft:stick names it "Stick"
+== leg 10: the game log (after quit)
+  pattern: lines naming mysticalagradditions that match /missing[ _-]?(model|texture)|using the missing texture|unknown[ _-]?resource|blockstate definition/ (case-insensitive) in the game log
+PASS AS4 control: the game log names the mod as started (=1, want 1..99)
+PASS AS4 the game log has no missing-model, missing-texture, unknown-resource or blockstate line for mysticalagradditions (=)
+  L4: no in-game check; the pure-rule and data-shape unit tests (docs/slices/maa-4.md §6.1, cargo test) are its evidence, hardness and resistance included
+== rows (## MAA-4:)
+ROW FU1    ok       pass=20 fail=0 skip=0
+ROW FU2    ok       pass=40 fail=0 skip=0
+ROW FU3    ok       pass=20 fail=0 skip=0
+ROW AP1    FAIL     pass=36 fail=1 skip=0
+ROW AP2    ok       pass=38 fail=0 skip=0
+ROW AP3    ok       pass=8 fail=0 skip=0
+ROW AP4    ok       pass=13 fail=0 skip=0
+ROW R13    ok       pass=21 fail=0 skip=0
+ROW R14    ok       pass=60 fail=0 skip=0
+ROW R15    ok       pass=21 fail=0 skip=0
+ROW CG2    ok       pass=34 fail=0 skip=0
+ROW T4     ok       pass=15 fail=0 skip=0
+ROW N4     ok       pass=3 fail=0 skip=0
+ROW A4     ok       pass=22 fail=0 skip=0
+ROW AS4    ok       pass=2 fail=0 skip=0
+ROW L4     no check pass=0 fail=0 skip=0
+INJECT NEGATIVE=1 armed=1 failed=1
+RESULT pass=353 fail=1 skip=0
