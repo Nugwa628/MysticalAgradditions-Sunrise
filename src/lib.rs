@@ -43,8 +43,8 @@ pub mod seam;
 mod support;
 
 use mod_api::{
-    self, BlockDropsEvent, BuildCreativeModeTabContentsEvent, ConsumeEffectEvent,
-    FarmlandTrampleEvent, Flow, Hooks, HostSide, LevelHost, LivingDropsEvent, LootDropsEvent,
+    self, BlockDropsEvent, BuildCreativeModeTabContentsEvent, FarmlandTrampleEvent, Flow, Hooks,
+    HostSide, LevelHost, LivingDropsEvent, LivingEntityUseItemFinishEvent, LootDropsEvent,
     RegisterBlockTintSourcesEvent, Registrar, RegistrationContext, ServerHost,
 };
 
@@ -92,8 +92,12 @@ impl Hooks for Mod {
     }
 
     /// An essence apple is eaten: its tier's effects, added to any running ones.
-    fn consume_effect(&self, host: &mut dyn ServerHost, event: &mut ConsumeEffectEvent<'_>) {
-        apple::on_consume_effect(host, event);
+    fn living_entity_use_item_finish(
+        &self,
+        host: HostSide,
+        event: &mut LivingEntityUseItemFinishEvent<'_>,
+    ) {
+        apple::on_use_item_finish(host, event);
     }
 
     /// A non-explosion break of a tier-6 crop drops its harvest.

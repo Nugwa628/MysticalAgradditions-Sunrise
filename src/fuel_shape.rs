@@ -3,7 +3,7 @@
 #[cfg(test)]
 mod tests {
     use crate::apple_rules::{TIERS, effects, saturation};
-    use crate::seam::{CONSUME_EFFECT_KIND, NAMESPACE, ma};
+    use crate::seam::{NAMESPACE, ma};
     use mod_api::serde_json::{self, Value};
     use std::collections::BTreeSet;
     use std::path::{Path, PathBuf};
@@ -162,7 +162,7 @@ mod tests {
     }
 
     #[test]
-    fn apple_declarations_carry_food_glint_and_the_custom_effect_with_the_tier() {
+    fn apple_declarations_carry_food_glint_and_no_consume_effect() {
         for (index, tier) in (1_i64..).zip(tiers()) {
             let item = declaration("item", &apple(tier));
             assert_eq!(item["template"], "minecraft:golden_apple", "{tier}");
@@ -173,12 +173,11 @@ mod tests {
                 "{tier}"
             );
             assert!(components["minecraft:food"].is_object(), "{tier}: food");
+            // The buffs come from `apple::on_use_item_finish`; an empty list drops the golden apple's own.
             let applied = components["minecraft:consumable"]["on_consume_effects"]
                 .as_array()
                 .unwrap_or_else(|| panic!("{tier}: on_consume_effects"));
-            assert_eq!(applied.len(), 1, "{tier}");
-            assert_eq!(applied[0]["type"], CONSUME_EFFECT_KIND, "{tier}");
-            assert_eq!(applied[0]["tier"].as_i64(), Some(index), "{tier}");
+            assert!(applied.is_empty(), "{tier}");
             assert_eq!(
                 effects(i32::try_from(index).expect("tier")).len(),
                 TIERS[usize::try_from(index - 1).expect("index")].effect_count,

@@ -117,9 +117,9 @@ brk(){ # X Z SECONDS: clear old drops, then break X Y Z as the player with the h
 nbt(){ data_value "block $1 $Y $2 $3"; } # X Z PATH: the saved value at PATH of the block entity at X Y Z, `absent` when none
 
 # ---- Furnaces: input slot 0, fuel slot 1, result slot 2 (MA-2's furnace_load, the fuel chosen; `container` fills the first empty slot as a hopper does).
-furnace_fuel(){ # KIND X Z FUEL: a fresh KIND at X Y Z holding raw_iron x1, then FUEL x1, then 5 ticks
+furnace_fuel(){ # KIND X Z FUEL: a fresh KIND at X Y Z holding raw_iron x1, then FUEL x2 (ignition burns one, one stays in the slot), then 5 ticks
   set_at "$2" "$Y" "$3" minecraft:air; set_at "$2" "$Y" "$3" "$1"
-  c container "$2" "$Y" "$3" minecraft:raw_iron 1 >/dev/null; c container "$2" "$Y" "$3" "$4" 1 >/dev/null
+  c container "$2" "$Y" "$3" minecraft:raw_iron 1 >/dev/null; c container "$2" "$Y" "$3" "$4" 2 >/dev/null
   w 5
 }
 furnace_slot(){ # X Z N: the item id in slot N of the furnace at X Y Z, or `empty`
@@ -363,7 +363,7 @@ def yellow(p):
     return r >= 220 and g >= 220 and abs(b - 85) <= 40
 print(sum(1 for row in box if sum(gray(p) for p in row) >= 2), sum(yellow(p) for row in box for p in row))'
 text_px(){ python3 -I -c "$PY_TEXT" "$@" 2>/dev/null || echo "NaN NaN"; } # PNG GUI-WIDTH HX HY: `GRAY-ROWS YELLOW-PIXELS` near the hovered point: rows holding 0xAAAAAA text, pixels of 0xFFFF55 text
-gui_width(){ c ui | python3 -c 'import json, sys; print(json.load(sys.stdin)["gui_size"][0])' 2>/dev/null; } # the open screen's GUI width
+gui_width(){ c ui | python3 -c 'import json, sys; print(round(json.load(sys.stdin)["gui_size"][0]))' 2>/dev/null; } # the open screen's GUI width, whole (`ui` reports a float)
 
 # ---- The game log: lines after a mark, and the error shapes the gate and the dormant files are scanned for.
 ERR_RE='error|fail|invalid|refus|unknown|could not|cannot|unable'

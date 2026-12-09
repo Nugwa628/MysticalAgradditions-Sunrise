@@ -7,12 +7,7 @@
       "can_always_eat": true
     },
     "minecraft:consumable": {
-      "on_consume_effects": [
-        {
-          "type": "mysticalagradditions:essence_apple",
-          "tier": 1
-        }
-      ]
+      "on_consume_effects": []
     },
     "minecraft:enchantment_glint_override": true
   }

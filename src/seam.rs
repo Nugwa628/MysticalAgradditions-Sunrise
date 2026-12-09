@@ -6,8 +6,6 @@ pub const NAMESPACE: &str = "mysticalagradditions";
 pub const INSANIUM_TIER: u8 = ma::MAX_TIER + 1;
 /// `CropTier.SIX`'s colour, which tints the insanium farmland block and its item (RGB; the tint adds full alpha).
 pub const INSANIUM_TIER_COLOR: u32 = 0x40_00_5E;
-/// The essence apples' consume-effect kind (`EssenceAppleItem`'s buffs), in this package's namespace.
-pub const CONSUME_EFFECT_KIND: &str = "mysticalagradditions:essence_apple";
 /// `essenceAppleDuration`'s default in seconds (`ModConfigs.ESSENCE_APPLE_DURATION`).
 pub const APPLE_DEFAULT_SECONDS: i32 = 180;
 
@@ -375,9 +373,7 @@ mod tests {
     }
 
     #[test]
-    fn the_consume_effect_kind_is_in_this_namespace() {
-        assert_id_in(CONSUME_EFFECT_KIND, NAMESPACE);
-        assert_eq!(CONSUME_EFFECT_KIND, "mysticalagradditions:essence_apple");
+    fn the_apple_duration_default_is_upstreams() {
         assert_eq!(APPLE_DEFAULT_SECONDS, 180);
     }
 

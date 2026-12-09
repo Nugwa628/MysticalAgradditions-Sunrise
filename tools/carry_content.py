@@ -40,9 +40,6 @@ APPLE_FOOD = {
     "insanium": (20, 32.0),
 }
 
-# The custom consume-effect kind of `maa-4-rust-apple` (D-MAA4-B).
-APPLE_EFFECT_KIND = "mysticalagradditions:essence_apple"
-
 COAL_BLOCKS = [f"{tier}_coal_block" for tier in TIERS]
 COALS = [f"{tier}_coal" for tier in TIERS]
 APPLES = [f"{tier}_apple" for tier in TIERS]
@@ -343,15 +340,13 @@ def _coal_block_decl(tier: str) -> dict:
 
 
 def _apple_decl(tier: str) -> dict:
-    """The golden-apple template has no `compostable`; the effects come from the custom consume effect (D-MAA4-B)."""
+    """The golden-apple template has no `compostable`; its effects are emptied, the buffs come from the use-finish hook."""
     nutrition, saturation = APPLE_FOOD[tier]
     return {
         "template": "minecraft:golden_apple",
         "components": {
             "minecraft:food": {"nutrition": nutrition, "saturation": saturation, "can_always_eat": True},
-            "minecraft:consumable": {
-                "on_consume_effects": [{"type": APPLE_EFFECT_KIND, "tier": TIERS.index(tier) + 1}]
-            },
+            "minecraft:consumable": {"on_consume_effects": []},
             "minecraft:enchantment_glint_override": True,
         },
     }
