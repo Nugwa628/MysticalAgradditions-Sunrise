@@ -25,26 +25,72 @@
 //! missing id refuses the mod at load instead of failing silently at the first tick.
 //!
 //! [`seam`] holds this add-on's own namespace and the Mystical Agriculture ids it names.
+mod client;
+mod config;
+mod drops;
+mod farm_rules;
+mod farmland;
+mod fert_rules;
+mod fertilizers;
 pub mod runtime;
 pub mod seam;
 mod support;
 
 use mod_api::{
-    self, Flow, Hooks, LivingDropsEvent, LootDropsEvent, Registrar, RegistrationContext, ServerHost,
+    self, BlockDropsEvent, BuildCreativeModeTabContentsEvent, FarmlandTrampleEvent, Flow, Hooks,
+    HostSide, LevelHost, LivingDropsEvent, LootDropsEvent, RegisterBlockTintSourcesEvent,
+    Registrar, RegistrationContext, ServerHost,
 };
 
-/// The mod has no settings: what it keeps is the content's own ids, resolved once.
+/// What the mod keeps is the content's own ids, resolved once, and the Common config's snapshot.
 #[derive(Default)]
 struct Mod;
 
 #[mod_api::sunrise_mod]
 impl Hooks for Mod {
-    /// Resolve the six crops' ids and attach their growth and bone-meal Part.
+    /// Resolve the six crops' ids and attach their growth and bone-meal Part, then each module's own.
     fn register(&self, r: &mut dyn Registrar, _context: &RegistrationContext) {
         support::register(r);
+        farmland::register(r);
+        fertilizers::register(r);
+        config::register(r);
+        client::register(r);
     }
 
-    /// A block broke: a tier-6 crop drops its essence and seeds instead of the rolled
+    /// The insanium farmland is never trampled.
+    fn farmland_trample(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut FarmlandTrampleEvent,
+    ) -> Flow {
+        farmland::on_trample(host, event)
+    }
+
+    /// The insanium farmland's block tint.
+    fn register_block_tint_sources(
+        &self,
+        context: &RegistrationContext,
+        event: &mut RegisterBlockTintSourcesEvent<'_>,
+    ) {
+        client::register_block_tint_sources(context, event);
+    }
+
+    /// The tier-6 seeds and essences join the parent's creative tab.
+    fn build_creative_mode_tab_contents(
+        &self,
+        host: HostSide,
+        event: &mut BuildCreativeModeTabContentsEvent<'_>,
+    ) {
+        client::build_creative_mode_tab_contents(host, event);
+    }
+
+    /// A non-explosion break of a tier-6 crop drops its harvest.
+    fn block_drops(&self, level: &dyn LevelHost, event: &mut BlockDropsEvent<'_>) -> Flow {
+        support::on_block_drops(level, event);
+        Flow::Continue
+    }
+
+    /// An explosion break of a tier-6 crop: the harvest instead of the rolled
     /// content table's fallback.
     fn loot_drops(&self, host: &mut dyn ServerHost, event: &mut LootDropsEvent<'_, '_>) {
         support::on_loot_drops(host, event);

@@ -4,6 +4,8 @@
 pub const NAMESPACE: &str = "mysticalagradditions";
 /// The tier the six crops, insanium essence and insanium farmland belong to (`CropTier.SIX`).
 pub const INSANIUM_TIER: u8 = ma::MAX_TIER + 1;
+/// `CropTier.SIX`'s colour, which tints the insanium farmland block and its item (RGB; the tint adds full alpha).
+pub const INSANIUM_TIER_COLOR: u32 = 0x40_00_5E;
 
 /// The Mystical Agriculture side: values must equal the same-named constants in its `seam` module.
 pub mod ma {
@@ -17,6 +19,14 @@ pub mod ma {
     pub const INFERIUM_SEEDS: &str = "mysticalagriculture:inferium_seeds";
     /// The parent's inferium crop block.
     pub const INFERIUM_CROP: &str = "mysticalagriculture:inferium_crop";
+    /// The parent's fertilized essence item, the 10% harvest drop and the first fertilizer.
+    pub const FERTILIZED_ESSENCE: &str = "mysticalagriculture:fertilized_essence";
+    /// The parent's mystical fertilizer item, the second fertilizer.
+    pub const MYSTICAL_FERTILIZER: &str = "mysticalagriculture:mystical_fertilizer";
+    /// The parent's creative tab, which this add-on's seeds and essences join.
+    pub const CREATIVE_TAB: &str = "mysticalagriculture:creative_tab";
+    /// The parent's recipe type that the insanium farmland till recipe uses.
+    pub const FARMLAND_TILL: &str = "mysticalagriculture:farmland_till";
     /// The parent's farmland recipe group, which the insanium farmland recipe joins.
     pub const FARMLAND_RECIPE_GROUP: &str = "mysticalagriculture:farmland";
     /// The parent's highest tier (supremium); this add-on's tier sits above it.
@@ -33,7 +43,16 @@ mod tests {
     const MANIFEST: &str = include_str!("../sunrise-mod.toml");
     const INSANIUM_FARMLAND_RECIPE: &str =
         include_str!("../data/mysticalagradditions/recipe/insanium_farmland.json");
-    const MA_ITEMS: [&str; 2] = [ma::INFERIUM_ESSENCE, ma::INFERIUM_SEEDS];
+    const INSANIUM_FARMLAND_TILL_RECIPE: &str = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/data/mysticalagradditions/recipe/insanium_farmland_till.json"
+    );
+    const MA_ITEMS: [&str; 4] = [
+        ma::INFERIUM_ESSENCE,
+        ma::INFERIUM_SEEDS,
+        ma::FERTILIZED_ESSENCE,
+        ma::MYSTICAL_FERTILIZER,
+    ];
     const MA_BLOCKS: [&str; 1] = [ma::INFERIUM_CROP];
 
     fn section_value(text: &str, section: Option<&str>, key: &str) -> Option<String> {
@@ -186,6 +205,67 @@ mod tests {
     fn insanium_is_the_tier_above_the_parent_tiers() {
         assert_eq!(ma::MAX_TIER, 5);
         assert_eq!(INSANIUM_TIER, 6);
+    }
+
+    #[test]
+    fn the_new_parent_ids_are_well_formed_with_the_canonical_values() {
+        for id in [
+            ma::FERTILIZED_ESSENCE,
+            ma::MYSTICAL_FERTILIZER,
+            ma::CREATIVE_TAB,
+            ma::FARMLAND_TILL,
+        ] {
+            assert_id_in(id, ma::NAMESPACE);
+        }
+        assert_eq!(
+            ma::FERTILIZED_ESSENCE,
+            "mysticalagriculture:fertilized_essence"
+        );
+        assert_eq!(
+            ma::MYSTICAL_FERTILIZER,
+            "mysticalagriculture:mystical_fertilizer"
+        );
+        assert_eq!(ma::CREATIVE_TAB, "mysticalagriculture:creative_tab");
+        assert_eq!(ma::FARMLAND_TILL, "mysticalagriculture:farmland_till");
+    }
+
+    #[test]
+    fn the_insanium_tint_is_the_tier_six_colour() {
+        assert_eq!(INSANIUM_TIER_COLOR, 0x40005E);
+        assert_eq!(0xFF00_0000 | INSANIUM_TIER_COLOR, 0xFF40_005E);
+        assert_eq!((0xFF00_0000 | INSANIUM_TIER_COLOR) as i32, -12_582_818);
+    }
+
+    // The recipe file arrives with `maa-2-content`; until it is merged there is nothing to read.
+    #[test]
+    fn the_till_recipe_uses_the_parent_kind_and_names_only_declared_ids() {
+        let Ok(text) = std::fs::read_to_string(INSANIUM_FARMLAND_TILL_RECIPE) else {
+            eprintln!("insanium_farmland_till.json is not carried yet; skipped");
+            return;
+        };
+        assert!(
+            text.contains(&format!("\"type\": \"{}\"", ma::FARMLAND_TILL)),
+            "{text}"
+        );
+        let own = own_ids();
+        for id in quoted_ids(&text) {
+            if id == ma::FARMLAND_TILL {
+                continue;
+            }
+            assert!(
+                own.contains(&id.as_str()) || id.starts_with("minecraft:") || id.starts_with('#'),
+                "{id} is not declared by this package or Minecraft"
+            );
+        }
+    }
+
+    fn quoted_ids(text: &str) -> Vec<String> {
+        text.split('"')
+            .skip(1)
+            .step_by(2)
+            .filter(|part| part.contains(':') && !part.contains(' '))
+            .map(str::to_owned)
+            .collect()
     }
 
     #[test]

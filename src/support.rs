@@ -8,8 +8,8 @@
 use std::sync::OnceLock;
 
 use mod_api::{
-    self, BlockKey, BlockPart, BlockPos, BlockState, EntityRef, Flow, GameRuleReadError,
-    GameRuleValue, HookList, Host, HostBlockStates, IsBonemealSuccessEvent,
+    self, BlockDropsEvent, BlockKey, BlockPart, BlockPos, BlockState, EntityRef, Flow,
+    GameRuleReadError, GameRuleValue, HookList, Host, HostBlockStates, IsBonemealSuccessEvent,
     IsValidBonemealTargetEvent, ItemDrop, ItemKey, ItemStack, LevelHost, LevelRandomHost,
     LevelSide, LevelWriteHost, LivingDropsEvent, LootDropsEvent, RandomTickEvent, Registrar,
     ServerHost, StackWriteError,
@@ -163,6 +163,9 @@ fn age_in(text: &str) -> Option<u8> {
         .find_map(|entry| entry.strip_prefix(AGE)?.strip_prefix('='))
         .and_then(|age| age.parse().ok())
 }
+
+/// A non-explosion break of a tier-6 crop (owned by `maa-2-rust-drops`); a stub until that lane lands.
+pub(super) fn on_block_drops(_: &dyn LevelHost, _: &mut BlockDropsEvent<'_>) {}
 
 /// `MysticalCropBlock.getDrops` for a broken crop: replace the rolled list with the tier's
 /// essence and seeds. Tier 6's counts are deterministic (`ModCropTiers.SIX` turns the

@@ -1,8 +1,8 @@
 # Parity audit: Mystical Agradditions
 
-**Parity: 49%** (46 of 93 rows are Same). The MAA-1 rows rest on the in-game run of `2ec08a4` (see Evidence); every other row is still Missing (or Engine-blocked where the engine audit says so). The 23 coverage families of the Horizon port are split here per item group and re-counted as each slice lands. Every table row has an id in its first cell (`MAA-1` rows use the ids of `docs/slices/maa-1.md`; the others are `S<slice>-<n>`, `GT-<n>` and `MP-<n>`).
+**Parity: 43%** (46 of 106 rows are Same). The MAA-1 rows rest on the in-game run of `2ec08a4` (see Evidence); the MAA-2 rows are Untested until `maa-2-run` (`CF3` is Engine-blocked); every other row is still Missing (or Engine-blocked where the engine audit says so). The 23 coverage families of the Horizon port are split here per item group and re-counted as each slice lands. Every table row has an id in its first cell (`MAA-1` and `MAA-2` rows use the ids of `docs/slices/maa-1.md` and `docs/slices/maa-2.md`; the others are `S<slice>-<n>`, `GT-<n>` and `MP-<n>`).
 
-Same 46 · Differs 4 · Missing 41 · Untested 0 · Engine-blocked 2
+Same 46 · Differs 4 · Missing 34 · Untested 19 · Engine-blocked 3
 
 Original: Mystical Agradditions 9.0.5 (Minecraft 26.1.2, MIT, [BlakeBr0/MysticalAgradditions](https://github.com/BlakeBr0/MysticalAgradditions)), an add-on of Mystical Agriculture 9.0.12. Port: Sunrise Dev 814d486, `sunrise-mod.toml` 0.1.0-alpha.1. The parity baseline is 9.0.5 and only 9.0.5.
 
@@ -23,11 +23,12 @@ against it.
 - MAA-1 in game: `tests/ingame-maa-1.sh`, offscreen singleplayer, commit `2ec08a4` with `mysticalagriculture@4e9cb8c`: exit 0, every checked MAA-1 ROW line `ok` (L1 and D3 `no check`), `RESULT pass=95 fail=0 skip=0`. The log is `tests/results/ingame-maa-1-2ec08a4.log`; each MAA-1 row cites its ROW line and the check lines behind it. The fail-capable modes on the same commit each exit 1 at their injected check (logs not kept): `SELFTEST=1` (G1) `INJECT SELFTEST=1 armed=1 failed=1`; `NEGATIVE=1` (H1) `INJECT NEGATIVE=1 armed=1 failed=1`; `DROPS_SELFTEST=1` (W2) `INJECT DROPS_SELFTEST=1 armed=1 failed=1`; each `RESULT pass=94 fail=1 skip=0`.
 - Horizon-era evidence (`docs/horizon/notes.md`, its coverage table of 23 families, and `VALIDATION.md`) ran on the retired Horizon engine against the 8.0.15 jar. It is history, not Sunrise evidence, and no row rests on it.
 - Engine rows rest on the engine audit of Sunrise `814d486` (`docs/engine-checks.md` in the coordination repository), whose family numbers the notes quote. The Ender Dragon row rests on its draft `docs/issues/dragon-living-drops.md` (not filed).
+- MAA-2: no run yet. Every MAA-2 row is Untested until `tests/ingame-maa-2.sh` and `cargo test` evidence exist (`docs/slices/maa-2.md` §7); the rows that use a Mystical Agriculture mechanism (R6, G3, G4, H2's item) also wait for MA's own `ma-2-run` log. The `src/runtime.rs` SHA-256 changes with D-MAA2-A (the `mob_drops` edit) and is recorded here by that lane.
 - Unit tests: the 14 rules tests in `src/runtime.rs` run with `cargo test`; they cover the growth and drop logic only and make only the pure-logic row L1 Same, never a hook row.
 - Multiplayer rows are checked on a dedicated test server with two clients.
 - Run `python3 tools/parity_counts.py` for the figures below.
 
-Coverage family to slice: crops, seeds, essences, cruxes, bone meal, insanium farmland, insanium essence, the five carried recipes, the Wither and the Ender Dragon (MAA-1); coal, apples, paxels (Slice 4); ores, fluids, the insanium chain, essence-to-item recipes (Slice 5); config, creative tab, client tint, farmland `fallOn` (Slices 2 and 6); the four mod recipe families and Tinkers' Construct data (Gated families).
+Coverage family to slice: crops, seeds, essences, cruxes, bone meal, insanium farmland, insanium essence, the five carried recipes, the Wither and the Ender Dragon (MAA-1); coal, apples, paxels (Slice 4); ores, fluids, the insanium chain, essence-to-item recipes (Slice 5); farmland behaviour, creative tab, farmland tint, Common config, the 10% fertilized essence, the fertilizers and the till recipe (MAA-2); the remaining config keys, the crop and essence tints (Slices 2 and 6); the four mod recipe families and Tinkers' Construct data (Gated families).
 
 ## MAA-1: Horizon 0.2.1 parity
 
@@ -88,18 +89,40 @@ The families Horizon 0.2.1 tested in game, as one slice: the six tier-6 crops, s
 | D2 | Drops | Ender Dragon drops Dragon Scale | Engine-blocked | At Sunrise `814d486` the dragon fires `living_death` and `living_death_post` but not `living_drops`, and rolls no `loot_drops` (draft `docs/issues/dragon-living-drops.md` in the coordination repository, not filed; engine-checks family 4). D8 = `wait-engine`: no workaround is built. `ROW D2 ok` (line 166) in `tests/results/ingame-maa-1-2ec08a4.log` is a smoke check only (`/kill` removes the dragon immediately without a killing blow, leaving 0 `dragon_scale`, lines 110–111); the Engine-blocked status rests on the `814d486` source audit, and `maa-dragon-impl` will switch the check to lethal `damage` (`minecraft:generic_kill`) once `e-dragon` clears. |
 | D3 | Drops | Dragon Scale drop count and chance | Engine-blocked | The rule exists in `runtime::mob_drops` (8 scales, unit test `an_ender_dragon_leaves_eight_scales_whatever_the_roll`) and the glue's dragon branch is built, but it is unreachable at the pin behind D2. `ROW D3 no check` (line 167) in `tests/results/ingame-maa-1-2ec08a4.log`. |
 
+## MAA-2: Farmland behaviour, creative tab, tint, config and the 10% fertilized essence
+
+The farmland behaviour of 9.0.5's `InfusedFarmlandBlock(ModCropTiers.SIX)`, its tier tint, the add-on's creative tab and its entries in the parent's tab, the Common config file with the three options whose behaviour exists, the 10% fertilized essence on a ripe tier-6 crop, the fertilizers on tier-6 crops and the `insanium_farmland_till` recipe. The slice spec is `docs/slices/maa-2.md` in the coordination repository. Every row is Untested until `maa-2-run`; `CF3` is Engine-blocked. The options owned by Mystical Agriculture (`fertilizedEssenceChance`, `requiresEffectiveFarmland`) use its defaults as constants (D-MAA2-B), so S2-1 stays Missing.
+
+| ID | Area | Feature | Status | Notes |
+|---|---|---|---|---|
+| F3 | Farmland | Insanium Farmland is never trampled; fall damage still applies (`farmland_trample` cancel) | Untested | Was S2-4. `Hooks::farmland_trample` cancels for `insanium_farmland`; `fallOn` only skips the trample. Mystical Agriculture's listener does not cover this block. |
+| F4 | Farmland | Dry-out and wetting: near water or rain, moisture 7; otherwise -1 per random tick, stopping at 0, never to dirt | Untested | Was half of S2-5. `BlockPart::random_tick` always cancels the template's own tick; pure `farm_rules::farmland_tick`. |
+| F5 | Farmland | Counts as moist soil: `#minecraft:grows_crops`, `supports_crops`; moisture 7 is readable and a crop on it grows | Untested | Was half of S2-5. The tags are carried; no `is_fertile` Part is needed. |
+| F6 | Farmland | A solid block above turns it to dirt (template behaviour, no base block) | Untested | New. Template behaviour, no code. |
+| F7 | Farmland | Item tooltip "Tier: 6" in dark purple | Untested | New. `ItemPart::tooltip` with MA's `tooltip.mysticalagriculture.tier` key and `cropTier.mysticalagradditions.6`. |
+| F8 | Farmland | Insanium essence converts vanilla farmland (moisture kept, one spent) and another tier's essence farmland (25% old essence pops) | Untested | New. `ItemPart::use_on` on `insanium_essence` (D-MAA2-D). Differs for the reverse direction (MA's inferium essence on insanium farmland does not convert) until MA has a farmland registry. |
+| K1 | Client | Farmland tint `0xFF40005E`, block and item | Untested | Was half of S6-3. `VanillaTint::Constant` for the block; the item model's `minecraft:constant` tint. Tier 6's colour is `0x40005E`, not MA's `0x748E00`. |
+| N1 | Creative | Tab `mysticalagradditions:creative_tab`, title "Mystical Agradditions", icon insanium essence, the 10 entries of `docs/slices/maa-2.md` §4.4 | Untested | Was half of S6-1. `data/mysticalagradditions/sunrise/creative_tab/creative_tab.json`. |
+| N2 | Creative | The six tier-6 essences and seeds appear in MA's tab | Untested | Was half of S6-1. `build_creative_mode_tab_contents`, appended after MA's own entries (D-MAA2-E); order Differs, cosmetic. |
+| H2 | Drops | Ripe tier-6 crop: 10% one `mysticalagriculture:fertilized_essence` on top of 1 essence + 1 seed | Untested | Was S2-3. Two-hook harvest (`block_drops`, `loot_drops` for explosions), chance a constant (D-MAA2-B). |
+| H3 | Drops | Young tier-6 crop: never a fertilized essence; no second essence or seed on any farmland tier | Untested | Was S2-2. Tier 6 has no secondary drops, so no farmland-tier bonus exists to port. |
+| G3 | Growth | Default config: either fertilizer on a tier-6 crop with its crux and below max age spends one and does not grow it; no crux or ripe, not spent | Untested | Was S2-6 (default). `ItemPart::use_on` on MA's two fertilizers; needs MA seam S1 (`#mysticalagriculture:addon_crops`). |
+| G4 | Growth | `fertilizableTier6Crops = true`: fertilized essence adds 2-5 ages (cap 7); mystical fertilizer ripens at once; one spent | Untested | Was S2-6. Full parity through MA seam S1 and MAA's fertilizer Parts (D-MAA2-C). |
+| CF1 | Config | `mysticalagradditions-common.toml`: written with defaults when missing, read at load, a changed value applies within about 2 s, a bad value is refused and logged | Untested | Was part of S6-4. `register_config` with a listener; pure `config::parse`. |
+| CF2 | Config | `witheringSoulChance` (default 0.35, range 0-1) drives the Wither drop | Untested | Was part of S6-4. `runtime::mob_drops` takes the configured value (D-MAA2-A). |
+| CF3 | Config | `dragonScalesAmount` (default 8, range 0-64) sets the dragon stack | Engine-blocked | Was part of S6-4. The dragon's death does not reach `living_drops` at the pin (D2, D3); unit-tested only. |
+| R6 | Recipes | `insanium_farmland_till`: hoe + insanium essence + dirt gives insanium farmland, hoe worn by 1 | Untested | Was S6-7. Recipe type `mysticalagriculture:farmland_till`, registered by Mystical Agriculture; needs an MA build that contains MA-2. |
+| A2 | Assets | English names and tooltip keys for everything MAA-2 adds | Untested | New. |
+| AS2 | Assets | No missing model, texture or blockstate line naming `mysticalagradditions:` after MAA-2 | Untested | New. |
+| L2 | Logic | The new pure rules' unit tests (`farm_rules`, `drops`, `fert_rules`, `config`, `runtime`, `seam`) | Untested | New. The tests are named in `docs/slices/maa-2.md` §5.1. |
+
 ## Slice 2: Growth and harvest
 
-What is left of the growth, harvest and farmland logic after the crux gate, the bone-meal refusal and the harvest moved into MAA-1: the config, the farmland-tier and fertilized extras, and the farmland behaviour.
+What is left of the growth and harvest logic after MAA-1 and MAA-2. S2-2 to S2-6 moved to the MAA-2 rows H3, H2, F3, F4, F5, G3 and G4.
 
 | ID | Area | Feature | Status | Notes |
 |---|---|---|---|---|
 | S2-1 | Growth | `requiresEffectiveFarmland` option (default false) | Missing | Config-driven; needs the Common config. |
-| S2-2 | Drops | Farmland-tier bonus seed chance | Missing | As above; reads the block below the crop. |
-| S2-3 | Drops | 10% fertilized essence | Missing | Not carried by Horizon. |
-| S2-4 | Farmland | Insanium Farmland never turns to dirt when trampled | Missing | `Hooks::farmland_trample` cancel (engine-checks family 5: available); Horizon's `fall_on` note. |
-| S2-5 | Farmland | Insanium Farmland counts as moist | Missing | `BlockPart::is_fertile` (engine-checks family 3). |
-| S2-6 | Config | `fertilizableTier6Crops` | Missing | Defaults are baked in as constants today. |
 
 ## Slice 3: Mob drops
 
@@ -138,17 +161,15 @@ The insanium chain, the essence-to-item recipes, worldgen and the molten fluids.
 
 ## Slice 6: Client, config and creative tab
 
-The presentation and settings layer.
+The presentation and settings layer. S6-1 (creative tab), the farmland half of S6-3, the Common config file and S6-7 (the till recipe) moved to the MAA-2 rows N1, N2, K1, CF1-CF3 and R6.
 
 | ID | Area | Feature | Status | Notes |
 |---|---|---|---|---|
-| S6-1 | Creative | Creative tab, including the entries added to the parent mod's tab | Missing | `data/<ns>/sunrise/creative_tab/*.json` plus `build_creative_mode_tab_contents` (engine-checks family 15: available). |
 | S6-2 | Client | Crop flower tint (six crops) | Missing | `register_block_tint_sources` (engine-checks family 14: available). |
-| S6-3 | Client | Insanium Farmland tint and the essence item tints | Missing | `register_item_tint_sources`. |
-| S6-4 | Config | Common config (worldgen toggles, apple duration, `fertilizableTier6Crops`) | Missing | A `ConfigListener` filling shared state; the defaults are constants today. |
+| S6-3 | Client | The essence item tints (the farmland tint is MAA-2 row K1) | Missing | `register_item_tint_sources`; the upstream source was not read in the MAA-2 pass. |
+| S6-4 | Config | Common config keys of later slices (the four `generate*Ore` toggles, `essenceAppleDuration`) | Missing | Join `mysticalagradditions-common.toml` with their features; the file and its other three keys are MAA-2 rows CF1-CF3. |
 | S6-5 | Data | Every recipe that uses a parent-mod serializer carries `neoforge:mod_loaded` | Missing | An unregistered serializer refuses the whole recipe load (engine-checks family 11, limit 1). |
 | S6-6 | Data | Optional dependency on Mystical Agriculture and the load order | Missing | `[dependencies]` with `mod_api::if_installed!` (engine-checks family 16: available). |
-| S6-7 | Recipes | `insanium_farmland_till` (hoe, insanium essence and dirt) | Missing | 9.0.5 recipe of type `mysticalagriculture:farmland_till`; needs the parent mod's recipe serializer. |
 
 ## Gated families: other mods
 
