@@ -40,6 +40,7 @@ CFG_NAME=$NS-common.toml
 mode(){ cmd "gamemode $1 @s"; w 2; }
 clear_items(){ cmd "kill @e[type=minecraft:item]"; cmd "kill @e[type=minecraft:experience_orb]"; w 5; }
 stand(){ c tp "$1.5" "$Y" "$(($2 + 2)).5" >/dev/null; w 3; } # X Z: the player two blocks south of X Z
+go(){ c tp "$1.5" "$Y" "$2.5" >/dev/null; c --timeout 180 wait-ready >/dev/null; w 5; } # X Z: the player there, its chunks sent to the client
 set_at(){ c setblock "$1" "$2" "$3" "$4" >/dev/null; w 2; } # X Y Z STATE
 cell(){ # STATE X Z [GROUND] [UNDER]: UNDER at Y-2, GROUND (vanilla wet farmland) at Y-1, STATE at Y; a FAIL SETUP when it does not read back
   local got
@@ -238,7 +239,16 @@ grid(){ # ITEM SLOT...: one ITEM into each grid SLOT, the rest of the stack put 
 }
 craft_pick(){ c click-slot 200 >/dev/null; w 5; c click-slot 9 >/dev/null; w 3; } # the result into slot 9, the menu still open
 
-# ---- The creative screen (tabs are unlabelled `tab` widgets; an item tab shows its list in slots 900-944).
+# ---- The creative screen (its tabs are no ui widgets; an item tab shows its list in slots 900-944).
+tab_points(){ # `X,Y` GUI points of the six top and six bottom tabs (CreativeModeInventoryScreen: 195x136, tabs 26x32 every 27)
+  c ui | python3 -c '
+import json, sys
+gw, gh = json.load(sys.stdin)["gui_size"]
+left, top = int((gw - 195) / 2), int((gh - 136) / 2)
+for y in (top - 28 + 16, top + 136 - 4 + 16):
+    for col in range(6):
+        print("%d,%d" % (left + 27 * col + 13, y))' 2>/dev/null
+}
 ui_ids(){ # KIND [LABEL]: the ids of the enabled widgets of KIND (and LABEL) on the open screen
   c ui | python3 -c '
 import json, sys
@@ -305,6 +315,7 @@ rule random_tick_speed 0
 mode creative
 
 echo "== leg 0: bind (z 0)"
+go 0 4
 for n in 0 1 2 3 4 5 6 7; do
   set_at 0 "$Y" 0 "${INS}[moisture=$n]"
   same "F5 ${INS}[moisture=$n] reads back" "$(block_state 0 "$Y" 0)" "${INS}[moisture=$n]"
@@ -332,7 +343,7 @@ echo "== leg 1: trample (z 10, survival)"
 set_at 0 $FARM 10 "${INS}[moisture=7]"
 set_at 4 $FARM 10 "minecraft:farmland[moisture=7]"
 mode survival
-rule natural_regeneration false
+rule natural_health_regeneration false
 cmd "effect give @s minecraft:instant_health 1 5"; w 10
 h0=$(health)
 c tp 0.5 $((Y + 4)) 10.5 >/dev/null; w 40
@@ -348,7 +359,7 @@ fi
 c tp 4.5 $((Y + 4)) 10.5 >/dev/null; w 40
 same "F3 control: the same landing tramples vanilla farmland to dirt" "$(block_state 4 $FARM 10)" minecraft:dirt
 cmd "effect give @s minecraft:instant_health 1 5"
-rule natural_regeneration true
+rule natural_health_regeneration true
 mode creative
 
 echo "== leg 2: dry-out and wetting (z 20; random_tick_speed 1000 for 300 ticks)"
@@ -413,10 +424,11 @@ c open-inventory >/dev/null; w 10
 UI=$(c ui)
 shot maa2-hotbar-tint.png
 declare -A HOVER=()
+read -r ex ey <<< "$(ui_center 20)" # an empty main-inventory slot: a drag from it leaves the cursor over the hotbar slot with nothing carried
 for s in 0 1 2; do
   read -r hx hy <<< "$(ui_center "$s")"
   if [ -z "${hy:-}" ]; then no "SETUP slot-$s has no bounds in the inventory screen"; continue; fi
-  c click-at "$hx" "$hy" >/dev/null; w 3; c click-at "$hx" "$hy" >/dev/null; w 10
+  c drag-at "$ex" "$ey" "$hx" "$hy" >/dev/null; w 10
   shot "maa2-tooltip-$s.png"
   HOVER[$s]=tests/results/maa2-tooltip-$s.png
 done
@@ -506,9 +518,9 @@ harvest_patch(){ # X0 SOIL LABEL: 400 ripe nether_star_crop on SOIL at x X0..X0+
   local x0=$1 soil=$2 label=$3 x1=$(($1 + 19)) fert
   cmd "fill $x0 $FARM 50 $x1 $FARM 69 $soil"
   cmd "fill $x0 $Y 50 $x1 $Y 69 ${NCROP}[age=7]"
+  go $((x0 + 10)) 60
   need "400 ripe crops on $label" "$(of "$(census "$x0" "$Y" 50 "$x1" "$Y" 69)" "$NCROP")" 400
   clear_items
-  c tp "$((x0 + 10)).5" "$Y" 60.5 >/dev/null; w 5
   snap_before
   cmd "fill $x0 $Y 50 $x1 $Y 69 minecraft:air destroy"; w 40
   snap_after 24
@@ -525,8 +537,8 @@ harvest_patch 30 "${INF}[moisture=7]" "inferium farmland"
 harvest_patch 60 "minecraft:farmland[moisture=7]" "vanilla farmland"
 cmd "fill 0 $FARM 72 9 $FARM 81 ${INS}[moisture=7]"
 cmd "fill 0 $Y 72 9 $Y 81 ${NCROP}[age=0]"
+go 5 77
 need "100 young crops on insanium farmland" "$(of "$(census 0 "$Y" 72 9 "$Y" 81)" "$NCROP")" 100
-c tp 5.5 "$Y" 77.5 >/dev/null; w 5
 snap_before
 cmd "fill 0 $Y 72 9 $Y 81 minecraft:air destroy"; w 40
 snap_after 16
@@ -550,9 +562,9 @@ cmd "clear @s"
 mode creative
 cmd "fill 82 $FARM 76 87 $FARM 80 ${INS}[moisture=7]"
 cmd "fill 82 $Y 76 87 $Y 80 ${NCROP}[age=7]"
+go 84 88
 need "30 ripe crops for the explosion" "$(of "$(census 82 "$Y" 76 87 "$Y" 80)" "$NCROP")" 30
 clear_items
-c tp 84.5 "$Y" 88.5 >/dev/null; w 5
 snap_before
 cmd "summon minecraft:tnt 84.5 $Y 78.5 {fuse:1}"; w 40
 snap_after 20
@@ -706,8 +718,8 @@ cmd "clear @s"
 c open-inventory >/dev/null; w 10
 maa_list="" ma_ids="" building=no
 for page in 1 2 3 4 5; do
-  for t in $(ui_ids tab); do
-    c click "$t" >/dev/null; w 3
+  for t in $(tab_points); do
+    c click-at "${t%,*}" "${t#*,}" >/dev/null; w 3
     shown=$(ui_display)
     case $shown in "minecraft:oak_log "*) building=yes ;; esac
     case $shown in

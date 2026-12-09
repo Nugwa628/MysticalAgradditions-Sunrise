@@ -104,8 +104,12 @@ fn refused(key: &str, value: &str, expected: &str) -> String {
 /// Loading and reloading replace the snapshot; a bad file is reported and the previous one stays.
 fn on_event(event: ConfigEvent<'_>, snapshot: &ConfigSnapshot) -> Result<(), String> {
     if let ConfigEvent::Loading(_) | ConfigEvent::Reloading(_) = event {
-        let parsed = parse(&snapshot.text)
-            .map_err(|message| format!("{}: {message}", snapshot.file.display()))?;
+        let parsed = parse(&snapshot.text).map_err(|message| {
+            let error = format!("{}: {message}", snapshot.file.display());
+            // The pinned client installs no `log` backend, so the engine's report of this Err never prints.
+            eprintln!("{}: {error}", crate::seam::NAMESPACE);
+            error
+        })?;
         *CURRENT
             .write()
             .unwrap_or_else(|poisoned| poisoned.into_inner()) = parsed;
