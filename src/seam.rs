@@ -14,7 +14,7 @@ pub mod ma {
     /// The parent's mod id and namespace, a required entry in `sunrise-mod.toml` `[dependencies]`.
     pub const NAMESPACE: &str = "mysticalagriculture";
     /// The lowest parent version this add-on accepts (`>=` in `sunrise-mod.toml`).
-    pub const MIN_VERSION: &str = "0.1.0-alpha.1";
+    pub const MIN_VERSION: &str = "0.3.0-alpha.1";
     /// The parent's tier-1 essence item.
     pub const INFERIUM_ESSENCE: &str = "mysticalagriculture:inferium_essence";
     /// The parent's inferium seeds item.
