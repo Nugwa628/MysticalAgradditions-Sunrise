@@ -1,6 +1,6 @@
 id = "mysticalagradditions"
 name = "Mystical Agradditions"
-version = "0.1.0-alpha.1"
+version = "0.3.0-alpha.1"
 description = "Mystical Agradditions on Sunrise (alpha, 73% parity with 9.0.5), an add-on of Mystical Agriculture. Ships the six tier-6 crops (nether star, dragon egg, gaia spirit, awakened draconium, neutronium, nitro crystal) with their seeds, essences and cruxes, insanium farmland (anti-trample, hydration, tint, conversion), the insanium material chain (ingot, nugget, gemstone, three storage blocks, nether star shard, dragon egg chunk), tier-6 seed infusion recipes on Mystical Agriculture's Infusion Altar, six essence coals and coal blocks (2400–76800 ticks, 9× per block), six essence apples with stacking buffs and configurable essenceAppleDuration, creative tab, config file, and Wither withering-soul drops. Recipes requiring imperium/supremium/blank_skull stay cleanly dormant behind neoforge:registered until Mystical Agriculture ships those items; Ender Dragon scales wait on engine living_drops dispatch. A port of AdLf0208's Horizon port of Mystical Agradditions by BlakeBr0."
 authors = ["Sunrise port: nugwa", "Horizon port: AdLf0208", "BlakeBr0"]
 license = "MIT"
